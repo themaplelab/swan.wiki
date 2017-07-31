@@ -4,4 +4,4 @@ Stuff will go here eventually.
 
 ## Notes and References
 
-[[Meeting Notes: 2017-07-31 (Karim Ali, Jeff Cho, Devin Coughlin, Julian Dolby)|Meeting2017-07-31]]
+[[Meeting Notes: 2017-07-31 (Karim Ali, Jeff Cho, Devin Coughlin, Julian Dolby)|Meeting-2017-07-31-(Karim-Ali,-Jeff-Cho,-Devin-Coughlin,-Julian-Dolby)]]
