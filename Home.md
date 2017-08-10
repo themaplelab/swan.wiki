@@ -16,10 +16,10 @@ _Current Progress_:
 - [Apple Documentation on SIL (Github)](https://github.com/apple/swift/blob/master/docs/SIL.rst)
 
 - [Swift Intermediate Language - Joe Groff and Chris Lattner (YouTube)](https://www.youtube.com/watch?v=Ntj8ab-5cvE)
--- Nov 2015 at LLVM Developer's Meeting
+    - Nov 2015 at LLVM Developer's Meeting
 
 - [Introduction to Swift Intermediate Language - Alex Blewitt (YouTube)](https://www.youtube.com/watch?v=NH-qIKOoKgA)
--- May 13, 2016 at Swift London
+    - May 13, 2016 at Swift London
 
 
 - [[Jeff's Swift-WALA Install Notes|installnotes]]
