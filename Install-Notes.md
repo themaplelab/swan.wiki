@@ -11,32 +11,35 @@ Working WALA build is at ~/WalaSwift/WALA
 * 	Xcode version 8.3.3 
 * 	java: 1.8.0.131
 
-Update ```~/.bash_profile```:
-    \# CMake
-    PATH="/Applications/CMake.app/Contents/bin:${PATH}"
-export PATH
-\# WALA and Swift
-export WALA_HOME=\~/WalaSwift/WALA
-export SWIFT_WALA_HOME=\~/WalaSwift/swift-wala
+- Update your ```~/.bash_profile```:
+> \# CMake
 
-```> mkdir swift-source```
+> PATH="/Applications/CMake.app/Contents/bin:${PATH}"
 
-```> cd swift-source```
+> export PATH
 
-```swift-source> git clone --branch wala https://github.com/uasys/swift/```
+> \# WALA and Swift
 
-```cd swift```
+> export WALA_HOME=\~/WalaSwift/WALA
 
-```swift> utils/update-checkout --clone```
+> export SWIFT_WALA_HOME=\~/WalaSwift/swift-wala
 
-```swift> git checkout wala```
+- Create swift-source directory: ```> mkdir swift-source```
 
-```swift> git branch  <confirm correct wala branch - it will revert to Master during this process>```
+- Move into the swift-source directory: ```> cd swift-source```
 
-```swift> git pull    <confirm branch is up-to-date>```
+- Clone the wala branch of the uasys/swift repo: ```swift-source> git clone -b wala https://github.com/uasys/swift/```
 
-```swift> utils/build-script -r -t ```
+- Move into the swift directory: ```cd swift```
 
-* Successful!  
-* ~30-minute build on rMBP i7-4980HQ.
-* You should see a ton of "CAstValue: 3.7" output near the end.
+- Checkout requirements for build: ```swift> utils/update-checkout --clone```
+
+- Confirm you are on the wala branch - it will revert to master during this process.  
+    * ```swift> git branch```
+    * ```swift> git checkout wala```
+
+- Now run the build script with tests: ```swift> utils/build-script -r -t ```
+    * ~30-minute build on rMBP i7-4980HQ.
+    * If integration worked, you should see a ton of "CAstValue: 3.7" output near the end.
+
+-  Success!
