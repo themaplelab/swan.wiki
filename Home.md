@@ -1,5 +1,3 @@
-# Swift-WALA Wiki
-
 ## Status
 
 _Current Goals_:
