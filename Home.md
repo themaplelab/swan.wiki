@@ -11,11 +11,11 @@ _Current Progress_:
 - 2017-08-09: [swift] WalaWalker takes in SILModule and prints the source filepath and SIL dump.
 
 ## Documentation
-- [[Jeff's Getting Started Guide - Eclipse, WALA, and swift-wala|Getting Started]]
+- [[Jeff's Getting Started Guide: Eclipse, WALA, and swift-wala|Getting Started]]
 
-- [[Jeff's Swift Install Notes for WALA Integration|Install Notes]]
+- [[Jeff's Install Notes: Swift for WALA Integration|Install Notes]]
 
-- [Apple's Swift Compile Documentation (Github)](https://github.com/apple/swift/blob/master/README.md)
+- [Apple's Swift Compilation Documentation (Github)](https://github.com/apple/swift/blob/master/README.md)
 
 - [Apple Documentation on SIL (Github)](https://github.com/apple/swift/blob/master/docs/SIL.rst)
 
