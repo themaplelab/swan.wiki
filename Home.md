@@ -2,6 +2,8 @@
 
 Stuff will go here eventually.
 
+## Status
+
 _Current Goals_:
 - Break down SILModule to be able to manipulate its pieces
 - Find location information (line number, column number, character offsets, local vars) for instructions
