@@ -58,7 +58,7 @@ See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started
 
 ## Build Swift for WALA Integration
 
-The original [Apple documentation](https://github.com/apple/swift/blob/master/README.md) has most of the steps needed to make Swift-WALA integration work, but some of the steps are slightly different for WALA integration capability.  Please see [[Install Notes]] for the detailed instructions.
+The original [Apple documentation](https://github.com/apple/swift/blob/master/README.md) has most of the steps needed to make Swift-WALA integration work, but some of the steps are slightly different for WALA integration capability.  Please see Jeff's [[Install Notes]] for the detailed instructions.
 
 ## Working with Swift-WALA
 
