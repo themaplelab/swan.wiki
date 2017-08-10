@@ -1,6 +1,6 @@
 [Initial state: WALA built and running in Eclipse Neon RCP]
-
-[Working directory is ~/WalaSwift]
+[Working directory in this example is ~/WalaSwift]
+[Working WALA is at ~/WalaSwift/WALA]
 
 ******Machine Profile:******
 *  	macOS Sierra 10.12.5
@@ -25,23 +25,28 @@ Updated ```~/.bash_profile```:
 
 > \# WALA and Swift
 
-> export WALA_HOME=\~/WalaSwift/Wala
+> export WALA_HOME=\~/WalaSwift/WALA
 
 > export SWIFT_WALA_HOME=\~/WalaSwift/swift-wala
 
 ```> mkdir swift-source```
 
-```swift-source > git clone --branch wala https://github.com/uasys/swift/```
+```> cd swift-source```
 
-```> swift/utils/update-checkout --clone```
+```swift-source> git clone --branch wala https://github.com/uasys/swift/```
 
-```> git checkout wala```
+```cd swift```
 
-```> git branch  <confirm wala branch>```
+```swift> utils/update-checkout --clone```
 
-```> git pull    <confirm up-to-date>```
+```swift> git checkout wala```
 
-```swift > utils/build-script -r -t ```
+```swift> git branch  <confirm correct wala branch - it will revert to Master during this process>```
+
+```swift> git pull    <confirm branch is up-to-date>```
+
+```swift> utils/build-script -r -t ```
+
 * Successful!  
 * ~30-minute build on rMBP i7-4980HQ.
 * You should see a ton of "CAstValue: 3.7" output near the end.
