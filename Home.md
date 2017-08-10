@@ -2,13 +2,20 @@
 
 ## Status
 
-_Current Goals_:
-- Break down SILModule to be able to manipulate its pieces
-- Find location information (line number, column number, character offsets, local vars) for instructions
-- Pass information to WALA through jni
-
 _Current Progress_:
 - 2017-08-09: [swift] WalaWalker takes in SILModule and prints the source filepath and SIL dump.
+
+_Immediate Goals_:
+- 
+
+_Intermediate Goals_:
+- Break down SILModule to be able to manipulate its pieces
+- Find location information (line number, column number, character offsets, local vars) for instructions
+- Pass information sensibly to WALA through jni
+
+_Long-Term Goals_:
+- Be able to pass a basic program (e.g. adding two literal ints) to WALA for analysis
+- Non-localized String Example Testcase
 
 ## Documentation
 - [[Jeff's Getting Started Guide: Eclipse, WALA, and swift-wala|Getting Started]]
