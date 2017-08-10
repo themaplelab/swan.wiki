@@ -21,7 +21,9 @@ _Current Progress_:
 - [Introduction to Swift Intermediate Language - Alex Blewitt (YouTube)](https://www.youtube.com/watch?v=NH-qIKOoKgA)
     - May 13, 2016 at Swift London
 
-- [[Jeff's Swift-WALA Install Notes|installnotes]]
+- [[Jeff's Swift-WALA Install Notes|Install Notes]]
+
+- [[Jeff's Getting Started|Getting Started]]
 
 ## Files, Classes, Methods of Interest
 
