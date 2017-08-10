@@ -10,7 +10,7 @@ _Current Goals_:
 _Current Progress_:
 - 2017-08-09: [swift] WalaWalker takes in SILModule and prints the source filepath and SIL dump.
 
-### Documentation and References
+## Documentation and References
 - [Apple's Swift Compiler Install Documentation (Github)](https://github.com/apple/swift/blob/master/README.md)
 
 - [Apple Documentation on SIL (Github)](https://github.com/apple/swift/blob/master/docs/SIL.rst)
@@ -21,8 +21,11 @@ _Current Progress_:
 - [Introduction to Swift Intermediate Language - Alex Blewitt (YouTube)](https://www.youtube.com/watch?v=NH-qIKOoKgA)
     - May 13, 2016 at Swift London
 
-
 - [[Jeff's Swift-WALA Install Notes|installnotes]]
+
+## Files, Classes, Methods of Interest
+
+(to be added)
 
 ## Notes and References
 - [[Meeting Notes: 2017-08-09 (Karim Ali, Jeff Cho, Julian Dolby)|Meeting-2017-08-09]]
