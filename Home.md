@@ -6,7 +6,7 @@ _Current Progress_:
 - 2017-08-09: [swift] WalaWalker takes in SILModule and prints the source filepath and SIL dump.
 
 _Immediate Goals_:
-- 
+- Stuff
 
 _Intermediate Goals_:
 - Break down SILModule to be able to manipulate its pieces
