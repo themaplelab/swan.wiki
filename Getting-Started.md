@@ -13,6 +13,40 @@ See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started
     - Make sure that you download the correct 32- or 64-bit version based on the Java version you have, not the architecture you are running on.  If you're not sure, open a Terminal or Command Prompt and check ```java -d32 -version``` and ```java -d64 -version```.  If you are running 32 or 64-bit Java, it will tell you for -d32 or -d64, and give you an Error if it does not support that JVM.
 
 - Install JavaScript Developer Tools (JSDT) in Eclipse by going into the Help Menu and opening the Eclipse Marketplace (or Install New Software) and searching for it.  Sometimes, you will find it bundled in a larger package like "Web Developer Tools" that isn't named "JavaScript Developer Tools" but contains it.
+    - This is optional, but will get rid of the build errors on ```com.ibm.wala.ide.jdst.*``` projects.
+
+- ```git clone https://github.com/wala/WALA.git```
+
+- ```cd``` into your WALA directory and run ```mvn clean verify -DskipTests=true -q```.  This will build with Maven, and pull the required files.  If this does not run successfully, when you import WALA into Eclipse, you will be met with a bunch of errors and missing files.
+    - Confirm that "dx.jar" is in com.ibm.wala.dalvik.test
+    - Confirm that com.ibm.wala.core.testdata contains "JLex.jar"
+
+- Open com.ibm.wala.core/dat.  Copy wala.properties.sample to wala.properties.  Follow the instructions there and set the settings accordingly.
+    - On my Mac: java_runtime_dir = /System/Library/Frameworks/JavaVM.framework/Classes
+    - On my Windows: C:/Program Files/Java/jdk1.8.0_131
+
+- Open com.ibm.wala.core.tests/dat.  There should be a wala.examples.properties file; if not, copy the wala.examples.properties.sample file and rename it.  Set the files accordingly (you may have to download GraphViz if you don't already have dot on your machine).
+    - On my Mac: 
+        - pdfview_exe = /Applications/Preview.app/Contents/MacOS/Preview
+        - dot_exe = /usr/local/bin/dot
+    - On my Windows:
+        - pdfview_exe = "C:/Program Files (x86)/Adobe/Acrobat Reader DC/Reader/AcroRd32.exe"
+        - dot_exe = "C:/Program Files/graphviz-2.38/release/bin/dot.exe"
+
+- Import WALA into Eclipse.
+    - File -> Import
+    - General -> Existing Projects into Workspace.  Click Next.
+    - Select Root Directory -> "Browse" button.  Select your WALA directory.
+    - The "Projects" field should populate with all the WALA directories.  Select All, and click Finish.
+    - Eclipse will import and build, which may take a few minutes.
+
+- Test WALA
+    - Run example tests by going into Run -> Run Configurations
+    - You'll see a bunch of existing tests under "Java Application" and "JUnit".  If you followed the above instructions, these should all run.  
+    - If you have issues, check the Arguments tab; some of them can have paths hardcoded which cause errors.  Other things to check for are whether the target files being analyzed are accessible (sometimes they expect them to be in the workspace folder root).
+
+- Experiment
+    - You can now run analyses in WALA.  For an idea of where to get started, see the [JavaScript Frontend](http://wala.sourceforge.net/wiki/index.php/Getting_Started:JavaScript_frontend) page.
 
 ## Working with Swift-WALA
 
