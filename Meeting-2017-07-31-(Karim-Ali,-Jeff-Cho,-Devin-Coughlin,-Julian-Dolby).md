@@ -50,5 +50,5 @@ TO DO:
 - Pass the SM object into it
 - Start looking around
 - Maybe for us to poke around and see what we can do and schedule another call
-- Email is probably the best (for asking questions etc to Devin
+- Email is probably the best (for asking questions etc to Devin)
 - Figure out the poking-around stuff, ask Julian when it comes to how to make it talk nice with WALA
