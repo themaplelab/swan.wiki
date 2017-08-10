@@ -25,6 +25,6 @@ _Current Progress_:
 - [[Jeff's Swift-WALA Install Notes|installnotes]]
 
 ## Notes and References
-[[Meeting Notes: 2017-08-09 (Karim Ali, Jeff Cho, Julian Dolby)|Meeting-2017-08-09]]
+- [[Meeting Notes: 2017-08-09 (Karim Ali, Jeff Cho, Julian Dolby)|Meeting-2017-08-09]]
 
-[[Meeting Notes: 2017-07-31 (Karim Ali, Jeff Cho, Devin Coughlin, Julian Dolby)|https://github.com/uasys/swift-wala/wiki/Meeting-2017-07-31]]
+- [[Meeting Notes: 2017-07-31 (Karim Ali, Jeff Cho, Devin Coughlin, Julian Dolby)|https://github.com/uasys/swift-wala/wiki/Meeting-2017-07-31]]
