@@ -48,6 +48,18 @@ See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started
 - Experiment
     - You can now run analyses in WALA.  For an idea of where to get started, see the [JavaScript Frontend](http://wala.sourceforge.net/wiki/index.php/Getting_Started:JavaScript_frontend) page.
 
+## Build Swift-WALA
+
+- ```git clone https://github.com/uasys/swift-wala```
+
+- ```export SWIFT_WALA_HOME="<path/to/swift-wala>"```
+
+- Import ibm.com.wala.cast.swift into Eclipse to build it.
+
+## Build Swift for WALA Integration
+
+The original [Apple documentation](https://github.com/apple/swift/blob/master/README.md) has most of the steps needed to make Swift-WALA integration work, but some of the steps are slightly different for WALA integration capability.  Please see [[Install Notes]] for the detailed instructions.
+
 ## Working with Swift-WALA
 
 This assumes that you have successfully built IBM/WALA, the uasys/swift "wala" branch, and uasys/swift-wala as per instructions and have successfully compiled and tested them.
