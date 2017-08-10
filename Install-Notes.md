@@ -12,15 +12,12 @@ Working WALA build is at ~/WalaSwift/WALA
 * 	java: 1.8.0.131
 
 Update ```~/.bash_profile```:
-> \# CMake
-> PATH="/Applications/CMake.app/Contents/bin:${PATH}"
-> export PATH
-
-> \# WALA and Swift
-
-> export WALA_HOME=\~/WalaSwift/WALA
-
-> export SWIFT_WALA_HOME=\~/WalaSwift/swift-wala
+> \# CMake _
+PATH="/Applications/CMake.app/Contents/bin:${PATH}"
+export PATH
+\# WALA and Swift
+export WALA_HOME=\~/WalaSwift/WALA
+export SWIFT_WALA_HOME=\~/WalaSwift/swift-wala
 
 ```> mkdir swift-source```
 
