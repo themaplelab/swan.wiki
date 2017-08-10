@@ -1,5 +1,13 @@
 _Via Skype, 2017-07-31 1400T_
 
+### On the Call:
+- Karim Ali (UAlberta)
+- Jeff Cho (UAlberta)
+- Devin Coughlin (Apple)
+- Julian Dolby (IBM)
+
+### Notes:
+
 Using some combination of AST and SIL
 - Where is a good place to look?
 - FrontendTool - do we want WALA to be a frontend observer?
