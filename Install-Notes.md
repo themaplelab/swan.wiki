@@ -7,9 +7,8 @@ Working directory in this example is ~/WalaSwift
 Working WALA build is at ~/WalaSwift/WALA
 
 ******Machine Profile:******
-*  	macOS Sierra 10.12.5
-* 	Xcode version 8.3.3 
-* 	java: 1.8.0.131
+*  	macOS Sierra 10.12.6
+* 	java: 1.8.0.131 64-bit
 
 ### The Process
 
@@ -26,6 +25,18 @@ Working WALA build is at ~/WalaSwift/WALA
 
     > export SWIFT_WALA_HOME=\~/WalaSwift/swift-wala
 
+- Download Xcode Beta 4 (as of 11 Aug 2017; check the [Apple Swift Readme](https://github.com/apple/swift) to see if the requirement has changed)
+    * [Direct Link to Xcode Beta 4 download](https://developer.apple.com/services-account/download?path=/Developer_Tools/Xcode_9_beta_5/Xcode_9_beta_5.xip) since the Developer Portal now shows Beta 5
+
+- Install Xcode Beta 4 to your /Applications folder
+
+- Switch your Xcode environment to Xcode Beta 4
+    * ```sudo xcode-select --switch /Applications/Xcode-beta.app/```
+
+- Confirm that you have the correct tools after switching
+    * ```clang --version```
+        * Xcode 8.x.x shows "Apple LLVM version 8.1.0" at the time of this writing
+        * Xcode 9b shows "Apple LLVM version 9.0.0" at the time of this writing
 
 - Create swift-source directory: 
     * ```> mkdir swift-source```
