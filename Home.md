@@ -6,7 +6,10 @@ _Current Progress_:
 - 2017-08-09: [swift] WalaWalker takes in SILModule and prints the source filepath and SIL dump.
 
 _Immediate Goals_:
-- Stuff
+- Walk through the SIL for a function
+    - Print out each operation
+- Think about how to access that information from Java
+    - (Ideally, make some way for Java code to walk over the sequence of SIL and do most of the translation in Java)
 
 _Intermediate Goals_:
 - Break down SILModule to be able to manipulate its pieces
