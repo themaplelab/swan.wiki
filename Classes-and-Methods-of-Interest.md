@@ -1,5 +1,7 @@
 ## WALA Integration
 
+** NOTE TO SELF: Wiki eats anything in \<\>, fix this using escapechar
+
 ### WALAWalker
 - swift/include/swift/WALASupport/WALAWalker.h
     * declarations of utility methods for parsing and performing semantic analysis on modules
