@@ -30,15 +30,20 @@ _Long-Term Goals_:
 - [Apple Documentation on SIL (Github)](https://github.com/apple/swift/blob/master/docs/SIL.rst)
 
 ## References
+
+- [[Jeff's Notes on Classes and Methods of Interest|Classes and Methods of Interest]]
+
 - [Swift Intermediate Language - Joe Groff and Chris Lattner (YouTube)](https://www.youtube.com/watch?v=Ntj8ab-5cvE)
     - Nov 2015 at LLVM Developer's Meeting
 
 - [Introduction to Swift Intermediate Language - Alex Blewitt (YouTube)](https://www.youtube.com/watch?v=NH-qIKOoKgA)
     - May 13, 2016 at Swift London
 
-- [[Classes and Methods of Interest]]
+- [The secret life of types in Swift - Slava Pestov (Medium)](https://medium.com/@slavapestov/the-secret-life-of-types-in-swift-ff83c3c000a5)
+
+- [How to talk to your kids about SIL type use - Slava Pestov (Medium)](https://medium.com/@slavapestov/how-to-talk-to-your-kids-about-sil-type-use-6b45f7595f43)
 
 ## Meeting Notes
 - [[Meeting Notes: 2017-08-09 (Karim Ali, Jeff Cho, Julian Dolby)|Meeting-2017-08-09]]
 
-- [[Meeting Notes: 2017-07-31 (Karim Ali, Jeff Cho, Devin Coughlin, Julian Dolby)|https://github.com/uasys/swift-wala/wiki/Meeting-2017-07-31]]
+- [[Meeting Notes: 2017-07-31 (Karim Ali, Jeff Cho, Devin Coughlin, Julian Dolby)|Meeting-2017-07-31]]
