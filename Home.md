@@ -36,6 +36,8 @@ _Long-Term Goals_:
 - [Introduction to Swift Intermediate Language - Alex Blewitt (YouTube)](https://www.youtube.com/watch?v=NH-qIKOoKgA)
     - May 13, 2016 at Swift London
 
+- [[Classes and Methods of Interest]]
+
 ## Meeting Notes
 - [[Meeting Notes: 2017-08-09 (Karim Ali, Jeff Cho, Julian Dolby)|Meeting-2017-08-09]]
 
