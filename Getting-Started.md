@@ -32,6 +32,7 @@ See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started
 - Open com.ibm.wala.core/dat.  Copy wala.properties.sample to wala.properties.  Follow the instructions there and set the settings accordingly.
     - On my Mac: java_runtime_dir = /System/Library/Frameworks/JavaVM.framework/Classes
     - On my Windows: C:/Program Files/Java/jdk1.8.0_131
+    - On my Ubuntu: /usr/lib/jvm/java-8-oracle/jre/lib
 
 - Open com.ibm.wala.core.tests/dat.  There should be a wala.examples.properties file; if not, copy the wala.examples.properties.sample file and rename it.  Set the files accordingly (you may have to download GraphViz if you don't already have dot on your machine).
     - On my Mac: 
