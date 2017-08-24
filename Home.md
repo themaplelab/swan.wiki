@@ -3,17 +3,24 @@
 ## Status
 
 _Current Progress_:
-- 2017-08-09: [swift] WalaWalker takes in SILModule and prints the source filepath and SIL dump.
+- 2017-08-20: [swift] WalaWalker takes in SILModule and prints:
+    * Function Name (mangled)
+    * Basic Block ID
+    * Instruction Source Information: file, line, and column
+    * Instruction Memory Behavior
+    * Instruction Operands (SIL)
+    * If ApplyInst, instruction args (SIL)
+    * Outputs everything to a file (path must be set in $SWIFT_WALA_OUTPUT); filename mirrors source file
 
 _Immediate Goals_:
-- Walk through the SIL for a function
-    - Print out each operation
+- ~~Walk through the SIL for a function~~
+    - ~~Print out each operation~~
 - Think about how to access that information from Java
     - (Ideally, make some way for Java code to walk over the sequence of SIL and do most of the translation in Java)
 
 _Intermediate Goals_:
-- Break down SILModule to be able to manipulate its pieces
-- Find location information (line number, column number, character offsets, local vars) for instructions
+- ~~Break down SILModule to be able to manipulate its pieces~~
+- ~~Find location information (line number, column number, character offsets, local vars) for instructions~~
 - Pass information sensibly to WALA through jni
 
 _Long-Term Goals_:
