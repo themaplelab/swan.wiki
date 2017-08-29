@@ -5,11 +5,12 @@
 _Current Progress_:
 - 2017-08-20: [swift] WalaWalker takes in SILModule and prints:
     * Function Name (mangled)
+    * [**08-23**]: And demangled
     * Basic Block ID
     * Instruction Source Information: file, line, and column
     * Instruction Memory Behavior
     * Instruction Operands (SIL)
-    * If ApplyInst, instruction args (SIL)
+    * [**08-23**]: Instruction ValueKind
     * Outputs everything to a file (path must be set in $SWIFT_WALA_OUTPUT); filename mirrors source file
 
 _Immediate Goals_:
