@@ -17,16 +17,6 @@ _Current Progress_:
     * ArrayRef<SILValue> ops (Operands, if the instruction has any; dereference to print/get the SILValue)
     * FuncInfo *funcInfo (contains StringRef name, StringRef demangled)
 
-- 2017-08-20: [swift] WalaWalker takes in SILModule and prints:
-    * Function Name (mangled)
-    * [**08-23**]: And demangled
-    * Basic Block ID
-    * Instruction Source Information: file, line, and column
-    * Instruction Memory Behavior
-    * Instruction Operands (SIL)
-    * [**08-23**]: Instruction ValueKind
-    * Outputs everything to a file (path must be set in $SWIFT_WALA_OUTPUT); filename mirrors source file
-
 _Immediate Goals_:
 - ~~Walk through the SIL for a function~~
     - ~~Print out each operation~~
