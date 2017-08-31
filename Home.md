@@ -3,6 +3,20 @@
 ## Status
 
 _Current Progress_:
+- 2017-08-30: WALAWalker takes SILModule as input and iterates SILFunction -> SILBasicBlock -> SILInstruction and creates the InstrInfo data structure to pass to a method perInstruction() which is used to pass information to WALA
+- InstrInfo currently includes:
+    * unsigned num (instruction number in the block)
+    * SILPrintContext::ID id (the "register" to which the instruction's result is assigned, e.g. %4, %9)
+    * ValueKind instrKind (e.g. ApplyInst, BranchInst)
+    * short srcType (source type tag: -1 for invalid, 0 for start and end info, 1 for start info only)
+    * string Filename (absolute path)
+    * unsigned startLine
+    * unsigned startCol
+    * unsigned endLine
+    * unsigned endCol
+    * ArrayRef<SILValue> ops (Operands, if the instruction has any; dereference to print/get the SILValue)
+    * FuncInfo *funcInfo (contains StringRef name, StringRef demangled)
+
 - 2017-08-20: [swift] WalaWalker takes in SILModule and prints:
     * Function Name (mangled)
     * [**08-23**]: And demangled
@@ -16,13 +30,13 @@ _Current Progress_:
 _Immediate Goals_:
 - ~~Walk through the SIL for a function~~
     - ~~Print out each operation~~
-- Think about how to access that information from Java
-    - (Ideally, make some way for Java code to walk over the sequence of SIL and do most of the translation in Java)
+- ~~Think about how to access that information from Java~~
+    - ~~ (Ideally, make some way for Java code to walk over the sequence of SIL and do most of the translation in Java)~~
 
 _Intermediate Goals_:
 - ~~Break down SILModule to be able to manipulate its pieces~~
 - ~~Find location information (line number, column number, character offsets, local vars) for instructions~~
-- Pass information sensibly to WALA through jni
+- ~~Pass information sensibly to WALA through jni~~
 
 _Long-Term Goals_:
 - Be able to pass a basic program (e.g. adding two literal ints) to WALA for analysis
