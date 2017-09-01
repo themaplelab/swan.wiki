@@ -25,8 +25,6 @@ Working WALA build is at ~/WalaSwift/WALA
 
     > export SWIFT_WALA_HOME=\~/WalaSwift/swift-wala
 
-    > export SWIFT_WALA_OUTPUT=\~/WalaSwift/outputs
-
 - ```source``` your updated file
 
 - [Mac] Download Xcode Beta 4 (as of 11 Aug 2017; check the [Apple Swift Readme](https://github.com/apple/swift) to see if the requirement has changed)
