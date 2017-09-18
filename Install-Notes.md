@@ -37,7 +37,7 @@ Working WALA build is at ~/WalaSwift/WALA
 - Confirm that you have the correct tools after switching
     * ```clang --version```
         * Xcode 8.x.x shows "Apple LLVM version 8.1.0 (clang-802.0.42)" at the time of this writing
-        * Note: Xcode 9b5 is using Apple LLVM Version 9.0.0 (clang-900.0.34.1) and will error out on the build.
+        * Note: Xcode 9b6 is using Apple LLVM Version 9.0.0 (clang-900.0.x.y)
 
 - [Ubuntu] Run the big ```sudo apt-get``` command from the Apple Swift Readme documentation.
 
