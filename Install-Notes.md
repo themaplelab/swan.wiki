@@ -27,17 +27,17 @@ Working WALA build is at ~/WalaSwift/WALA
 
 - ```source``` your updated file
 
-- [Mac] Download Xcode Beta 6 (as of 1 Sep 2017; check the [Apple Swift Readme](https://github.com/apple/swift) to see if the requirement has changed)
+- [Mac] Download Xcode 9 (as of 21 Sep 2017; check the [Apple Swift Readme](https://github.com/apple/swift) to see if the requirement has changed)
 
 - Install Xcode Beta to your /Applications folder
 
-- Switch your Xcode environment to Xcode Beta
-    * ```sudo xcode-select --switch /Applications/Xcode-beta.app/```
+- [Optional] If you've been using an Xcode Beta build, switch your Xcode environment back to Xcode official
+    * ```sudo xcode-select --switch /Applications/Xcode.app/```
 
 - Confirm that you have the correct tools after switching
     * ```clang --version```
         * Xcode 8.x.x shows "Apple LLVM version 8.1.0 (clang-802.0.42)" at the time of this writing
-        * Note: Xcode 9b6 is using Apple LLVM Version 9.0.0 (clang-900.0.x.y)
+        * Note: Xcode 9 is using Apple LLVM Version 9.0.0 (clang-900.0.34)
 
 - [Ubuntu] Run the big ```sudo apt-get``` command from the Apple Swift Readme documentation.
 
