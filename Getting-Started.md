@@ -20,7 +20,7 @@ See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started
         * source /etc/environment
         * echo $JAVA_HOME to confirm that the path to the above directory prints
 
-- Install JavaScript Developer Tools (JSDT) in Eclipse by going into the Help Menu and opening the Eclipse Marketplace (or Install New Software) and searching for it.  Sometimes, you will find it bundled in a larger package like "Web Developer Tools" that isn't named "JavaScript Developer Tools" but contains it.
+- Install Eclipse Web Developer Tools (search for "JSDT" then get the first hit) in Eclipse by going into the Help Menu and opening the Eclipse Marketplace (or Install New Software) and searching for it. Sometimes, you will find it bundled in a larger package like "Web Developer Tools" that isn't named "JavaScript Developer Tools" but contains it.
     - This is optional, but will get rid of the build errors on ```com.ibm.wala.ide.jdst.*``` projects.
 
 - ```git clone https://github.com/wala/WALA.git```
