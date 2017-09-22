@@ -8,8 +8,8 @@ See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started
 
 - You may need Maven if you don't already have it installed.  On Mac and Linux, you can check with ```mvn -version```.  If you don't have it, (Mac) ```brew install maven``` (see [Homebrew](https://brew.sh/) for install information if you don't have brew installed) or (Ubuntu) ```sudo apt-get install maven```.
 
-- Install Eclipse Neon for RCP and RAP Developers and from the [Packages Page](http://www.eclipse.org/downloads/packages/release/Neon/3).  
-    - WALA is now Oxygen-compliant, but I had more issues with Oxygen so I stuck with Neon for the time being.
+- Install Eclipse Oxygen for RCP and RAP Developers and from the [Packages Page](http://www.eclipse.org/downloads/packages/eclipse-rcp-and-rap-developers/oxygenr).  
+    - WALA is now Oxygen-compliant.
     - Make sure that you download the correct 32- or 64-bit version based on the Java version you have, not the architecture you are running on.  If you're not sure, open a Terminal or Command Prompt and check ```java -d32 -version``` and ```java -d64 -version```.  If you are running 32 or 64-bit Java, it will tell you for -d32 or -d64, and give you an Error if it does not support that JVM.
     - If you are on Ubuntu and don't have Java installed:
         * sudo add-apt-repository ppa:webup8team/java
