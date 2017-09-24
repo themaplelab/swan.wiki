@@ -2,8 +2,6 @@
 
 ## Status
 
-_Current Progress_:
-
 | Task | Assigned | Target | Progress/Notes |
 | :--- | :---:   | :---:  | :---           |
 | Type Support | UCOSP | Fall Semester | --- | 
