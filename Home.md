@@ -5,7 +5,7 @@
 _Current Progress_:
 
 | Task | Assigned | Target | Progress/Notes |
-| :---: | :---:   | :---:  | :---           |
+| :--- | :---:   | :---:  | :---           |
 | Type Support | UCOSP | Fall Semester | --- | 
 | --> IntegerLiteral | Yaser, Ronny | Code Sprint | |
 | --> StringLiteral | Chen, Lydia | Code Sprint | Implementing WALA call | 
