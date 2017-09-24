@@ -6,11 +6,11 @@
 | :--- | :---:   | :---:  | :---           |
 | _Type Support_ | | |  | 
 | --> IntegerLiteral | Yaser, Ronny | Code Sprint | |
-| --> StringLiteral | Chen, Lydia | Code Sprint | Implementing WALA call | 
+| --> StringLiteral | Chen, Lydia | Code Sprint | Investigating const String Literal | 
 | _Internal Admin_ | | | |
-| --> Doodle for Meeting Scheduling | Karim | 2017-09-24 | In Progress |
-| --> Doodle for Control Flow Session | Karim | 2017-09-24 | In Progress |
+| --> Doodle for Control Flow Session/Meeting Scheduling | Karim | 2017-09-24 | In Progress |
 | --> Add basic types to Issue Tracker | Karim, Jeff | 2017-09-29 | |
+| --> Cadence Report Format | Jeff | 2017-09-24 | In Progress |
 
 
 ## Documentation
