@@ -3,6 +3,12 @@
 ## Status
 
 _Current Progress_:
+
+| Task | Assigned | Target | Progress/Notes |
+| :---: | :---:   | :---:  | :---           |
+| IntegerLiteral | Yaser, Ronny | Code Sprint | |
+| StringLiteral | Chen, Lydia | Code Sprint | Implementing WALA call | 
+
 - 2017-08-30: WALAWalker takes SILModule as input and iterates SILFunction -> SILBasicBlock -> SILInstruction and creates the InstrInfo data structure to pass to a method perInstruction() which is used to pass information to WALA
 - InstrInfo currently includes:
     * unsigned num (instruction number in the block)
