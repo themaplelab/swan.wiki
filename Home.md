@@ -9,35 +9,11 @@ _Current Progress_:
 | Type Support | UCOSP | Fall Semester | --- | 
 | --> IntegerLiteral | Yaser, Ronny | Code Sprint | |
 | --> StringLiteral | Chen, Lydia | Code Sprint | Implementing WALA call | 
+| Internal Admin | Mentors | Code Sprint End | --- |
+| --> Doodle for Meeting Scheduling | Karim | 2017-09-24 | In Progress |
+| --> Doodle for Control Flow Session | Karim | 2017-09-24 | In Progress |
+| --> Add basic types to Issue Tracker | Karim, Jeff | 2017-09-29 | |
 
-- 2017-08-30: WALAWalker takes SILModule as input and iterates SILFunction -> SILBasicBlock -> SILInstruction and creates the InstrInfo data structure to pass to a method perInstruction() which is used to pass information to WALA
-- InstrInfo currently includes:
-    * unsigned num (instruction number in the block)
-    * SILPrintContext::ID id (the "register" to which the instruction's result is assigned, e.g. %4, %9)
-    * ValueKind instrKind (e.g. ApplyInst, BranchInst)
-    * short srcType (source type tag: -1 for invalid, 0 for start and end info, 1 for start info only)
-    * string Filename (absolute path)
-    * unsigned startLine
-    * unsigned startCol
-    * unsigned endLine
-    * unsigned endCol
-    * ArrayRef<SILValue> ops (Operands, if the instruction has any; dereference to print/get the SILValue)
-    * FuncInfo *funcInfo (contains StringRef name, StringRef demangled)
-
-_Immediate Goals_:
-- ~~Walk through the SIL for a function~~
-    - ~~Print out each operation~~
-- ~~Think about how to access that information from Java~~
-    - ~~(Ideally, make some way for Java code to walk over the sequence of SIL and do most of the translation in Java)~~
-
-_Intermediate Goals_:
-- ~~Break down SILModule to be able to manipulate its pieces~~
-- ~~Find location information (line number, column number, character offsets, local vars) for instructions~~
-- ~~Pass information sensibly to WALA through jni~~
-
-_Long-Term Goals_:
-- Be able to pass a basic program (e.g. adding two literal ints) to WALA for analysis
-- Non-localized String Example Testcase
 
 ## Documentation
 - [[Jeff's Getting Started Guide: Eclipse, WALA, and swift-wala|Getting Started]]
@@ -51,8 +27,6 @@ _Long-Term Goals_:
 - [Apple Documentation on SIL (Github)](https://github.com/apple/swift/blob/master/docs/SIL.rst)
 
 ## References
-
-- [[Jeff's Notes on Classes and Methods of Interest|Classes and Methods of Interest]]
 
 - [Swift Intermediate Language - Joe Groff and Chris Lattner (YouTube)](https://www.youtube.com/watch?v=Ntj8ab-5cvE)
     - Nov 2015 at LLVM Developer's Meeting
