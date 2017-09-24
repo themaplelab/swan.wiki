@@ -1,14 +1,14 @@
-### Cadence Report
-Date: 
+`### Cadence Report`
+`Date: `
 
-##### Past Week:
-- What you did this past week
+`##### Past Week:`
+`- What you did this past week`
 
-##### Difficulties:
-- What you were stuck on, struggled with, or have questions about
+`##### Difficulties:`
+`- What you were stuck on, struggled with, or have questions about`
 
-##### Learned:
-- What you learned
+`##### Learned:`
+`- What you learned`
 
-##### Next Week:
-- What you plan to do this upcoming week
+`##### Next Week:`
+`- What you plan to do this upcoming week`
