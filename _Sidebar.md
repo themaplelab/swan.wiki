@@ -10,6 +10,7 @@ Task Trackers:
 - [[Cadence Report Format]]
 
 Meetings
+- [[2017.10.03]]
 - [[2017.09.25]]
 
 [uasys swift/wala](https://github.com/uasys/swift/tree/wala)
