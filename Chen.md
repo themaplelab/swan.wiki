@@ -1,4 +1,4 @@
-### Cadence Report Date: Oct 2, 2017
+## Cadence Report Date: Oct 2, 2017
 
 ##### Past Week: 
 I apologize for my low productivity last week. I had a GRE test on Oct 1 (Sunday), so I spent most of my time preparing for this. Essentially, what I have done are:
