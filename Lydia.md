@@ -1,5 +1,4 @@
-## 2017.09.24
-### Cadence Report Date: 2017.10.02
+## Cadence Report Date: 2017.10.02
 
 ##### Past Week: 
 Firstly, since I can't build swift and WALA on my own machine and there is some problems with my private key for server, testing my code is impossible for me. Based on this situation, I didn't do much coding in the past week. Instead, I watched some videos about SIL and WALA offered in the reference link.
