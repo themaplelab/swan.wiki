@@ -6,8 +6,15 @@ Firstly, since I can't build swift and WALA on my own machine and there is some 
 Secondly, Chen and I spent a lot of time on transforming binary addition of swift from method call into expression in WALA, but we didn't make a big progress on it. Currently, we only get aware of the sequence of method calls when we use binary addition in swift and the difference between calling a self-defined function and calling binary addition directly.
 
 ##### Difficulties: 
+In the beginning, I have a misunderstanding about the requirement of the transformation on binary addition. It cost me some time on detecting the structure of "SILFunction" and the definition of "ValueType". I made some attempts on printing the type of arguments but I failed. After discussion with Chen, we found the critical problem is to understand the expression structure of WALA and to transform method call in swift to expression in WALA. Consequently, I think what I need to do next week is understanding the expression in WALA and implementing the transformation.
 
+##### Learned: 
+During the test, I found that three functions will be called while calling binary addition of two strings. 
+For example "a"+"b":
+[1] Assign "a" to a temporary variable;
+[2] Assign "b" to a temporary variable;
+[3] Concatenate "a" and "b", and assign the value to a variable;
+I have learned a compiler course in school but this process is different from what I learned in the class. In my opinion, the third step is to store concatenating result into a temporary variable and there should be the forth step assigning the value of temporary variable to the variable we declared. However, the program only prints the above three steps and this makes me very curious.
 
-##### Learned: - What you learned
-
-##### Next Week: - What you plan to do this upcoming week
+##### Next Week: 
+As I have mentioned above, I can't do any attempts on my own because I can't get access to the server. I believe it will be more convenient after the problem with the public key of server is fixed. Therefore, I plan to learn expression in WALA and implement the transformation between swift's method call and WALA's expression.
