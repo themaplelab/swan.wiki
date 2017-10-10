@@ -18,7 +18,7 @@ I have learned a compiler course in school but this process is different from wh
 ##### Next Week: 
 As I have mentioned above, I can't do any attempts on my own because I can't get access to the server. I believe it will be more convenient after the problem with the public key of server is fixed. Therefore, I plan to learn expression in WALA and implement the transformation between swift's method call and WALA's expression.
 
-## Cadence Report Date: October 10,2017
+## Cadence Report Date: 2017.10.10
 ####Past week:
 Since I got a Mac, I tried to install swift and WALA on my own machine. Although there were several difficulties, fortunately I built them successfully with the help of Julian and Jeff. According to my well configured environment, it is much easier for me to modify code and run test. Based on what I have done last week, I tried more tests on operations of string such as substring and self-defined string concatenation.
 #### Difficulties:
