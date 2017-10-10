@@ -24,5 +24,6 @@ Since I got a Mac, I tried to install swift and WALA on my own machine. Although
 #### Difficulties:
 The problem is that I can't find a method to detect there is a string operation in swift code. In the file WALAWalker, we have a switch branch whose name is "ApplyInst", all expressions and function calls are dealt with this branch, so a effective way to distinct string operation from other instructions is needed in translating them into WALA node. However, there is no direct way to print out the name of the callee or what the function does. Too many wraps are there that I have no idea about what some data structures, such as SILValue, SILFunction and SILType really are. so it is difficult to confirm whether this instruction is string operation or not. 
 #### Learned:
-
+I think I am a little bit stuck on this problem 
 #### Next week: 
+I will continue my work on translating function call in swift to expression node in WALA and find an effective way to detect the details of instruction.
