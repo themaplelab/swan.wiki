@@ -24,4 +24,3 @@ More collaboration with Jeff so that we can possibly change the implementation t
 <enter>
 
 ## Tuesday Oct 10, 2017
-## 2017.09.24
