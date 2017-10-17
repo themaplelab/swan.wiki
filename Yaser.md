@@ -1,7 +1,25 @@
+<!--## Tuesday Oct 10, 2017
+### What was done?<enter>
+### Where I am stuck?
+### What was learned?
+### What is planned for next week?
+-->
+
+
+
 <h1 align="center">
 Yaser Alkayale
 </h1>
+## Tuesday Oct 10, 2017
+### What was done?<enter>
+### Where I am stuck?
+### What was learned?
+### What is planned for next week?
 
+
+
+
+<enter>
 ## 2017.09.24
 
 ### What was done?<enter>
@@ -23,4 +41,3 @@ More collaboration with Jeff so that we can possibly change the implementation t
 
 <enter>
 
-## Tuesday Oct 10, 2017
