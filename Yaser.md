@@ -10,6 +10,7 @@
 <h1 align="center">
 Yaser Alkayale
 </h1>
+
 ## Tuesday Oct 10, 2017
 
 ### What was done?<enter>
