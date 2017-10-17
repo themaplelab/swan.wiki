@@ -11,11 +11,25 @@
 Yaser Alkayale
 </h1>
 ## Tuesday Oct 10, 2017
-### What was done?<enter>
-### Where I am stuck?
-### What was learned?
-### What is planned for next week?
 
+### What was done?<enter>
+- I added onto Chen's code and created dummy methods for a couple of the AST Instructions
+- Studied more on AST format and Swift Syntax
+- Started collaborating with Ronny properly and now have set weekly time for collaboration.
+- Recompiled Swift (For some reason recompiling took over 2 hours, even though it was not a clean build. I believe the reason could do with updating my MacOS or a substantial commit to the wala-next branch (unlikely)) 
+
+### Where I am stuck?
+-I am not sure how we would deal with single-threaded deadlock situations.
+-A little unclear on how to print the AST in a readable format
+-Trying to print things from C++ is not printing anything during compileTime, or rinTime. Where does the printing go?????
+
+### What was learned?
+-Swift may run into deadlock situations even in single-threaded applications. This is due to cases where two variables are pointing to the same space in memory and at least one of them is trying to modify that memory. Swift guarantees that these situations give either compile-time or runtime errors. 
+
+### What is planned for next week?
+- Meet with Ronny on Thursday (virtually) for 2 hours to do "pair programming"
+-Get unstuck on all of my points above.
+-Finish a minimum of 3 functions to parse 3 different instructions
 
 
 
