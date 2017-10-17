@@ -1,7 +1,7 @@
 ### Cadence Report
 Date:
 
-##### Past Week:
+##### Word Done:
 - What you did this past week
 
 ##### Difficulties:
