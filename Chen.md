@@ -1,3 +1,19 @@
+## Cadence Report Date: Oct 22, 2017
+
+##### Past Week:
+* I basically finished half of the ApplyInst. A CAst can be built if there is a call to a "real" function, and all the argument CAst nodes have been created. However, if there is really a call to a built-in unary/binary operator, I cannot separate it from the regular function calls.
+* I took a quick look to (global) variable declaration & usage.
+* I started working on if statements.
+ 
+##### Difficulties: - What you were stuck on, struggled with, or have questions about
+* It is not easy to separate calls to built-in unary/binary operators to regular functions.
+
+##### Learned: - What you learned
+
+##### Next Week: - What you plan to do this upcoming week
+
+
+
 ## Cadence Report Date: Oct 16, 2017
 
 ##### Past Week:
