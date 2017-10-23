@@ -5,12 +5,8 @@
 | Task | Assigned | Target | Progress/Notes |
 | :--- | :---:   | :---:  | :---           |
 | _Type Support_ | | |  | 
-| --> IntegerLiteral | Yaser, Ronny | Code Sprint | |
-| --> StringLiteral | Chen, Lydia | Code Sprint | Investigating const String Literal | 
-| _Internal Admin_ | | | |
-| --> Doodle for Control Flow Session/Meeting Scheduling | Karim | 2017-09-24 | In Progress |
-| --> Add basic types to Issue Tracker | Karim, Jeff | 2017-09-29 | |
-| --> Cadence Report Format | Jeff | 2017-09-24 | In Progress |
+| --> IntegerLiteral | Yaser, Ronny | Ongoing | Investigating Integer Literal |
+| --> StringLiteral | Chen, Lydia | Ongoing | Adding support for String Literal, WALA CAst build structure | 
 
 
 ## Documentation
