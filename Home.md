@@ -4,7 +4,7 @@
 
 | Task | Assigned | Target | Progress/Notes |
 | :--- | :---:   | :---:  | :---           |
-| _Type Support_ | | |  | 
+| _Type Support_ |
 | --> IntegerLiteral | Yaser, Ronny | Ongoing | Investigating Integer Literal |
 | --> StringLiteral | Chen, Lydia | Ongoing | Adding support for String Literal, WALA CAst build structure | 
 
