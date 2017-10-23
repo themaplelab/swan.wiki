@@ -26,6 +26,8 @@
 
 ## References
 
+- [Swift Grammar Documentation (Apple)](https://developer.apple.com/library/content/documentation/Swift/Conceptual/Swift_Programming_Language/zzSummaryOfTheGrammar.html#//apple_ref/doc/uid/TP40014097-CH38-ID458)
+
 - [Swift Intermediate Language - Joe Groff and Chris Lattner (YouTube)](https://www.youtube.com/watch?v=Ntj8ab-5cvE)
     - Nov 2015 at LLVM Developer's Meeting
 
