@@ -4,7 +4,67 @@
 2. I finished the implementation of reading and writing variables.
 3. I tested some cases and found that I might mix up the difference between expression and statement. In somehow the tree-like output looks very strange and I tried to figure out the problem.
 #### Difficulties:
-Since I ask questions in slack as soon as I meet problems, it seems there is no remaining problems for me till now.
+The problem is that if I set FUNCTION_EXPR as a child of block statement, when I test the below code:
+```
+var a = ""
+if (true) {
+        a = a + "x"
+} else {
+        a = a + "y"
+}
+a = a + "z"
+```
+The tree structure returned will present FUNCTION_EXPR twice, such as below:
+```
+FOO: 1836019240:BLOCK
+  LABEL_STMT
+    "BLOCK #1"
+    FUNCTION_EXPR
+      "static Swift.String.+ infix(Swift.String, Swift.String) -> Swift.String"
+  FUNCTION_EXPR
+    "Swift.String.init(_builtinStringLiteral: Builtin.RawPointer, utf8CodeUnitCount: Builtin.Word, isASCII: Builtin.Int1) -> Swift.String"
+  BINARY_EXPR
+    "+"
+    VAR
+      "_T08nodetest1aSSvp"
+    CALL
+      FUNCTION_EXPR
+        "Swift.String.init(_builtinStringLiteral: Builtin.RawPointer, utf8CodeUnitCount: Builtin.Word, isASCII: Builtin.Int1) -> Swift.String"
+      "x"
+      "1"
+      "-1"
+  ASSIGN
+    VAR
+      "_T08nodetest1aSSvp"
+    BINARY_EXPR
+      "+"
+      VAR
+        "_T08nodetest1aSSvp"
+      CALL
+        FUNCTION_EXPR
+          "Swift.String.init(_builtinStringLiteral: Builtin.RawPointer, utf8CodeUnitCount: Builtin.Word, isASCII: Builtin.Int1) -> Swift.String"
+        "x"
+        "1"
+        "-1"
+  GOTO
+    "BLOCK #3"
+```
+But if I remove FUNCTION_EXPR from block statement's children, when I test the below code:
+```
+func add_str(op1:String,op2:String) -> String{
+        return (op1+op2)
+}
+
+var c = add_str(op1:"qwe",op2:"weq")
+```
+it only returns 
+```
+FOO: 2133927002:BLOCK
+  LABEL_STMT
+    "BLOCK #0"
+    "0"
+```
+That's what I am confused about.
 #### Learned:
 1. Global variables are declared and definied using 3 instructions: AllocGlobalInst, GlobalAddrInst, StoreInst. They are read through instructions "Begin Access" "Load Inst" and "End Access", they are written through "Begin Access", "Assign Inst' and "End Access".
 2. The AST structure of reading variables is Node(var) with variable's name as child node, and the ASTs structure of writing values into variables is Node(Assign) with Node(Var)and Node(expression) as children.
