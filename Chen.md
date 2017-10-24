@@ -1,20 +1,21 @@
-## Cadence Report Date: Oct 22, 2017
+## Cadence Report Date: Oct 23, 2017
 
 ##### Past Week:
-* I basically finished half of the ApplyInst. A CAst can be built if there is a call to a "real" function, and all the argument CAst nodes have been created. However, if there is really a call to a built-in unary/binary operator, I cannot separate it from the regular function calls.
+* I basically finished half of the ApplyInst. A CAst can be built if there is a call to a "real" function, and all the argument CAst nodes have been created. However, if there is really a call to a built-in unary/binary operator, I cannot separate it from the regular function calls yet.
 * I took a quick look to (global) variable declaration & definition & usage.
-* I started working on if statements.
+* I worked on if statements.
  
 ##### Difficulties: - What you were stuck on, struggled with, or have questions about
 * It is not easy to separate calls to built-in unary/binary operators to regular functions.
 
 ##### Learned: - What you learned
-* The SIL ASTNode appears to have some information about whether the node is a built-in unary/binary operator (in class Decl). I probably have to somehow retrieve a Decl* from a SILFunction*.
+* The SIL ASTNode appears to have some information about whether the node is a built-in unary/binary operator (in class Decl). I probably have to somehow retrieve a Decl* from a SILFunction*. (I can do this now with Jeff's help)
 * Global variables are declared and definied using 3 instructions: AllocGlobalInst, GlobalAddrInst, StoreInst. They are used via a couple of "Access Instruction"s.
+* SILFunction is a chunk of SIL code that can be called. It is also a container of SILBasicBlocks. A SILBasicBlock is a container of SILInstructions.
 
 ##### Next Week: - What you plan to do this upcoming week
-
-
+* I'm going to continue working on separating built-in binary/unary operators with regular fuction calls
+* I may become less productive this upcoming week, as I have some course projects to do. I will see what else I can do after finishing my course projects.
 
 ## Cadence Report Date: Oct 16, 2017
 
