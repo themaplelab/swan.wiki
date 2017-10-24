@@ -11,7 +11,7 @@ Since I ask questions in slack as soon as I meet problems, it seems there is no 
 3. I found that a SILBasicBlock is a container of SILInstructions because I'm able to retrieve all instructions in a block from a SILBasicBlock.
 #### Next Week:
 * I'm going to finish work on variables and distinct clear between expression and statement.
-* I'm going to help Chen's work on separating built-in binary/unary operators with regular function calls
+* I'm going to help Chen's work on separating built-in binary/unary operators with regular function calls.
 ## Cadence Report Date: 2017.10.17
 #### Past Week:
 1. I made some tests on makeNode() functions and found the relationship between constant numbers such as "1" and their AST means. For example, if I want to create an CAST node whose syntax is "LOOP", I can call makeNode(3). But obviously speaking, it is not practical to use simple constants because there are too many operators and node types.
