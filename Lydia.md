@@ -1,3 +1,29 @@
+## Cadence Report Date: 2017.10.30
+#### Past Week:
+1. I modified the switch statement in WALAWalker so that some previously unhandled cases are now being processed. (<<CopyValueInst>>, <<DestroyValueInst>>, <<BeginBorrowInst>>, <<DebugValueInst>>)
+2. I tried to resolve the problem that expression of function's arguments in CAST can't be presented in CAST tree but I have not finished yet.
+#### Difficulties:
+When an used-defined function is called, its arguments can't be presented well as below:
+```
+func add_str(op1:String,op2:String) -> String{
+    return (op1+op2)
+}
+``
+its CAST tree is like this:
+```
+  LABEL_STMT
+    "BLOCK #0"
+    BINARY_EXPR
+      "+"
+      (null)
+      (null)
+```
+When I checked its arguments' address in <<BeginBorrowInst>> and I found that there is no instructions to create CAST nodes for them. So I wonder how to express arguments of a function no matter whether it is called.
+#### Learned:
+* I learned that debug_value in SIL is to  indicates that the value of a declaration with loadable type has changed value to the specified operand.
+*I learned that load_borrow instruction in SIL creates a borrowed scope in which a read-only borrow value %1 can be used to read the value stored in %0.
+#### Next Week:
+*I will continue working on expressing arguments of user-defined functions in CAST.
 ## Cadence Report Date: 2017.10.23
 #### Past Week:
 1. I worked on a part of if statement.
