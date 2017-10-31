@@ -23,7 +23,7 @@ When I checked its arguments' address in <<BeginBorrowInst>> and I found that th
 * I learned that debug_value in SIL is to  indicates that the value of a declaration with loadable type has changed value to the specified operand.
 *I learned that load_borrow instruction in SIL creates a borrowed scope in which a read-only borrow value %1 can be used to read the value stored in %0.
 #### Next Week:
-*I will continue working on expressing arguments of user-defined functions in CAST.
+* I will continue working on expressing arguments of user-defined functions in CAST.
 ## Cadence Report Date: 2017.10.23
 #### Past Week:
 1. I worked on a part of if statement.
