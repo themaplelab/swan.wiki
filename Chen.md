@@ -1,3 +1,23 @@
+## Cadence Report Date: Oct 30, 2017
+
+##### Past Week:
+* I worked on separating built-in unary/binary operators to regular functions.
+ 
+##### Difficulties: - What you were stuck on, struggled with, or have questions about
+* In an ApplyInst instance, the "arguments" can sometimes be confusing. For example, in the following code:
+```
+var a = ~2
+```
+The unary operator ~ (sometimes? not always?) has three arguments: a GlobalAddrInst, an integer, and a metatype. I am not sure why GlobalAddrInst is passed to this function application.
+
+##### Learned: - What you learned
+* I handled the difficulty discussed above by:
+  * In an unary operation, only use the second last argument
+  * In a binary operation, only use the second and third last argument 
+
+##### Next Week: - What you plan to do this upcoming week
+* I'm going to discuss this with Miss Wu.
+
 ## Cadence Report Date: Oct 23, 2017
 
 ##### Past Week:
