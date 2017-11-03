@@ -18,26 +18,33 @@ Yaser Alkayale
 ### Where I am stuck?
 - Going over the lexical structure, there are a lot of variations as to how Swift can accept things. For instance, Strings can be read with single quotes or triple quotes for longer strings. This in theory should not affect the SIL code that we receive because the parser should deal with them the same way. For this I am not sure, if we should test different input types, or that would not matter for that analysis.
 - Still trying to wrap my head around the code to make changes to the C++ codebase.
+- Added the testFiles directory
+- Made sure to name the test-cases properly so that we can group them and go through them easily with regex expressions.
 ### What was learned?
 - I learned about the lexical structure of the Swift programming language.
-- Learned the problems in testing between 
+- Learned the problems in testing compilers as there are different stages of the compilation process. This leads us to needing specialized cases so that we can test the proper part of the analyzer.
 
 ### What is planned for next week?
 - Contact Lydia and Chen to check with them about what we should test next after the literals.
+- Complete 20 more testFiles for next week.
 
 ===================================================================
 
 ## Tuesday Oct 24, 2017
 ### What was done?<enter>
 - Figured out how to recompile iteratively using Ninja rather than using the compile script.
-- Recompiled the code from scratch multiple times
+- Recompiled the code from scratch multiple times.
+- Spent over 5 hours going over the code and was unable to make any meaningful changes.
 ### Where I am stuck?
-- Still was unable to add any code to th
+- Still was unable to add any code to the C++ codebase.
+- Trying to print out the different outputs to see the SIL structure and other outputs 
 ### What was learned?
 - Learnt about the function that are being connected with the C++ code through the Java code.
+- Have a much better understanding of the higher level design of the Swift compiler code.
 ### What is planned for next week?
 - Start writing a minimum of 10 test-cases for the next week.
 - Contact Chen to go over the code with him and ask him the questions I'm stuck on.
+- Still unsure why we are getting exceptions when running swiftc. Where is it coming from? Should it be suppressed?
 
 ===================================================================
 
@@ -47,11 +54,14 @@ Yaser Alkayale
 - Struggled understanding the codebase in both the Java and C++ side of things.
 - Looked up a lot about the swift codebase itself and worked on understanding Lidya and Chen's code.
 ### Where I am stuck?
-- Recompiling 
+- Recompiling Swift was taking too long. Understanding the code is still a challenge.
 ### What was learned?
+- Adding code to the codebase is not the easiest. There are a lot of unknown parts of the system.
+- Rigorous testing of the specific parts added will be needed.
+
 ### What is planned for next week?
 - Figure out how to recompile only the needed parts rather than recompiling everything from scratch.
-- 
+
 
 ===================================================================
 
