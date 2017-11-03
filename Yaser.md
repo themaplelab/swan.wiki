@@ -6,10 +6,39 @@
 -->
 
 
-
 <h1 align="center">
 Yaser Alkayale
 </h1>
+
+## Tuesday Oct 31, 2017
+
+### What was done?<enter>
+- Went over the lexical structure of the literals in Swift through (https://developer.apple.com/library/content/documentation/Swift/Conceptual/Swift_Programming_Language/LexicalStructure.html)
+- Completed 24 testFiles for testing our harness once that is completed
+### Where I am stuck?
+- Going over the lexical structure, there are a lot of variations as to how Swift can accept things. For instance, Strings can be read with single quotes or triple quotes for longer strings. This in theory should not affect the SIL code that we receive because the parser should deal with them the same way. For this I am not sure, if we should test different input types, or that would not matter for that analysis.
+- Still trying to wrap my head around the code to make changes to the C++ codebase.
+### What was learned?
+### What is planned for next week?
+
+=================================================================================
+
+## Tuesday Oct 124, 2017
+### What was done?<enter>
+### Where I am stuck?
+### What was learned?
+### What is planned for next week?
+
+=================================================================================
+
+## Tuesday Oct 17, 2017
+### What was done?<enter>
+### Where I am stuck?
+### What was learned?
+### What is planned for next week?
+
+
+=================================================================================
 
 ## Tuesday Oct 10, 2017
 
@@ -35,6 +64,7 @@ Yaser Alkayale
 
 
 <enter>
+=================================================================================
 
 ## 2017.09.24
 
