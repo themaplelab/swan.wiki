@@ -19,26 +19,41 @@ Yaser Alkayale
 - Going over the lexical structure, there are a lot of variations as to how Swift can accept things. For instance, Strings can be read with single quotes or triple quotes for longer strings. This in theory should not affect the SIL code that we receive because the parser should deal with them the same way. For this I am not sure, if we should test different input types, or that would not matter for that analysis.
 - Still trying to wrap my head around the code to make changes to the C++ codebase.
 ### What was learned?
+- I learned about the lexical structure of the Swift programming language.
+- Learned the problems in testing between 
+
 ### What is planned for next week?
+- Contact Lydia and Chen to check with them about what we should test next after the literals.
 
-=================================================================================
+===================================================================
 
-## Tuesday Oct 124, 2017
+## Tuesday Oct 24, 2017
 ### What was done?<enter>
+- Figured out how to recompile iteratively using Ninja rather than using the compile script.
+- Recompiled the code from scratch multiple times
 ### Where I am stuck?
+- Still was unable to add any code to th
 ### What was learned?
+- Learnt about the function that are being connected with the C++ code through the Java code.
 ### What is planned for next week?
+- Start writing a minimum of 10 test-cases for the next week.
+- Contact Chen to go over the code with him and ask him the questions I'm stuck on.
 
-=================================================================================
+===================================================================
 
 ## Tuesday Oct 17, 2017
 ### What was done?<enter>
+- Added one untested function to support Integer literals.
+- Struggled understanding the codebase in both the Java and C++ side of things.
+- Looked up a lot about the swift codebase itself and worked on understanding Lidya and Chen's code.
 ### Where I am stuck?
+- Recompiling 
 ### What was learned?
 ### What is planned for next week?
+- Figure out how to recompile only the needed parts rather than recompiling everything from scratch.
+- 
 
-
-=================================================================================
+===================================================================
 
 ## Tuesday Oct 10, 2017
 
@@ -64,9 +79,9 @@ Yaser Alkayale
 
 
 <enter>
-=================================================================================
+===================================================================
 
-## 2017.09.24
+## Sept 24, 2017
 
 ### What was done?<enter>
 Added support for IntegerLiterals. Found this resource that is written by Apple which includes explanations for the Swift instructions that we are trying to translate into WALA nodes. https://github.com/apple/swift/blob/master/docs/SIL.rst
