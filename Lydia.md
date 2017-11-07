@@ -1,7 +1,7 @@
 ## Cadence Report Date: 2017.10.30
 #### Past Week:
 1. I modified the switch statement in WALAWalker so that some previously unhandled cases are now being processed. (CopyValueInst, DestroyValueInst, BeginBorrowInst, DebugValueInst)
-2. I tried to resolve the problem that expression of function's arguments in CAST can't be presented in CAST tree but I have not finished yet.
+2. I tried to resolve the problem that expression of function's arguments in CAST but I have not finished yet.
 #### Difficulties:
 When an used-defined function is called, its arguments can't be presented well as below:
 ```
