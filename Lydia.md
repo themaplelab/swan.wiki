@@ -1,3 +1,14 @@
+## Cadence Report Date: 2017.11.08
+#### Past Week:
+1. I finished the work of expressing arguments normally in user-defined functions.
+2. I implemented the expression of local variables in user-defined functions.
+#### Difficulties:
+* When I declare a local variable in the function with a value assigned to it, I found that there is no SILInstrunction "ASSIGN", but "StoreInst" instead. However, this instruction can be used as many situations such as storing stack pointer while allocating new space. I modify the handler of "StoreInst" so that it will create a "ASSIGN" node if the destination is variable. Till now, all test cases can work well but I ma not sure whether this measure is appropriate enough. 
+#### Learned:
+* I learned how the swift compiler works to deal with the passing of parameters and allocating for local variables.
+#### Next Week:
+1. I will implement the return instruction in CAST.
+2. I plan to go through expression of enumeration and loop of swift in CAST.
 ## Cadence Report Date: 2017.10.30
 #### Past Week:
 1. I modified the switch statement in WALAWalker so that some previously unhandled cases are now being processed. (CopyValueInst, DestroyValueInst, BeginBorrowInst, DebugValueInst)
