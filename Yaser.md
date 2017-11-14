@@ -10,6 +10,42 @@
 Yaser Alkayale
 </h1>
 
+## Tuesday Nov 14, 2017
+### What was done?<enter>
+-Provided test cases for switch statements that take simple integers
+-Provided test cases for switch statements that take enum values
+-Switch statements with a tuple as the switch value
+-Switch statements with derived type by switching on localized enum within a different struct
+-Created functions to overload operators for a given class/struct
+-Variable initialization within a struct using a switch statement. Very cool syntactic sugar provided by swift!
+### Where I am stuck?<enter>
+-What should I prioritize next? Should I just go to the next file, or is there one in particular I should look at?
+-Can I get some feedback on the test cases? Are they good? or should I do something differently.
+### What was learned?<enter>
+-Function input parameters have a lot of things not found in different languages. A variable can have two names one for the function to use and one to be used when calling the function. That is very cool, but can be confusing.
+-Never knew variables could be initialized like this using an "anonymous" switch statement. I find it fascinating!
+-Derived types for switches with enums makes it so much easier and less cluttered.
+
+### What is planned for next week?<enter>
+Continue working on as many files as I can.
+
+
+## Tuesday Nov 17, 2017
+### What was done?<enter>
+-Went over the iPhone application provided by Kareem
+-Fixed bugs found in the application
+-Fixed XCode certificate and signing problems
+-Loaded the App onto the iphone and simulator
+-Created generic testCases for classes and string intropolation found in the testFiles folder
+### Where I am stuck?<enter>
+-Not sure what type of testCases to work on from here.
+### What was learned?<enter>
+-I learnt a lot more about Swift syntax and how it deals with classes.
+-Learnt the problems that arise with XCode and how to fix some of them
+-Learned how to navigate an XCode project
+### What is planned for next week?<enter>
+-Disect the code provided by Karim and add test cases that will cover pretty much everything in it.
+
 ## Tuesday Oct 31, 2017
 
 ### What was done?<enter>
