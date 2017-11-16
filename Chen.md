@@ -3,15 +3,20 @@ We are currently working on translating the binary operators in Swift to their c
 
 var a = true && false
 
-We understand that && and || are special binary operators, as they involve short-circuitings. However, the output is very confusing and beyond what we would expect for a simple implementation of the short-circuiting mechanism. Specifically, we are not sure about:
+We understand that && and || are special binary operators, as they involve short-circuitings. However, the output is very confusing and beyond what we would expect for a simple implementation of the short-circuiting mechanism. Our current understanding is that:
+
+1. The TryApplyInst calls Swift.Bool.|| infix(). This function takes a boolean value as input. When the boolean is true, it does nothing. When the boolean is false, it throws an exception. Essentially, it "guesses" whether the input can be the result of ||.
+2. TryApplyInst jumps to different basic blocks depending on whether or not an exception is thrown.
+
+We are not sure about:
 
 1. Why and how closures are involved
 2. What "@error Error" means
 3. Why and how ThinToThickFunctionInst is involved
-4. Why and how TryApplyInst is involved
+4. Why TryApplyInst jumps to UnreachableInst when an exception is thrown
+5. Why there are more than one SILFunctions involved
 
 At your convenience, we think it will be most helpful if you can explain all the SIL instructions in the attached file line by line, in plain English.
-
 
 ## Cadence Report Date: Oct 30, 2017
 
