@@ -1,3 +1,18 @@
+## Email
+We are currently working on translating the binary operators in Swift to their corresponding representations in WALA. Attached is the SIL output we obtained from compiling this Swift code:
+
+var a = true && false
+
+We understand that && and || are special binary operators, as they involve short-circuitings. However, the output is very confusing and beyond what we would expect for a simple implementation of the short-circuiting mechanism. Specifically, we are not sure about:
+
+1. Why and how closures are involved
+2. What "@error Error" means
+3. Why and how ThinToThickFunctionInst is involved
+4. Why and how TryApplyInst is involved
+
+At your convenience, we think it will be most helpful if you can explain all the SIL instructions in the attached file line by line, in plain English.
+
+
 ## Cadence Report Date: Oct 30, 2017
 
 ##### Past Week:
