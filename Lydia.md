@@ -1,3 +1,14 @@
+## Cadence Report Date: 2017.11.23
+#### Past Week:
+1. I tried to implement translation of logic AND and logic OR.
+#### Difficulties:
+1. In my opinion, "TryApplyInst" corresponds to "try" and "catch" structure in c language. However, in this case, there is no "catchInst" but only ""TryApplyInst", so I have no idea about how to translate this instruction into two part.
+2. TryApplyInst calls Swift.Bool.&& infix() in this case, and its arguments are the first bool literal and a function reference which creates the second bool. This function is created while compiling swift code, so I am not very clear what the final CAST should be look like.
+#### Learned:
+* For those functions created during compilation, we can find their definition code through the address of SILFunction.
+* TryApplyInst will has two destination Basic Block. When the funciton returns, control resumes in either the normal destination (if it returns with "return") or the error destination (if it returns with "throw").
+#### Next Week:
+* I will finish the translation of logic AND and logic OR.
 ## Cadence Report Date: 2017.11.15
 #### Past Week:
 1. I supplemented some functions for the handler of "BranchInst" so that it will create an ASSIGN node while binding given values to arguments for destination basic block.
