@@ -10,6 +10,24 @@
 Yaser Alkayale
 </h1>
 
+### What was done?<enter>
+### Where I am stuck?
+### What was learned?
+### What is planned for next week?
+-<enter>
+## Tuesday Nov 21, 2017
+### What was done?
+-Watched video explaining the project and the ideas behind it.
+### Where I am stuck?
+### What was learned?
+-Local reasoning is the idea that the data structures we create should be localized to our specific needs.
+-Composition is the idea to not use inheritance and try and use specific instances of a given class in our local code. This helps us not worry about dependencies for neither super nor subclasses.
+-We can create protocols and get any class to extend them using the extension semantics. This is very important as we can modify classes from other libraries to ensure that they implement given functionality so that we can use them in our program and avoid major bugs.
+
+### What is planned for next week?
+-Add 10 more testcases that would allow us to catch the bugs that are in the code.
+
+
 ## Tuesday Nov 14, 2017
 ### What was done?<enter>
 -Provided test cases for switch statements that take simple integers
