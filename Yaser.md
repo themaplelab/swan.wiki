@@ -35,20 +35,20 @@ when printing out an object (struct or class) CustomStringConvertible is needed 
 
 ## Tuesday Nov 21, 2017
 ### What was done?
--Removed the file from the app which was added by accident to the wala-next branch.
--Watched video explaining the project and the ideas behind it.
--Cleaned up test cases from the previous week by adding more meaningful header comments and splitting some test cases out so that they are more explicit in what they are testing
+- Removed the file from the app which was added by accident to the wala-next branch.
+- Watched video explaining the project and the ideas behind it.
+- Cleaned up test cases from the previous week by adding more meaningful header comments and splitting some test cases out so that they are more explicit in what they are testing
 ### Where I am stuck?
--Picking the exact next class to work on continues to be a challenge, but I believe that I am on the right track.
+- Picking the exact next class to work on continues to be a challenge, but I believe that I am on the right track.
 ### What was learned?
--The code for the App is available online for anyone to download. I was super scared for including a file from the app in the project, but now it is removed.
--Local reasoning is the idea that the data structures we create should be localized to our specific needs.
--Composition is the idea to not use inheritance and try and use specific instances of a given class in our local code. This helps us not worry about dependencies for neither super nor subclasses.
--We can create protocols and get any class to extend them using the extension semantics. This is very important as we can modify classes from other libraries to ensure that they implement given functionality so that we can use them in our program and avoid major bugs.
--Xcode is the best tool to navigate the files because it adds a lot of structure to the files and folders that are not found in a simple system viewer.
+- The code for the App is available online for anyone to download. I was super scared for including a file from the app in the project, but now it is removed.
+- Local reasoning is the idea that the data structures we create should be localized to our specific needs.
+- Composition is the idea to not use inheritance and try and use specific instances of a given class in our local code. This helps us not worry about dependencies for neither super nor subclasses.
+- We can create protocols and get any class to extend them using the extension semantics. This is very important as we can modify classes from other libraries to ensure that they implement given functionality so that we can use them in our program and avoid major bugs.
+- Xcode is the best tool to navigate the files because it adds a lot of structure to the files and folders that are not found in a simple system viewer.
 
 ### What is planned for next week?
--Add 10 more testcases that would allow us to catch the bugs that are in the code.
+- Add 10 more testcases that would allow us to catch the bugs that are in the code.
 
 ===================================================================
 
