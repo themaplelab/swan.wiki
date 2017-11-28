@@ -12,14 +12,20 @@ Yaser Alkayale
 
 ## Tuesday Nov 28, 2017
 ### What was done?<enter>
--Added ten test cases
--Tested extensions, and 
+- Added ten test cases
+- Tested extensions of structures
+- Special switch statement where variables are bound within a case
+- Tested fileprivate keyword where an object is only instantiable within the file it is written in
+- toString for objects using the CustomStringConvertible
+- Testing localized structs within other structs. This helps us create extra functionality that cannot be used outside
 ### Where I am stuck?
--How do I compile multiple files and have them access elements from each other using commandline.
+- How do I compile multiple files and have them access elements from each other using commandline.
 - what is this ```var dreamDidChange: ((Dream) -> Void)?```
 ### What was learned?
--toString in Swift is actually just a property names "description", and the compiler searches for it
-when printing out an object (struct or class)
+- toString in Swift is actually just a property names "description", and the compiler searches for it
+when printing out an object (struct or class) CustomStringConvertible is needed to be extended
+- An extension is basically a way for us to add extra functionality into a struct or a class
+
 ### What is planned for next week?
 -Finish the last ten test cases of the semester!
 -<enter>
