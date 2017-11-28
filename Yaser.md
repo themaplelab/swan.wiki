@@ -9,12 +9,16 @@
 <h1 align="center">
 Yaser Alkayale
 </h1>
-
+## Tuesday Nov 28, 2017
 ### What was done?<enter>
 ### Where I am stuck?
 ### What was learned?
 ### What is planned for next week?
 -<enter>
+
+===================================================================
+
+
 ## Tuesday Nov 21, 2017
 ### What was done?
 -Watched video explaining the project and the ideas behind it.
@@ -27,6 +31,7 @@ Yaser Alkayale
 ### What is planned for next week?
 -Add 10 more testcases that would allow us to catch the bugs that are in the code.
 
+===================================================================
 
 ## Tuesday Nov 14, 2017
 ### What was done?<enter>
@@ -47,6 +52,7 @@ Yaser Alkayale
 ### What is planned for next week?<enter>
 Continue working on as many files as I can.
 
+===================================================================
 
 ## Tuesday Nov 17, 2017
 ### What was done?<enter>
@@ -63,6 +69,8 @@ Continue working on as many files as I can.
 -Learned how to navigate an XCode project
 ### What is planned for next week?<enter>
 -Disect the code provided by Karim and add test cases that will cover pretty much everything in it.
+
+===================================================================
 
 ## Tuesday Oct 31, 2017
 
