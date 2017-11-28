@@ -12,9 +12,16 @@ Yaser Alkayale
 
 ## Tuesday Nov 28, 2017
 ### What was done?<enter>
+-Added ten test cases
+-Tested extensions, and 
 ### Where I am stuck?
+-How do I compile multiple files and have them access elements from each other using commandline.
+- what is this ```var dreamDidChange: ((Dream) -> Void)?```
 ### What was learned?
+-toString in Swift is actually just a property names "description", and the compiler searches for it
+when printing out an object (struct or class)
 ### What is planned for next week?
+-Finish the last ten test cases of the semester!
 -<enter>
 
 ===================================================================
