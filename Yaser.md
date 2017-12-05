@@ -12,9 +12,21 @@ Yaser Alkayale
 
 ## Tuesday Dec 5, 2017
 ### What was done?<enter>
-- What is? @IBOutlet var imageView: UIImageView!
+##### Implemented testcases the following features:
+- didSet and willSet which are two functions that get executed around the time a variable is being set
+- the required keyword which required the user to use a given initializer so that a protocol is guaranteed to be implemented properly.
+- final keyword which doesn't allow a class to be inherited by anything else.
+- Failable initializers are probably the coolest feature so far. It allows us to return a nil pointer if an object could not be created within the constructor. Most other languages I know force you to construct an object once a constructor is called but Swift doesn't.
+-  nil coalescing operator is syntactic sugar to allow us to set a variable to something and set it to something else if the firsr thing is nil.
+- static keyword is very similar to most other languages.
+- private and public vars
+- multicase switch statements
+- numeric operations were added to test what kind of optimization the compiler does before moving to the SIL stage.
+
 ### Where I am stuck?
+- What is? @IBOutlet var imageView: UIImageView!
 ### What was learned?
+- Learnt about all the different cases up
 ### What is planned for next week?
 
 ## Tuesday Nov 28, 2017
