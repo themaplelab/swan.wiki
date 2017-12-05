@@ -10,6 +10,13 @@
 Yaser Alkayale
 </h1>
 
+## Tuesday Dec 5, 2017
+### What was done?<enter>
+- What is? @IBOutlet var imageView: UIImageView!
+### Where I am stuck?
+### What was learned?
+### What is planned for next week?
+
 ## Tuesday Nov 28, 2017
 ### What was done?<enter>
 - Added ten test cases
