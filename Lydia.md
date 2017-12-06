@@ -6,7 +6,7 @@
 1. I don’t know what the right CAST should be, especially the construction of array.
 2. There are 4 different types of CAstNode ARRAY_LITERAL ARRAY_REF OBJECT_LITERAL OBJECT_REF I don’t know which one should I use.
 #### Learned:
-* I understand the distinction between "let" and "var". Using "let" means the declared object is a constant so it can not be modified afterwords. 
+1. I understand the distinction between "let" and "var". Using "let" means the declared object is a constant so it can not be modified afterwords. 
 ```
 var names = [“Anna”, “Alex”, “Brian”, “Jack”]
 for name in names {
@@ -21,7 +21,7 @@ for var name in names {
          name = "a "+name
 }
 ```
-* I find that for the code:
+2. I find that for the code:
 ```
  var names = [“Anna”, “Alex”, “Brian”, “Jack”]
 ```
