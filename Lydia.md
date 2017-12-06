@@ -1,3 +1,16 @@
+## Cadence Report Date: 2017.12.05
+#### Past Week:
+1. I finished the translation of logic AND and logic OR.
+2. I went through the implementation ForIn Loop in swift and tried to translate reading and writing of array.
+#### Difficulties:
+1. I don’t know what the right CAST should be, especially the construction of array.
+2. There are 4 different types of CAstNode ARRAY_LITERAL ARRAY_REF OBJECT_LITERAL OBJECT_REF I don’t know which one should I use.
+#### Learned:
+* I find that for the code:
+```
+ var names = [“Anna”, “Alex”, “Brian”, “Jack”]
+```
+swift firstly allocate uninitialized array and assign string to corresponding address, the it initialized this array and assign this array to variable “names”.
 ## Cadence Report Date: 2017.11.23
 #### Past Week:
 1. I tried to implement translation of logic AND and logic OR.
