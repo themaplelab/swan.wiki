@@ -6,9 +6,31 @@
 -->
 
 
+
+
 <h1 align="center">
 Yaser Alkayale
 </h1>
+
+## Tuesday Dec 12, 2017
+### What was done?
+- Mutating and non-mutating functions. Basically if a function is mutating, it has the ability to modify instance variables of a class.
+- typealias keyword. It has similar behaviour to typedef in C++;
+- associatedtype allows us to have more flexibility in the types of instance variables that we can have when implementing a protocol.
+- *hopefully* comprehensive testing of the most common array functions
+- Very simple import statement
+- Using the super keyword to access superclass variables.
+- using "inout" keyword to pass variables by reference and allowing them to be modified.
+- Creating a generic function with inout keyword to modify different types.
+- Using "where" clauses to allow us to have specialized extensions and specialized for loops.
+
+### Where I am stuck?
+- No where :)
+### What was learned?
+- Everything mentioned in the done section was well researched.
+### What is planned for next week?
+- Enjoy the break!
+
 
 ## Tuesday Dec 5, 2017
 ### What was done?<enter>
