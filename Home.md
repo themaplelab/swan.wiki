@@ -1,14 +1,5 @@
 # Swift-WALA Knowledge Base 
 
-## Status
-
-| Task | Assigned | Target | Progress/Notes |
-| :--- | :---:   | :---:  | :---           |
-| _Type Support_ |
-| --> IntegerLiteral | Yaser, Ronny | Ongoing | Investigating Integer Literal |
-| --> StringLiteral | Chen, Lydia | Ongoing | Adding support for String Literal, WALA CAst build structure | 
-
-
 ## Documentation
 - [[Jeff's Getting Started Guide: Eclipse, WALA, and swift-wala|Getting Started]]
 
