@@ -4,7 +4,7 @@ This will outline the steps to getting started on Swift-WALA.
 
 ### Build WALA
 
-See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started) guide to install WALA.  If these instructions are giving you issues, below are the steps I followed to get WALA working on macOS 10.12.6 (MacBook Pro), Windows 10 (Surface Pro 4, MacBook Pro Boot Camp), and Ubuntu 16.04 (VMWare on Windows 10 on Surface Pro 4).  [Last Updated: Aug 2017]
+See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started) guide to install WALA.  If these instructions are giving you issues, below are the steps I followed to get WALA working on macOS 10.13.2 (MacBook Pro). [Last Updated: Jan 2018 - previously verified for Windows 10 (Surface Pro 4, MacBook Pro Boot Camp), and Ubuntu 16.04 (VMWare on Windows 10 on Surface Pro 4)
 
 - You may need Maven if you don't already have it installed.  On Mac and Linux, you can check with ```mvn -version```.  If you don't have it, (Mac) ```brew install maven``` (see [Homebrew](https://brew.sh/) for install information if you don't have brew installed) or (Ubuntu) ```sudo apt-get install maven```.
 
@@ -62,7 +62,7 @@ See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started
 
 ## Build Swift-WALA
 
-- ```git clone https://github.com/uasys/swift-wala```
+- ```git clone https://github.com/themaplelab/swift-wala```
 
 - ```export SWIFT_WALA_HOME="<path/to/swift-wala>"```
 
@@ -70,7 +70,7 @@ See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started
 
 ## Build Swift for WALA Integration
 
-The original [Apple documentation](https://github.com/apple/swift/blob/master/README.md) has most of the steps needed to make Swift-WALA integration work, but some of the steps are slightly different for WALA integration capability.  Please see Jeff's [[Install Notes]] for the detailed instructions.
+The original [Apple documentation](https://github.com/apple/swift/blob/master/README.md) has most of the steps needed to make Swift-WALA integration work, but some of the steps are slightly different for WALA integration capability.  Please see Jeff's [[Install Notes]] for the detailed instructions.  You **must** read Jeff's Install Notes first before attempting the Swift build and follow them alongside the Apple build directions, or the build will fail!
 
 ## Working with Swift-WALA
 
