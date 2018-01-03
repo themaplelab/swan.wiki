@@ -7,7 +7,7 @@ Working directory in this example is ~/WalaSwift
 Working WALA build is at ~/WalaSwift/WALA
 
 ******Machine Profile:******
-*  	macOS Sierra 10.12.6
+*  	macOS Sierra 10.13.2
 * 	java: 1.8.0.131 64-bit
 
 ### The Process
@@ -27,17 +27,16 @@ Working WALA build is at ~/WalaSwift/WALA
 
 - ```source``` your updated file
 
-- [Mac] Download Xcode 9 (as of 21 Sep 2017; check the [Apple Swift Readme](https://github.com/apple/swift) to see if the requirement has changed)
+- [Mac] Download Xcode 9.2 (as of 3 Jan 2018; check the [Apple Swift Readme](https://github.com/apple/swift) to see if the requirement has changed)
 
-- Install Xcode Beta to your /Applications folder
+- Install Xcode to your /Applications folder.  Run Xcode to see if it needs to install additional components.
 
 - [Optional] If you've been using an Xcode Beta build, switch your Xcode environment back to Xcode official
     * ```sudo xcode-select --switch /Applications/Xcode.app/```
 
 - Confirm that you have the correct tools after switching
     * ```clang --version```
-        * Xcode 8.x.x shows "Apple LLVM version 8.1.0 (clang-802.0.42)" at the time of this writing
-        * Note: Xcode 9 is using Apple LLVM Version 9.0.0 (clang-900.0.34)
+        * Note: Xcode 9.2 is using Apple LLVM Version 9.0.0 (clang-900.0.39.2)
 
 - [Ubuntu] Run the big ```sudo apt-get``` command from the Apple Swift Readme documentation.
 
@@ -48,7 +47,7 @@ Working WALA build is at ~/WalaSwift/WALA
     * ```> cd swift-source```
 
 - Clone the wala branch of the uasys/swift repo: 
-    * ```swift-source> git clone -b wala https://github.com/uasys/swift/```
+    * ```swift-source> git clone -b wala https://github.com/themaplelab/swift/```
 
 - Move into the swift directory: 
     * ```cd swift```
