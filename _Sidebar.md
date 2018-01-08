@@ -5,15 +5,11 @@
 [[Suggestions]]
 
 Task Trackers:
-- [[Chen]]
-- [[Lydia]]
-- [[Ronny]]
-- [[Yaser]]
+- To Be Added
 - [[Cadence Report Format]]
 
 Meetings
-- [[2017.10.10]]
-- [[2017.10.03]]
-- [[2017.09.25]]
+- To Be Added
 
-[uasys swift/wala](https://github.com/uasys/swift/tree/wala)
+[themaplelab swift/wala](https://github.com/themaplelab/swift/tree/wala)
+[Archived Pages](https://github.com/themaplelab/swift-wala/wiki/Archived-Pages)
