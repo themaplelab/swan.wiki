@@ -2,8 +2,6 @@
 
 [[Getting Started]]
 
-[[Suggestions]]
-
 Task Trackers:
 - To Be Added
 - [[Cadence Report Format]]
