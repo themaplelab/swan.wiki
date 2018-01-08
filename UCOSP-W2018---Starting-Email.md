@@ -18,7 +18,7 @@ The WALA and Swift-WALA build help are at: https://github.com/themaplelab/swift-
 Once that’s complete, the Swift Compiler for WALA Integration build help is at: https://github.com/themaplelab/swift-wala/wiki/Install-Notes (our current branch of swift is wala-merge, not wala or wala-next; this will be merged back to wala once validation is complete, we’re still in-progress for getting up to date with Apple’s latest changes since the last UCOSP semester).  Please note after you pull the wala-merge branch that if you are building on macOS, you may need to comment out InstrKindInfoGetter::get() in order for it to compile successfully.  We’re working on that at the moment, as you may have seen from the chatter on #general.
 
 Once you’re built, or as you build, depending on how long the process takes you, you may want to look at some files of interest to get some bearings on the project thus far.  In particular:
-
+```
 - swift/lib/WALASupport/
   * WALAWalker.cpp: the overarching structure that links in to the Swift compiler
   * InstrKindInfoGetter.cpp: where we’re doing the bulk of handling of SILInstructions to CAst
@@ -30,7 +30,7 @@ Once you’re built, or as you build, depending on how long the process takes yo
   * SIL/SILInstruction.h
   * SIL/SILValue.h
   * SIL/SILLocation.h
-
+```
 Please let us know as you run into issues or have questions so we can help you out right away!  While it’s valuable to problem-solve things and figure out how all the pieces come together, I think it’s more important to get to the start state of having everything built so that you can problem-solve what’s really important for this semester, the continuation of the project and adding support for more types and analyses, so we don’t want you to get stuck on the build process.
 
 I think that’s more than enough to get you started for now - please keep in touch over Slack (or email as needed) and keep us up to date on your progress!  I know I’ve front-loaded you with a firehose of stuff, so just take it one step at a time and you shouldn’t have any issues getting built and tested.  Good luck, and again don’t hesitate to say something on Slack if you run into any issues!  I’ll be following up in a little bit once your workspaces are set up on our server to get you access and send instructions on how to connect.
