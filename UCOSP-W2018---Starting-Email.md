@@ -20,16 +20,16 @@ Once that’s complete, the Swift Compiler for WALA Integration build help is at
 Once you’re built, or as you build, depending on how long the process takes you, you may want to look at some files of interest to get some bearings on the project thus far.  In particular:
 
 - swift/lib/WALASupport/
- - WALAWalker.cpp: the overarching structure that links in to the Swift compiler
- - InstrKindInfoGetter.cpp: where we’re doing the bulk of handling of SILInstructions to CAst
- - BasicBlockLabeller and SymbolTable are helpers for WALAWalker/InstrKindInfoGetter
+  - WALAWalker.cpp: the overarching structure that links in to the Swift compiler
+  - InstrKindInfoGetter.cpp: where we’re doing the bulk of handling of SILInstructions to CAst
+  - BasicBlockLabeller and SymbolTable are helpers for WALAWalker/InstrKindInfoGetter
 
 - swift/include/swift/
- - SIL/SILBasicBlock.h
- - SIL/SILFunction.h
- - SIL/SILInstruction.h
- - SIL/SILValue.h
- - SIL/SILLocation.h
+  - SIL/SILBasicBlock.h
+  - SIL/SILFunction.h
+  - SIL/SILInstruction.h
+  - SIL/SILValue.h
+  - SIL/SILLocation.h
 
 Please let us know as you run into issues or have questions so we can help you out right away!  While it’s valuable to problem-solve things and figure out how all the pieces come together, I think it’s more important to get to the start state of having everything built so that you can problem-solve what’s really important for this semester, the continuation of the project and adding support for more types and analyses, so we don’t want you to get stuck on the build process.
 
