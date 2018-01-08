@@ -24,12 +24,3 @@
 - [The secret life of types in Swift - Slava Pestov (Medium)](https://medium.com/@slavapestov/the-secret-life-of-types-in-swift-ff83c3c000a5)
 
 - [How to talk to your kids about SIL type use - Slava Pestov (Medium)](https://medium.com/@slavapestov/how-to-talk-to-your-kids-about-sil-type-use-6b45f7595f43)
-
-## Meeting Notes
-- [[Meeting Notes: 2017-09-24 (Karim Ali, Jeff Cho, Julian Dolby, UCOSP Team)|Meeting 2017-09-24]]
-
-- [[Meeting Notes: 2017-08-30 (Karim Ali, Jeff Cho, Julian Dolby)|Meeting 2017-08-30]]
-
-- [[Meeting Notes: 2017-08-09 (Karim Ali, Jeff Cho, Julian Dolby)|Meeting-2017-08-09]]
-
-- [[Meeting Notes: 2017-07-31 (Karim Ali, Jeff Cho, Devin Coughlin, Julian Dolby)|Meeting-2017-07-31]]
