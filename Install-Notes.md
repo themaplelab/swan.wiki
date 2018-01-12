@@ -60,7 +60,7 @@ Working WALA build is at ~/WalaSwift/WALA
     * ```swift> git checkout wala```
 
 - Now run the build script with tests: 
-    * ```swift> utils/build-script -r -t ```
+    * ```swift> utils/build-script -r ```
         * Up to 2-hour initial clean build on rMBP i7-4980HQ with 16 GB RAM
         * If integration worked, you should see a ton of "FOO:" and "CAstValue: 3.7" output near the end.
 
