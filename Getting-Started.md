@@ -66,7 +66,7 @@ See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started
 
 - ```export SWIFT_WALA_HOME="<path/to/swift-wala>"```
 
-- Import ibm.com.wala.cast.swift into Eclipse to build it.
+- Import com.ibm.wala.cast.swift into Eclipse to build it or run ```ant``` in the com.ibm.wala.cast.swift directory if you are running headless
 
 ## Build Swift for WALA Integration
 
