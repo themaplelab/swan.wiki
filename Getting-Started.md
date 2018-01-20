@@ -42,7 +42,7 @@ See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started
         - pdfview_exe = "C:/Program Files (x86)/Adobe/Acrobat Reader DC/Reader/AcroRd32.exe"
         - dot_exe = "C:/Program Files/graphviz-2.38/release/bin/dot.exe"
     - On my Ubuntu:
-        - pdfview_exe = usr/bin/evince (default viewer)
+        - pdfview_exe = /usr/bin/evince (default viewer)
         - dot_exe = /usr/bin/dot (after sudo apt install graphviz)
 
 - Import WALA into Eclipse.
