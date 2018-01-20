@@ -12,7 +12,7 @@ See the WALA [Getting Started](https://github.com/wala/WALA/wiki/Getting-Started
     - WALA is now Oxygen-compliant.
     - Make sure that you download the correct 32- or 64-bit version based on the Java version you have, not the architecture you are running on.  If you're not sure, open a Terminal or Command Prompt and check ```java -d32 -version``` and ```java -d64 -version```.  If you are running 32 or 64-bit Java, it will tell you for -d32 or -d64, and give you an Error if it does not support that JVM.
     - If you are on Ubuntu and don't have Java installed:
-        * sudo add-apt-repository ppa:webup8team/java
+        * sudo add-apt-repository ppa:webupd8team/java
         * sudo apt update; sudo apt install oracle-java8-installer
         * sudo update-alternatives --config java (check Java installs and copy the path to your preferred one)
         * sudo nano /etc/environment
