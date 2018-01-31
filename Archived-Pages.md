@@ -1,6 +1,5 @@
 # UCOSP 2018
 * [Starting Email](https://github.com/themaplelab/swift-wala/wiki/UCOSP-W2018---Starting-Email)
-* [Mark Task Tracker](https://github.com/themaplelab/swift-wala/wiki/UCOSP-W2018---Mark-Task-Tracker)
 # UCOSP 2017
 * [End of Semester Suggestions](https://github.com/themaplelab/swift-wala/wiki/Suggestions)
 * [Chen Task Tracker](https://github.com/themaplelab/swift-wala/wiki/Chen)
