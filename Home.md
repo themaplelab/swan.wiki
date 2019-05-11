@@ -1,13 +1,8 @@
 # Swift-WALA Knowledge Base 
 
 ## Documentation
-- [[Jeff's Getting Started Guide: Eclipse, WALA, and swift-wala|Getting Started]]
 
-- [[Jeff's Install Notes: Swift for WALA Integration|Install Notes]]
-
-- [[Jeff's Misc Notes|Misc Notes]]
-
-- [Apple's Swift Compilation Documentation (Github)](https://github.com/apple/swift/blob/master/README.md)
+- [Apple's Swift repository which includes compilation documentation (Github)](https://github.com/apple/swift/blob/master/README.md)
 
 - [Apple Documentation on SIL (Github)](https://github.com/apple/swift/blob/master/docs/SIL.rst)
 
