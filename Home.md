@@ -1,4 +1,4 @@
-# Swift-WALA Knowledge Base 
+# SWAN Knowledge Base 
 
 ## Documentation
 
