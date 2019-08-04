@@ -1,3 +1,7 @@
+# NOTE
+**SWAN started out as a UCOSP W2018 project, so this archive mostly consists of meeting notes, reports, etc. from that group.**
+
+----------------
 # Page: 2017.09.25
 - a walk through the WALA codebase
 - com.ibm.wala.cast.tree.CAstNode
@@ -1161,5 +1165,4 @@ Another thing is that Swift does not have many primitive operations in its SIL r
 More collaboration with Jeff so that we can possibly change the implementation to get more meaningful data structures from LLVM. Another thing is that I will keep in mind to make as good documentation as possible as we go. If I understand any part well, I will make sure to document it so that others who pick up the project will have the ability to get started on it more efficiently.
 
 <enter>
-
 
