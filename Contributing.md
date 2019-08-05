@@ -1,5 +1,7 @@
 # Contributing to SWAN
 
+## IDE setup
+
 1. Follow the instructions in the Readme.
 2. Open up `swan/` in IntelliJ IDEA. 
 3. Select `Import Module from Gradle` - This should appear in the bottom left corner of your IDE.
@@ -10,3 +12,5 @@
 ### (Optional) CLion IDE
 1. Open `swan/ca.maple.swan.translator/` in CLion.
 2. Change the paths in `swan/ca.maple.swan.translator/CMakeLists.txt` under the comment `# CHANGE THESE` to those you set in `gradle.properties`.
+
+When you change the C++ code, in CLion or IDEA, you must recompile it using `./gradlew assemble` in order for SWAN to use the updated shared library. If you are just want to see if the translator builds in CLion, you can use the build `swiftWala` command.
