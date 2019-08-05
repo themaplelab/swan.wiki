@@ -1,0 +1,12 @@
+# Contributing to SWAN
+
+1. Follow the instructions in the Readme.
+2. Open up `swan/` in IntelliJ IDEA. 
+3. Select `Import Module from Gradle` - This should appear in the bottom left corner of your IDE.
+4. Select `Use auto-import`, "Use Gradle 'wrapper' task configuration`, and the Gradle JVM should be `Use Project JDK`. Press OK.
+
+**Note:** If you change any C++ code, the IDE will not rebuild the shared library as it does not recognize C++ source. You will have to manually rebuild using `./gradlew assemble`.
+
+### (Optional) CLion IDE
+1. Open `swan/ca.maple.swan.translator/` in CLion.
+2. Change the paths in `swan/ca.maple.swan.translator/CMakeLists.txt` under the comment `# CHANGE THESE` to those you set in `gradle.properties`.
