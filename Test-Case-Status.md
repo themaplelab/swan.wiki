@@ -34,9 +34,9 @@
 | test30-stringLiteralIntropolation.swift | ✅ | ❌ |  |
 | test31-stringClasses.swift | ❌ | ❌ | fatal JVM error @ `swan::WALAInstance::getCAstEntityInfo()` but this location may not be correct, there are few `ERROR: Apply site's Callee is empty!` so that may have something to do with it |
 | test32-stringClasses.swift | ❌ | ❌ | fatal JVM error @ `swan::WALAInstance::getCAstEntityInfo()` but this location may not be correct, there are few `ERROR: Apply site's Callee is empty!` so that may have something to do with it |
-| test33-stringClasses.swift | ❌ | ❌ | `ERROR: Returning nullptr from findAndRemoveCAstNode. Exiting...` |
+| test33-stringClasses.swift | ✅ | ❌ | |
 | test34-stringFunctions.swift | ✅ | ❌ |  |
-| test35-uncheckedEnumData.swift | ❌ | ❌ | `ERROR: Returning nullptr from findAndRemoveCAstNode. Exiting...` |
+| test35-uncheckedEnumData.swift | ❌ | ❌ | `ERROR: Returning nullptr from findAndRemoveCAstNode. Exiting...` This error occurs because `switch_enum` isn't correctly translated and doesn't handle basic block arguments. |
 
 ## `standardSuite/lucidDreamsTests/model/`
 | File | No Exception | IR Verified | Notes |
