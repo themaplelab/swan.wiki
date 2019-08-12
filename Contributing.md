@@ -9,8 +9,10 @@
 
 **Note:** If you change any C++ code, the IDE will not rebuild the shared library as it does not recognize C++ source. You will have to manually rebuild using `./gradlew assemble`.
 
-### (Optional) CLion IDE
+### (Optional) CLion IDE or Qt Creator
 1. Open `swan/ca.maple.swan.translator/` in CLion.
 2. Change the paths in `swan/ca.maple.swan.translator/CMakeLists.txt` under the comment `# CHANGE THESE` to those you set in `gradle.properties`.
 
-When you change the C++ code, in CLion or IDEA, you must recompile it using `./gradlew assemble` in order for SWAN to use the updated shared library. If you are just want to see if the translator builds in CLion, you can use the build `swiftWala` command.
+I recommend using Qt Creator instead of CLion (at least on macOS) as CLion tends to be very resource heavy when indexing, unlike Qt Creator.
+
+When you change the C++ code, in any IDE, you must recompile it using `./gradlew assemble` in order for SWAN to use the updated shared library. If you are just want to see if the translator builds in CLion, you can use the build `swiftWala` command.
