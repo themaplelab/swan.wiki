@@ -118,7 +118,12 @@ AST (`DECL_STMT`s omitted for readability):
     "0"
   ASSIGN
     VAR
-      "0x7ff22cd64bb0"
+      "out.sourced : Swift.String"
+    NEW
+      "$String"
+  ASSIGN
+    VAR
+      "0x7fc0c74a92e0"
     CALL
       FUNCTION_EXPR
         "out.source() -> Swift.String"
@@ -127,31 +132,32 @@ AST (`DECL_STMT`s omitted for readability):
     VAR
       "out.sourced : Swift.String"
     VAR
-      "0x7ff22cd64bb0"
+      "0x7fc0c74a92e0"
   ASSIGN
     VAR
-      "0x7ff22cd64a90"
+      "0x7fc0c74a91c0"
     VAR
       "out.sourced : Swift.String"
   ASSIGN
     VAR
-      "0x7ff22cd64df0"
+      "0x7fc0c74a9520"
     CALL
       FUNCTION_EXPR
         "out.sink(sunk: Swift.String) -> ()"
       "do"
       VAR
-        "0x7ff22cd64a90"
+        "0x7fc0c74a91c0"
   ASSIGN
     VAR
-      "0x7ff22cd64d30"
+      "0x7fc0c74a9460"
     OBJECT_LITERAL
-      "STRUCT"
+      NEW
+        "$Int32"
       "_value"
       "0"
   RETURN
     VAR
-      "0x7ff22cd64d30"
+      "0x7fc0c74a9460"
 ```
 **out.source() -> Swift.String**
 ```
@@ -160,11 +166,11 @@ AST (`DECL_STMT`s omitted for readability):
     "0"
   ASSIGN
     VAR
-      "0x7ff22cd61620"
+      "0x7fc0c74a62a0"
     "I'm bad"
   RETURN
     VAR
-      "0x7ff22cd61620"
+      "0x7fc0c74a62a0"
 ```
 **out.sink(sunk: Swift.String) -> ()**
 ```
@@ -173,78 +179,64 @@ AST (`DECL_STMT`s omitted for readability):
     "0"
   ASSIGN
     VAR
-      "0x7ff22cd63e10"
+      "0x7fc0c74a89a0"
+    VAR
+      "0x7fc0c79b0628"
+  ASSIGN
+    VAR
+      "0x7fc0c74a8650"
+    VAR
+      "0x7fc0c74a89a0"
+  ECHO
+    VAR
+      "0x7fc0c74a8650"
+  ASSIGN
+    VAR
+      "0x7fc0c74a7cb0"
     OBJECT_LITERAL
-      "TUPLE"
-      "0"
-      VAR
-        "0x7ff22cd63e10_value/pointer"
-      "1"
-      OBJECT_REF
-        THIS
-        "0"
-  ASSIGN
-    VAR
-      "0x7ff22cd64250"
-    VAR
-      "0x7ff23080c028"
-  ASSIGN
-    OBJECT_REF
-      "0x7ff22cd63e10"
-      "1"
-    VAR
-      "0x7ff22cd64250"
-  ASSIGN
-    VAR
-      "0x7ff22cd648d0"
-    OBJECT_REF
-      "0x7ff22cd63e10"
-      "0"
-  ASSIGN
-    VAR
-      "0x7ff22cd63560"
-    OBJECT_LITERAL
-      "TUPLE"
+      NEW
+        "$()"
   RETURN
     VAR
-      "0x7ff22cd63560"
-
+      "0x7fc0c74a7cb0"
 ```
 WALA IR:
 ```
-<Code body of function LtestTaint.swift>
+<Code body of function Lmain>
 CFG:
 BB0[-1..-2]
     -> BB1
-BB1[0..2]
+BB1[0..4]
     -> BB1
     -> BB2
-BB2[3..7]
+BB2[5..9]
     -> BB2
     -> BB3
-BB3[8..9]
+BB3[10..12]
     -> BB4
     -> BB5
-BB4[10..11]
+BB4[13..14]
     -> BB5
 BB5[-1..-2]
 Instructions:
 BB0
 BB1
 0   v2 = new <JavaScriptLoader,LArray>@0      [2=[arguments]]
-1   v14 = new <JavaScriptLoader,LtestTaint.swift/out.source() -> Swift.String>@1
-2   v13 = invoke v14@2 exception:v16          [13=[0x7ff22cd64bb0, out.sourced : Swift.String, 0x7ff22cd64a90]]
+1   v13 = new <JavaScriptLoader,L$String>@1   [13=[out.sourced : Swift.String, 0x7fc0c74a91c0]]
+3   v15 = new <JavaScriptLoader,Lmain/out.source() -> Swift.String>@3
+4   v14 = invoke v15@4 exception:v17          [14=[0x7fc0c74a92e0, out.sourced : Swift.String, 0x7fc0c74a91c0]]
 BB2
-6   v18 = new <JavaScriptLoader,LtestTaint.swift/out.sink(sunk: Swift.String) -> ()>@6
-7   v17 = invoke v18@7 v13 exception:v20      [17=[0x7ff22cd64df0]13=[0x7ff22cd64bb0, out.sourced : Swift.String, 0x7ff22cd64a90]]
+8   v19 = new <JavaScriptLoader,Lmain/out.sink(sunk: Swift.String) -> ()>@8
+9   v18 = invoke v19@9 v14 exception:v21      [18=[0x7fc0c74a9520]14=[0x7fc0c74a92e0, out.sourced : Swift.String, 0x7fc0c74a91c0]]
 BB3
-9   fieldref v21:#STRUCT.v22:#_value = v3:#0 = v3:#0 [21=[0x7ff22cd64d30]]
+11   v22 = new <JavaScriptLoader,L$Int32>@11  [22=[0x7fc0c74a9460]]
+12   fieldref v22.v23:#_value = v3:#0 = v3:#0 [22=[0x7fc0c74a9460]]
 BB4
-11   return v21:#STRUCT                       [21=[0x7ff22cd64d30]]
+14   return v22                               [22=[0x7fc0c74a9460]]
 BB5
 ```
 ```
-<Code body of function LtestTaint.swift/out.source() -> Swift.String>
+<Code body of function Lmain/out.source() -> Swift.String>
 CFG:
 BB0[-1..-2]
     -> BB1
@@ -255,48 +247,28 @@ Instructions:
 BB0
 BB1
 0   v1 = new <JavaScriptLoader,LArray>@0     testTaint.swift@[1:1]->[3:1] [1=[arguments]]
-2   return v9:#I'm bad                       testTaint.swift@[1:1]->[3:1] [9=[0x7ff22cd61620]]
+2   return v9:#I'm bad                       testTaint.swift@[1:1]->[3:1] [9=[0x7fc0c74a62a0]]
 BB2
 ```
 ```
-<Code body of function LtestTaint.swift/out.sink(sunk: Swift.String) -> ()>
+<Code body of function Lmain/out.sink(sunk: Swift.String) -> ()>
 CFG:
 BB0[-1..-2]
     -> BB1
-BB1[0..1]
+BB1[0..6]
     -> BB2
-    -> BB7
-BB2[2..4]
-    -> BB3
-    -> BB7
-BB3[5..5]
-    -> BB4
-    -> BB7
-BB4[6..8]
-    -> BB5
-    -> BB7
-BB5[9..11]
-    -> BB6
-    -> BB7
-BB6[12..14]
-    -> BB7
-BB7[-1..-2]
+BB2[-1..-2]
 Instructions:
 BB0
 BB1
 0   v2 = new <JavaScriptLoader,LArray>@0     testTaint.swift@[5:1]->[7:1] [2=[arguments]]
-1   fieldref v20:#TUPLE.v21:#0 = v7 = v7     testTaint.swift@[5:1]->[7:1] [20=[0x7ff22cd63560]7=[0x7ff22cd63e10_value/pointer]]
+3   echo/print v1                            testTaint.swift@[5:1]->[7:1] [1=[0x7fc0c79b0628, 0x7fc0c74a89a0, 0x7fc0c74a8650]]
+4   v19 = new <JavaScriptLoader,L$()>@4      testTaint.swift@[5:1]->[7:1] [19=[0x7fc0c74a7cb0]]
+6   return v19                               testTaint.swift@[5:1]->[7:1] [19=[0x7fc0c74a7cb0]]
 BB2
-3   v6 = prototype_values(v1)                testTaint.swift@[5:1]->[7:1] [1=[0x7ff23080c028, 0x7ff22cd64250]]
-4   v23 = getfield < JavaScriptLoader, LRoot, 0, <JavaScriptLoader,LRoot> > v6testTaint.swift@[5:1]->[7:1]
-BB3
-5   fieldref v20:#TUPLE.v22:#1 = v23 = v23   testTaint.swift@[5:1]->[7:1] [20=[0x7ff22cd63560]]
-BB4
-8   fieldref v25:#0x7ff22cd63e10.v26:#1 = v1 = v1testTaint.swift@[5:1]->[7:1] [1=[0x7ff23080c028, 0x7ff22cd64250]]
-BB5
-10   v11 = prototype_values(v25:#0x7ff22cd63e10)testTaint.swift@[5:1]->[7:1]
-11   v27 = fieldref v11.v3:#0                testTaint.swift@[5:1]->[7:1] [27=[0x7ff22cd648d0]]
-BB6
-14   return v20:#TUPLE                       testTaint.swift@[5:1]->[7:1] [20=[0x7ff22cd63560]]
-BB7
+```
+```
+FOUND SOURCE:function Lmain/out.source() -> Swift.String
+FOUND SINK:<Code body of function Lmain/out.sink(sunk: Swift.String) -> ()>
+*** NO TAINT ANALYSIS PATHS ***
 ```
