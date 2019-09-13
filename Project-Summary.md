@@ -6,7 +6,7 @@
 
 ## Current functionality
 
-- Partial support for SIL instructions (~1/2 complete)
+- Partial support for SIL instructions (88/166 complete)
 - Pointer elimination
 - Built-in function summarization
 - Function and block inlining
