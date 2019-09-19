@@ -272,3 +272,100 @@ FOUND SOURCE:function Lmain/out.source() -> Swift.String
 FOUND SINK:<Code body of function Lmain/out.sink(sunk: Swift.String) -> ()>
 *** NO TAINT ANALYSIS PATHS ***
 ```
+### SDG
+```
+NORMAL fakeRootMethod:2 = new <JavaScriptLoader,Lmain>@0 Node: synthetic < JavaScriptLoader, LFakeRoot, fakeRootMethod()V > Context: Everywhere
+ --> NORMAL fakeRootMethod:3 = invoke 2@1 exception:4 Node: synthetic < JavaScriptLoader, LFakeRoot, fakeRootMethod()V > Context: Everywhere
+ --> PARAM_CALLER:Node: synthetic < JavaScriptLoader, LFakeRoot, fakeRootMethod()V > Context: Everywhere[1]3 = invoke 2@1 exception:4 v2
+
+NORMAL fakeRootMethod:3 = invoke 2@1 exception:4 Node: synthetic < JavaScriptLoader, LFakeRoot, fakeRootMethod()V > Context: Everywhere
+
+PARAM_CALLER:Node: synthetic < JavaScriptLoader, LFakeRoot, fakeRootMethod()V > Context: Everywhere[1]3 = invoke 2@1 exception:4 v2
+ --> PARAM_CALLEE:Node: <Code body of function Lmain> Context: Everywhere v1
+
+NORMAL_RET_CALLER:Node: synthetic < JavaScriptLoader, LFakeRoot, fakeRootMethod()V > Context: Everywhere[1]3 = invoke 2@1 exception:4
+
+METHOD_ENTRY:Node: synthetic < JavaScriptLoader, LFakeRoot, fakeRootMethod()V > Context: Everywhere
+
+METHOD_EXIT:Node: synthetic < JavaScriptLoader, LFakeRoot, fakeRootMethod()V > Context: Everywhere
+
+NORMAL do:[arguments]: 2 = new <JavaScriptLoader,LArray>@0 Node: <Code body of function Lmain> Context: Everywhere
+
+NORMAL do:[out.sourced : Swift.String]: 13 = new <JavaScriptLoader,L$String>@1 Node: <Code body of function Lmain> Context: Everywhere
+
+NORMAL do:15 = new <JavaScriptLoader,Lmain/out.source() -> Swift.String>@3 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f8cfda38230, 0x7f8cfda380b0]: 14 = invoke 15@4 exception:17 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[4]14 = invoke 15@4 exception:17 v15
+
+NORMAL do:[0x7f8cfda38230, 0x7f8cfda380b0]: 14 = invoke 15@4 exception:17 Node: <Code body of function Lmain> Context: Everywhere
+
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[4]14 = invoke 15@4 exception:17 v15
+
+NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[4]14 = invoke 15@4 exception:17
+ --> NORMAL do:[0x7f8cfda384d0]: 18 = invoke 19@9 14 exception:21 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[9]18 = invoke 19@9 14 exception:21 v14
+
+NORMAL do:19 = new <JavaScriptLoader,Lmain/out.sink(sunk: Swift.String) -> ()>@8 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f8cfda384d0]: 18 = invoke 19@9 14 exception:21 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[9]18 = invoke 19@9 14 exception:21 v19
+
+NORMAL do:[0x7f8cfda384d0]: 18 = invoke 19@9 14 exception:21 Node: <Code body of function Lmain> Context: Everywhere
+
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[9]18 = invoke 19@9 14 exception:21 v19
+ --> PARAM_CALLEE:Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere v1
+
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[9]18 = invoke 19@9 14 exception:21 v14
+
+NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[9]18 = invoke 19@9 14 exception:21
+
+NORMAL do:22 = new <JavaScriptLoader,L$Int32>@11 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:fieldref 22.23 = 3 = 3 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:return 22 Node: <Code body of function Lmain> Context: Everywhere
+
+NORMAL do:fieldref 22.23 = 3 = 3 Node: <Code body of function Lmain> Context: Everywhere
+
+NORMAL do:return 22 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL_RET_CALLEE:Node: <Code body of function Lmain> Context: Everywhere
+
+PARAM_CALLEE:Node: <Code body of function Lmain> Context: Everywhere v1
+
+NORMAL_RET_CALLEE:Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL_RET_CALLER:Node: synthetic < JavaScriptLoader, LFakeRoot, fakeRootMethod()V > Context: Everywhere[1]3 = invoke 2@1 exception:4
+
+METHOD_ENTRY:Node: <Code body of function Lmain> Context: Everywhere
+
+METHOD_EXIT:Node: <Code body of function Lmain> Context: Everywhere
+
+NORMAL do:[arguments]: 1 = new <JavaScriptLoader,LArray>@0 Node: <Code body of function Lmain/out.source() -> Swift.String> Context: Everywhere
+
+NORMAL do:return 9 Node: <Code body of function Lmain/out.source() -> Swift.String> Context: Everywhere
+ --> NORMAL_RET_CALLEE:Node: <Code body of function Lmain/out.source() -> Swift.String> Context: Everywhere
+
+NORMAL_RET_CALLEE:Node: <Code body of function Lmain/out.source() -> Swift.String> Context: Everywhere
+ --> NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[4]14 = invoke 15@4 exception:17
+
+METHOD_ENTRY:Node: <Code body of function Lmain/out.source() -> Swift.String> Context: Everywhere
+
+METHOD_EXIT:Node: <Code body of function Lmain/out.source() -> Swift.String> Context: Everywhere
+
+NORMAL do:[arguments]: 2 = new <JavaScriptLoader,LArray>@0 Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere
+
+NORMAL do:echo/print 1  Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere
+
+NORMAL do:[0x7f8cfda37f20]: 18 = new <JavaScriptLoader,L$()>@3 Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere
+ --> NORMAL do:return 18 Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere
+
+NORMAL do:return 18 Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere
+ --> NORMAL_RET_CALLEE:Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere
+
+PARAM_CALLEE:Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere v1
+ --> NORMAL do:echo/print 1  Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere
+
+NORMAL_RET_CALLEE:Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere
+ --> NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[9]18 = invoke 19@9 14 exception:21
+
+METHOD_ENTRY:Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere
+
+METHOD_EXIT:Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere
+
+```
