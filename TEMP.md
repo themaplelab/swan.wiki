@@ -369,3 +369,7 @@ METHOD_ENTRY:Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> 
 METHOD_EXIT:Node: <Code body of function Lmain/out.sink(sunk: Swift.String) -> ()> Context: Everywhere
 
 ```
+### Reachable paths
+```
+[NORMAL do:[0x7f9961731c50]: 18 = invoke 19@9 14 exception:21 Node: <Code body of function Lmain> Context: Everywhere, PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[9]18 = invoke 19@9 14 exception:21 v14, NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[4]14 = invoke 15@4 exception:17]
+```
