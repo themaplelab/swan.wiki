@@ -36,11 +36,6 @@
 **Why**: `partial_apply` is a common instruction that hinders the translation of other test cases.  
 **Resolve**: research this instruction further
 
-**What**: `test31-stringClasses.swift` results in a `has no body!` error for one of the functions, which is 
-strange because it was working before.  
-**Why**: This issue will probably come up in other test cases and is completely unexpected.  
-**Resolve**: Talk with Julian.
-
 ## Nice to haves
 
 - Automatic test case verification. A direct string comparison of the WALA IR output is probably the quickest way to do this. Once the IR is verified, it shouldn't really change even if the CAst does due to WALA's optimizations. It would ensure that changing the functionality of an instruction doesn't break the translation of previous test cases.
