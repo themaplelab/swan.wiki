@@ -40,13 +40,6 @@
 
 - Automatic test case verification. A direct string comparison of the WALA IR output is probably the quickest way to do this. Once the IR is verified, it shouldn't really change even if the CAst does due to WALA's optimizations. It would ensure that changing the functionality of an instruction doesn't break the translation of previous test cases.
 - SwiftBench. (our own version of DroidBench)
-- Recorded use cases of each instruction. Often times the SIL.rst documentation is not enough to translate the instruction. For instance, where the operands come from, or how the result is used.
+- Recorded use cases of each instruction. Often times the SIL.rst documentation is not enough to translate the instruction. For instance, where the operands come from, or how the result is used. Easy to do now with the instruction counter Python script. Modify it to flag use cases of instructions
 
-## What isn't blocked
-
-- `SWITCH` alternative (we can't use that node for our purposes)
-- figuring out a way to concatenate casts (without `ASSIGN`) while preserving types
-- comb over current translation for type breaks 
-- catalogue use cases of instructions (`out.sil` should still generate even if there is a failure on the Java side)
-- document the rest of the translated instructions
 
