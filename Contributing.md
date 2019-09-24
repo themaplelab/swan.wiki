@@ -16,3 +16,7 @@
 I recommend using Qt Creator instead of CLion (at least on macOS) as CLion tends to be very resource heavy when indexing, unlike Qt Creator.
 
 When you change the C++ code, in any IDE, you must recompile it using `./gradlew assemble` in order for SWAN to use the updated shared library. If you are just want to see if the translator builds in CLion, you can use the build `swiftWala` command.
+
+
+### iOS/macOS app debugging
+Since SWAN is meant to be invoked from the shim for these, you will need to run the shim, look for the args in the terminal output, and then copy those args to an IntelliJ run config.
