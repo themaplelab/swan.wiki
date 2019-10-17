@@ -2,6 +2,10 @@
 
 **Swift:**
 ```
+class Data {
+    var f = "";
+}
+
 func source() -> String {
     return "I'm bad";
 }
@@ -10,8 +14,11 @@ func sink(sunk: String) {
     print(sunk);
 }
 
-let sourced = source();
-sink(sunk: sourced);
+var p = Data();
+var p2 = p;
+sink(sunk: p2.f);
+p.f = source();
+sink(sunk: p2.f);
 ```
 **WALA IR:**
 ```
