@@ -57,28 +57,28 @@ BB1[0..6]
 BB2[7..8]
     -> BB3
     -> BB11
-BB3[9..16]
+BB3[9..15]
     -> BB4
     -> BB11
-BB4[17..19]
+BB4[16..18]
     -> BB4
     -> BB5
-BB5[20..23]
+BB5[19..22]
     -> BB5
     -> BB6
-BB6[24..25]
+BB6[23..24]
     -> BB7
     -> BB11
-BB7[26..31]
+BB7[25..29]
     -> BB8
     -> BB11
-BB8[32..34]
+BB8[30..32]
     -> BB8
     -> BB9
-BB9[35..37]
+BB9[33..35]
     -> BB10
     -> BB11
-BB10[38..38]
+BB10[36..36]
     -> BB11
 BB11[-1..-2]
 Instructions:
@@ -87,38 +87,35 @@ BB1
 0   v2 = new <JavaScriptLoader,LArray>@0      [2=[arguments]]
 1   v24 = new <JavaScriptLoader,L$Data>@1    testTaint.swift@[13:5]->[13:5]
 2   global:global testTaint.p : testTaint.Data = v24testTaint.swift@[13:5]->[13:5]
-3   v36 = new <JavaScriptLoader,L$Data>@3     [36=[0x7fccfa07be20, 0x7fccfa07aa90]]
+3   v36 = new <JavaScriptLoader,L$Data>@3     [36=[0x7fba334840f0, 0x7fba33482f20]]
 5   v39 = new <JavaScriptLoader,Lmain/variable initialization expression of testTaint.Data.f : Swift.String>@5
-6   v38 = invoke v39@6 exception:v41          [38=[0x7fccfa07c1d0]]
+6   v38 = invoke v39@6 exception:v41          [38=[0x7fba334844a0]]
 BB2
-8   fieldref v36.v42:#f = v38 = v38           [36=[0x7fccfa07be20, 0x7fccfa07aa90]38=[0x7fccfa07c1d0]]
+8   fieldref v36.v42:#f = v38 = v38           [36=[0x7fba334840f0, 0x7fba33482f20]38=[0x7fba334844a0]]
 BB3
 10   v44 = new <JavaScriptLoader,L$Data>@10  testTaint.swift@[14:5]->[14:5] [44=[testTaint.p2 : testTaint.Data]]
-15   v5 = prototype_values(v36)               [36=[0x7fccfa07be20, 0x7fccfa07aa90]]
-16   v46 = getfield < JavaScriptLoader, LRoot, f, <JavaScriptLoader,LRoot> > v5 [46=[0x7fccfa07b920]]
+15   v46 = getfield < JavaScriptLoader, LRoot, f, <JavaScriptLoader,LRoot> > v36 [46=[0x7fba334834f0]36=[0x7fba334840f0, 0x7fba33482f20]]
 BB4
-18   v50 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@18testTaint.swift@[15:1]->[15:16]
-19   v49 = invoke v50@19 v46 exception:v52   testTaint.swift@[15:1]->[15:16] [49=[0x7fccfa07a320]46=[0x7fccfa07b920]]
+17   v50 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@17testTaint.swift@[15:1]->[15:16]
+18   v49 = invoke v50@18 v46 exception:v52   testTaint.swift@[15:1]->[15:16] [49=[0x7fba334825a0]46=[0x7fba334834f0]]
 BB5
-22   v54 = new <JavaScriptLoader,Lmain/testTaint.source() -> Swift.String>@22testTaint.swift@[16:7]->[16:14]
-23   v53 = invoke v54@23 exception:v56       testTaint.swift@[16:7]->[16:14] [53=[0x7fccfa07aba0]]
+21   v54 = new <JavaScriptLoader,Lmain/testTaint.source() -> Swift.String>@21testTaint.swift@[16:7]->[16:14]
+22   v53 = invoke v54@22 exception:v56       testTaint.swift@[16:7]->[16:14] [53=[0x7fba33482c50]]
 BB6
-25   fieldref v36.v42:#f = v53 = v53          [36=[0x7fccfa07be20, 0x7fccfa07aa90]53=[0x7fccfa07aba0]]
+24   fieldref v36.v42:#f = v53 = v53          [36=[0x7fba334840f0, 0x7fba33482f20]53=[0x7fba33482c50]]
 BB7
-26   v58 = new <JavaScriptLoader,L$()>@26     [58=[0x7fccfa07bad0]]
-30   v8 = prototype_values(v36)               [36=[0x7fccfa07be20, 0x7fccfa07aa90]]
-31   v60 = getfield < JavaScriptLoader, LRoot, f, <JavaScriptLoader,LRoot> > v8 [60=[0x7fccfa07b920]]
+25   v58 = new <JavaScriptLoader,L$()>@25     [58=[0x7fba33483d80]]
+29   v60 = getfield < JavaScriptLoader, LRoot, f, <JavaScriptLoader,LRoot> > v36 [60=[0x7fba334834f0]36=[0x7fba334840f0, 0x7fba33482f20]]
 BB8
-33   v63 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@33testTaint.swift@[17:1]->[17:16]
-34   v62 = invoke v63@34 v60 exception:v65   testTaint.swift@[17:1]->[17:16] [62=[0x7fccfa07ad80]60=[0x7fccfa07b920]]
+31   v63 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@31testTaint.swift@[17:1]->[17:16]
+32   v62 = invoke v63@32 v60 exception:v65   testTaint.swift@[17:1]->[17:16] [62=[0x7fba334830b0]60=[0x7fba334834f0]]
 BB9
-36   v66 = new <JavaScriptLoader,L$Int32>@36 testTaint.swift@[0:0]->[0:0]
-37   fieldref v66.v67:#_value = v3:#0 = v3:#0testTaint.swift@[0:0]->[0:0]
+34   v66 = new <JavaScriptLoader,L$Int32>@34 testTaint.swift@[0:0]->[0:0]
+35   fieldref v66.v67:#_value = v3:#0 = v3:#0testTaint.swift@[0:0]->[0:0]
 BB10
-38   return v66                              testTaint.swift@[0:0]->[0:0]
+36   return v66                              testTaint.swift@[0:0]->[0:0]
 BB11
-```
-```
+
 <CLASS>function Lmain/variable initialization expression of testTaint.Data.f : Swift.String</CLASS
 <METHOD><Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String></METHOD
 <# ARGUMENTS>1</# ARGUMENTS>
@@ -133,10 +130,9 @@ Instructions:
 BB0
 BB1
 0   v2 = new <JavaScriptLoader,LArray>@0     NO_SOURCE@[2:13]->[2:13] [2=[arguments]]
-2   return v10:#                             testTaint.swift@[0:0]->[0:0] [10=[0x7fccf8c555a0]]
+2   return v10:#                             testTaint.swift@[0:0]->[0:0] [10=[0x7fba3375f600]]
 BB2
-```
-```
+
 <CLASS>function Lmain/testTaint.sink(sunk: Swift.String) -> ()</CLASS
 <METHOD><Code body of function Lmain/testTaint.sink(sunk: Swift.String) -> ()></METHOD
 <# ARGUMENTS>2</# ARGUMENTS>
@@ -151,12 +147,11 @@ Instructions:
 BB0
 BB1
 0   v3 = new <JavaScriptLoader,LArray>@0     testTaint.swift@[9:1]->[11:1] [3=[arguments]]
-2   echo/print v2                            testTaint.swift@[9:1]->[11:1] [2=[0x7fccf927dfb8, 0x7fccfa0790a0]]
-3   v18 = new <JavaScriptLoader,L$()>@3      testTaint.swift@[9:1]->[11:1] [18=[0x7fccfa0786e0]]
-5   return v18                               testTaint.swift@[9:1]->[11:1] [18=[0x7fccfa0786e0]]
+2   echo/print v2                            testTaint.swift@[9:1]->[11:1] [2=[0x7fba351dd3b8, 0x7fba33762280]]
+3   v18 = new <JavaScriptLoader,L$()>@3      testTaint.swift@[9:1]->[11:1] [18=[0x7fba337618c0]]
+5   return v18                               testTaint.swift@[9:1]->[11:1] [18=[0x7fba337618c0]]
 BB2
-```
-```
+
 <CLASS>function Lmain/testTaint.source() -> Swift.String</CLASS
 <METHOD><Code body of function Lmain/testTaint.source() -> Swift.String></METHOD
 <# ARGUMENTS>1</# ARGUMENTS>
@@ -171,7 +166,7 @@ Instructions:
 BB0
 BB1
 0   v2 = new <JavaScriptLoader,LArray>@0     testTaint.swift@[5:1]->[7:1] [2=[arguments]]
-2   return v10:#I'm bad                      testTaint.swift@[6:5]->[6:12] [10=[0x7fccfa05f410]]
+2   return v10:#I'm bad                      testTaint.swift@[6:5]->[6:12] [10=[0x7fba3484fc90]]
 BB2
 ```
 **SDG:**
