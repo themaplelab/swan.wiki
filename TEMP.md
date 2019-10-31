@@ -22,29 +22,6 @@ sink(sunk: p2.f);
 ```
 **WALA IR:**
 ```
-*** DUMPING CHA... ***
-<CLASS>Core[Root]</CLASS
-<CLASS>Core[Undefined]</CLASS
-<CLASS>Core[Primitives]</CLASS
-<CLASS>Core[FakeRoot]</CLASS
-<CLASS>Core[String]</CLASS
-<CLASS>Core[Null]</CLASS
-<CLASS>Core[Array]</CLASS
-<CLASS>Core[Object]</CLASS
-<CLASS>Core[TypeError]</CLASS
-<CLASS>Core[CodeBody]</CLASS
-<CLASS>Core[Function]</CLASS
-<CLASS>Core[Script]</CLASS
-<CLASS>Core[Boolean]</CLASS
-<CLASS>Core[Number]</CLASS
-<CLASS>Core[Date]</CLASS
-<CLASS>Core[RegExp]</CLASS
-<CLASS>Core[BooleanObject]</CLASS
-<CLASS>Core[NumberObject]</CLASS
-<CLASS>Core[DateObject]</CLASS
-<CLASS>Core[RegExpObject]</CLASS
-<CLASS>Core[StringObject]</CLASS
-<CLASS>function Lmain</CLASS
 <METHOD><Code body of function Lmain></METHOD
 <# ARGUMENTS>1</# ARGUMENTS>
 <Code body of function Lmain>
@@ -54,83 +31,100 @@ BB0[-1..-2]
 BB1[0..6]
     -> BB1
     -> BB2
-BB2[7..8]
+BB2[7..18]
+    -> BB2
     -> BB3
-    -> BB11
-BB3[9..15]
+BB3[19..22]
+    -> BB3
     -> BB4
-    -> BB11
-BB4[16..18]
+BB4[23..29]
     -> BB4
     -> BB5
-BB5[19..22]
+BB5[30..33]
     -> BB5
     -> BB6
-BB6[23..24]
+BB6[34..40]
+    -> BB6
     -> BB7
-    -> BB11
-BB7[25..29]
+BB7[41..44]
+    -> BB7
     -> BB8
-    -> BB11
-BB8[30..32]
-    -> BB8
+BB8[45..50]
     -> BB9
-BB9[33..35]
-    -> BB10
-    -> BB11
-BB10[36..36]
-    -> BB11
-BB11[-1..-2]
+BB9[-1..-2]
 Instructions:
 BB0
 BB1
-0   v2 = new <JavaScriptLoader,LArray>@0      [2=[arguments]]
-1   v24 = new <JavaScriptLoader,L$Data>@1    testTaint.swift@[13:5]->[13:5]
-2   global:global testTaint.p : testTaint.Data = v24testTaint.swift@[13:5]->[13:5]
-3   v36 = new <JavaScriptLoader,L$Data>@3     [36=[0x7fba334840f0, 0x7fba33482f20]]
-5   v39 = new <JavaScriptLoader,Lmain/variable initialization expression of testTaint.Data.f : Swift.String>@5
-6   v38 = invoke v39@6 exception:v41          [38=[0x7fba334844a0]]
+0   v27 = new <JavaScriptLoader,L$Data>@0     [27=[testTaint.p : testTaint.Data, 0x7f98a896f860]]
+4   v29 = new <JavaScriptLoader,Lmain/testTaint.Data.__allocating_init() -> testTaint.Data>@4 [29=[0x7f98a896f9b0]]
+6   v31 = invoke v29@6 v28:#$@thick Data.Type exception:v32 [31=[0x7f98a896fc60]29=[0x7f98a896f9b0]28=[0x7f98a896f950]]
 BB2
-8   fieldref v36.v42:#f = v38 = v38           [36=[0x7fba334840f0, 0x7fba33482f20]38=[0x7fba334844a0]]
+8   fieldref v27.v33:#value = v31 = v31       [27=[testTaint.p : testTaint.Data, 0x7f98a896f860]31=[0x7f98a896fc60]]
+9   v34 = new <JavaScriptLoader,L$Data>@9     [34=[testTaint.p2 : testTaint.Data, 0x7f98a896fda0]]
+14   v35 = getfield < JavaScriptLoader, LRoot, value, <JavaScriptLoader,LRoot> > v27 [35=[0x7f98a8970010]27=[testTaint.p : testTaint.Data, 0x7f98a896f860]]
+16   v37 = new <JavaScriptLoader,Lmain/testTaint.Data.f.getter : Swift.String>@16 [37=[0x7f98a89703f0]]
+18   v39 = invoke v37@18 v35 exception:v40    [39=[0x7f98a8970740]37=[0x7f98a89703f0]35=[0x7f98a8970010]]
 BB3
-10   v44 = new <JavaScriptLoader,L$Data>@10  testTaint.swift@[14:5]->[14:5] [44=[testTaint.p2 : testTaint.Data]]
-15   v46 = getfield < JavaScriptLoader, LRoot, f, <JavaScriptLoader,LRoot> > v36 [46=[0x7fba334834f0]36=[0x7fba334840f0, 0x7fba33482f20]]
+20   v41 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@20 [41=[0x7f98a8b252a0]]
+22   v43 = invoke v41@22 v39 exception:v44    [43=[0x7f98a8b256b0]41=[0x7f98a8b252a0]39=[0x7f98a8970740]]
 BB4
-17   v50 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@17testTaint.swift@[15:1]->[15:16]
-18   v49 = invoke v50@18 v46 exception:v52   testTaint.swift@[15:1]->[15:16] [49=[0x7fba334825a0]46=[0x7fba334834f0]]
+25   v45 = getfield < JavaScriptLoader, LRoot, value, <JavaScriptLoader,LRoot> > v27 [45=[0x7f98a8b26ac0]27=[testTaint.p : testTaint.Data, 0x7f98a896f860]]
+27   v47 = new <JavaScriptLoader,Lmain/testTaint.source() -> Swift.String>@27 [47=[0x7f98a8b27410]]
+29   v49 = invoke v47@29 exception:v50        [49=[0x7f98a8b27470]47=[0x7f98a8b27410]]
 BB5
-21   v54 = new <JavaScriptLoader,Lmain/testTaint.source() -> Swift.String>@21testTaint.swift@[16:7]->[16:14]
-22   v53 = invoke v54@22 exception:v56       testTaint.swift@[16:7]->[16:14] [53=[0x7fba33482c50]]
+31   v51 = new <JavaScriptLoader,Lmain/testTaint.Data.f.setter : Swift.String>@31 [51=[0x7f98a8b27030]]
+33   v53 = invoke v51@33 v49,v45 exception:v54 [53=[0x7f98a8b27510]51=[0x7f98a8b27030]49=[0x7f98a8b27470]45=[0x7f98a8b26ac0]]
 BB6
-24   fieldref v36.v42:#f = v53 = v53          [36=[0x7fba334840f0, 0x7fba33482f20]53=[0x7fba33482c50]]
+36   v55 = getfield < JavaScriptLoader, LRoot, value, <JavaScriptLoader,LRoot> > v27 [55=[0x7f98a8b27310]27=[testTaint.p : testTaint.Data, 0x7f98a896f860]]
+38   v57 = new <JavaScriptLoader,Lmain/testTaint.Data.f.getter : Swift.String>@38 [57=[0x7f98a8b27820]]
+40   v59 = invoke v57@40 v55 exception:v60    [59=[0x7f98a8b27b30]57=[0x7f98a8b27820]55=[0x7f98a8b27310]]
 BB7
-25   v58 = new <JavaScriptLoader,L$()>@25     [58=[0x7fba33483d80]]
-29   v60 = getfield < JavaScriptLoader, LRoot, f, <JavaScriptLoader,LRoot> > v36 [60=[0x7fba334834f0]36=[0x7fba334840f0, 0x7fba33482f20]]
+42   v61 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@42 [61=[0x7f98a8b275f0]]
+44   v63 = invoke v61@44 v59 exception:v64    [63=[0x7f98a8b27650]61=[0x7f98a8b275f0]59=[0x7f98a8b27b30]]
 BB8
-31   v63 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@31testTaint.swift@[17:1]->[17:16]
-32   v62 = invoke v63@32 v60 exception:v65   testTaint.swift@[17:1]->[17:16] [62=[0x7fba334830b0]60=[0x7fba334834f0]]
+47   v66 = new <JavaScriptLoader,L$Int32>@47  [66=[0x7f98a8b27120]]
+49   fieldref v66.v67:#_value = v65:#0 = v65:#0 [66=[0x7f98a8b27120]65=[0x7f98a8b270c0]]
+50   return v66                               [66=[0x7f98a8b27120]]
 BB9
-34   v66 = new <JavaScriptLoader,L$Int32>@34 testTaint.swift@[0:0]->[0:0]
-35   fieldref v66.v67:#_value = v3:#0 = v3:#0testTaint.swift@[0:0]->[0:0]
-BB10
-36   return v66                              testTaint.swift@[0:0]->[0:0]
-BB11
 
-<CLASS>function Lmain/variable initialization expression of testTaint.Data.f : Swift.String</CLASS
-<METHOD><Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String></METHOD
-<# ARGUMENTS>1</# ARGUMENTS>
-<Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String>
+<CLASS>function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data</CLASS
+<METHOD><Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data></METHOD
+<# ARGUMENTS>2</# ARGUMENTS>
+<Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data>
 CFG:
 BB0[-1..-2]
     -> BB1
-BB1[0..2]
+BB1[0..4]
+    -> BB1
+    -> BB2
+BB2[5..6]
+    -> BB3
+BB3[-1..-2]
+Instructions:
+BB0
+BB1
+0   v7 = new <JavaScriptLoader,L$Data>@0     testTaint.swift@[1:7]->[1:7] [7=[0x7f98a6639ab0]]
+2   v8 = new <JavaScriptLoader,Lmain/testTaint.Data.__allocating_init() -> testTaint.Data/testTaint.Data.init() -> testTaint.Data>@2testTaint.swift@[1:7]->[1:7] [8=[0x7f98a6639bb0]]
+4   v10 = invoke v8@4 v7 exception:v11       testTaint.swift@[1:7]->[1:7] [10=[0x7f98a6639c10]8=[0x7f98a6639bb0]7=[0x7f98a6639ab0]]
+BB2
+6   return v10                               testTaint.swift@[1:7]->[1:7] [10=[0x7f98a6639c10]]
+BB3
+
+<CLASS>function Lmain/testTaint.Data.f.getter : Swift.String</CLASS
+<METHOD><Code body of function Lmain/testTaint.Data.f.getter : Swift.String></METHOD
+<# ARGUMENTS>2</# ARGUMENTS>
+<Code body of function Lmain/testTaint.Data.f.getter : Swift.String>
+CFG:
+BB0[-1..-2]
+    -> BB1
+BB1[0..3]
     -> BB2
 BB2[-1..-2]
 Instructions:
 BB0
 BB1
-0   v2 = new <JavaScriptLoader,LArray>@0     NO_SOURCE@[2:13]->[2:13] [2=[arguments]]
-2   return v10:#                             testTaint.swift@[0:0]->[0:0] [10=[0x7fba3375f600]]
+1   v5 = getfield < JavaScriptLoader, LRoot, f, <JavaScriptLoader,LRoot> > v2testTaint.swift@[2:9]->[2:9] [5=[0x7f98a8b27cf0]2=[0x7f98a992b3e8]]
+3   return v5                                testTaint.swift@[2:9]->[2:9] [5=[0x7f98a8b27cf0]]
 BB2
 
 <CLASS>function Lmain/testTaint.sink(sunk: Swift.String) -> ()</CLASS
@@ -140,16 +134,19 @@ BB2
 CFG:
 BB0[-1..-2]
     -> BB1
-BB1[0..5]
+BB1[0..14]
     -> BB2
 BB2[-1..-2]
 Instructions:
 BB0
 BB1
-0   v3 = new <JavaScriptLoader,LArray>@0     testTaint.swift@[9:1]->[11:1] [3=[arguments]]
-2   echo/print v2                            testTaint.swift@[9:1]->[11:1] [2=[0x7fba351dd3b8, 0x7fba33762280]]
-3   v18 = new <JavaScriptLoader,L$()>@3      testTaint.swift@[9:1]->[11:1] [18=[0x7fba337618c0]]
-5   return v18                               testTaint.swift@[9:1]->[11:1] [18=[0x7fba337618c0]]
+1   v10 = new <JavaScriptLoader,L$(Array<Any>, Builtin.RawPointer)>@1testTaint.swift@[9:1]->[11:1] [10=[0x7f98a8950400]]
+4   v11 = getfield < JavaScriptLoader, LRoot, 0, <JavaScriptLoader,LRoot> > v10testTaint.swift@[9:1]->[11:1] [11=[0x7f98a896ee10]10=[0x7f98a8950400]]
+7   v14 = getfield < JavaScriptLoader, LRoot, 1, <JavaScriptLoader,LRoot> > v10testTaint.swift@[9:1]->[11:1] [14=[0x7f98a896ee28, 0x7f98a896ee10]10=[0x7f98a8950400]]
+10   fieldref v14.v17:#value = v2 = v2       testTaint.swift@[9:1]->[11:1] [14=[0x7f98a896ee28, 0x7f98a896ee10]2=[0x7f98a992abb8]]
+11   echo/print v14                          testTaint.swift@[9:1]->[11:1] [14=[0x7f98a896ee28, 0x7f98a896ee10]]
+12   v18 = new <JavaScriptLoader,L$()>@12    testTaint.swift@[9:1]->[11:1] [18=[0x7f98a896f690]]
+14   return v18                              testTaint.swift@[9:1]->[11:1] [18=[0x7f98a896f690]]
 BB2
 
 <CLASS>function Lmain/testTaint.source() -> Swift.String</CLASS
@@ -159,14 +156,70 @@ BB2
 CFG:
 BB0[-1..-2]
     -> BB1
-BB1[0..2]
+BB1[0..4]
     -> BB2
 BB2[-1..-2]
 Instructions:
 BB0
 BB1
-0   v2 = new <JavaScriptLoader,LArray>@0     testTaint.swift@[5:1]->[7:1] [2=[arguments]]
-2   return v10:#I'm bad                      testTaint.swift@[6:5]->[6:12] [10=[0x7fba3484fc90]]
+4   return v7:#I'm bad                       testTaint.swift@[5:1]->[7:1] [7=[0x7f98a8a2ef00]]
+BB2
+
+<CLASS>function Lmain/testTaint.Data.f.setter : Swift.String</CLASS
+<METHOD><Code body of function Lmain/testTaint.Data.f.setter : Swift.String></METHOD
+<# ARGUMENTS>3</# ARGUMENTS>
+<Code body of function Lmain/testTaint.Data.f.setter : Swift.String>
+CFG:
+BB0[-1..-2]
+    -> BB1
+BB1[0..3]
+    -> BB2
+BB2[-1..-2]
+Instructions:
+BB0
+BB1
+0   fieldref v3.v6:#f = v2 = v2              testTaint.swift@[2:9]->[2:9] [3=[0x7f98a992b540]2=[0x7f98a992b518]]
+1   v7 = new <JavaScriptLoader,L$()>@1       testTaint.swift@[2:9]->[2:9] [7=[0x7f98a8b27ea0]]
+3   return v7                                testTaint.swift@[2:9]->[2:9] [7=[0x7f98a8b27ea0]]
+BB2
+
+<CLASS>function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data/testTaint.Data.init() -> testTaint.Data</CLASS
+<METHOD><Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data/testTaint.Data.init() -> testTaint.Data></METHOD
+<# ARGUMENTS>2</# ARGUMENTS>
+<Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data/testTaint.Data.init() -> testTaint.Data>
+CFG:
+BB0[-1..-2]
+    -> BB1
+BB1[0..2]
+    -> BB1
+    -> BB2
+BB2[3..5]
+    -> BB3
+BB3[-1..-2]
+Instructions:
+BB0
+BB1
+0   v6 = new <JavaScriptLoader,Lmain/testTaint.Data.__allocating_init() -> testTaint.Data/testTaint.Data.init() -> testTaint.Data/variable initialization expression of testTaint.Data.f : Swift.String>@0testTaint.swift@[1:7]->[1:7] [6=[0x7f98a6639e90]]
+2   v8 = invoke v6@2 exception:v9            testTaint.swift@[1:7]->[1:7] [8=[0x7f98a6639ef0]6=[0x7f98a6639e90]]
+BB2
+4   fieldref v2.v10:#f = v8 = v8             testTaint.swift@[1:7]->[1:7] [2=[0x7f98a7a23208]8=[0x7f98a6639ef0]]
+5   return v2                                testTaint.swift@[1:7]->[1:7] [2=[0x7f98a7a23208]]
+BB3
+
+<CLASS>function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data/testTaint.Data.init() -> testTaint.Data/variable initialization expression of testTaint.Data.f : Swift.String</CLASS
+<METHOD><Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data/testTaint.Data.init() -> testTaint.Data/variable initialization expression of testTaint.Data.f : Swift.String></METHOD
+<# ARGUMENTS>1</# ARGUMENTS>
+<Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data/testTaint.Data.init() -> testTaint.Data/variable initialization expression of testTaint.Data.f : Swift.String>
+CFG:
+BB0[-1..-2]
+    -> BB1
+BB1[0..4]
+    -> BB2
+BB2[-1..-2]
+Instructions:
+BB0
+BB1
+4   return v7:#                              NO_SOURCE@[2:13]->[2:13] [7=[0x7f98a6639a50]]
 BB2
 ```
 **SDG:**
@@ -186,86 +239,124 @@ METHOD_ENTRY:Node: synthetic < JavaScriptLoader, LFakeRoot, fakeRootMethod()V > 
 
 METHOD_EXIT:Node: synthetic < JavaScriptLoader, LFakeRoot, fakeRootMethod()V > Context: Everywhere
 
-NORMAL do:[arguments]: 2 = new <JavaScriptLoader,LArray>@0 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL do:[testTaint.p : testTaint.Data, 0x7f98a896f860]: 27 = new <JavaScriptLoader,L$Data>@0 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:fieldref 27.33 = 31 = 31 Node: <Code body of function Lmain> Context: Everywhere
 
-NORMAL do:24 = new <JavaScriptLoader,L$Data>@1 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:global:global testTaint.p : testTaint.Data = 24 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL do:[0x7f98a896f9b0]: 29 = new <JavaScriptLoader,Lmain/testTaint.Data.__allocating_init() -> testTaint.Data>@4 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f98a896fc60]: 31 = invoke 29@6 28 exception:32 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]31 = invoke 29@6 28 exception:32 v29
 
-NORMAL do:global:global testTaint.p : testTaint.Data = 24 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL do:[0x7f98a896fc60]: 31 = invoke 29@6 28 exception:32 Node: <Code body of function Lmain> Context: Everywhere
 
-NORMAL do:[0x7fa65f716480, 0x7fa65f465900]: 36 = new <JavaScriptLoader,L$Data>@3 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:fieldref 36.42 = 38 = 38 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:fieldref 36.42 = 53 = 53 Node: <Code body of function Lmain> Context: Everywhere
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]31 = invoke 29@6 28 exception:32 v29
+ --> PARAM_CALLEE:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere v1
 
-NORMAL do:39 = new <JavaScriptLoader,Lmain/variable initialization expression of testTaint.Data.f : Swift.String>@5 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f465010]: 38 = invoke 39@6 exception:41 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]38 = invoke 39@6 exception:41 v39
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]31 = invoke 29@6 28 exception:32 v28
+ --> PARAM_CALLEE:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere v2
 
-NORMAL do:[0x7fa65f465010]: 38 = invoke 39@6 exception:41 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]31 = invoke 29@6 28 exception:32
+ --> NORMAL do:fieldref 27.33 = 31 = 31 Node: <Code body of function Lmain> Context: Everywhere
 
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]38 = invoke 39@6 exception:41 v39
- --> PARAM_CALLEE:Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere v1
+NORMAL do:fieldref 27.33 = 31 = 31 Node: <Code body of function Lmain> Context: Everywhere
 
-NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]38 = invoke 39@6 exception:41
- --> NORMAL do:fieldref 36.42 = 38 = 38 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL do:[testTaint.p2 : testTaint.Data, 0x7f98a896fda0]: 34 = new <JavaScriptLoader,L$Data>@9 Node: <Code body of function Lmain> Context: Everywhere
 
-NORMAL do:fieldref 36.42 = 38 = 38 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL do:[0x7f98a8970010]: 35 = getfield < JavaScriptLoader, LRoot, value, <JavaScriptLoader,LRoot> > 27 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f98a8970740]: 39 = invoke 37@18 35 exception:40 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]39 = invoke 37@18 35 exception:40 v35
 
-NORMAL do:[testTaint.p2 : testTaint.Data]: 44 = new <JavaScriptLoader,L$Data>@10 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL do:[0x7f98a89703f0]: 37 = new <JavaScriptLoader,Lmain/testTaint.Data.f.getter : Swift.String>@16 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f98a8970740]: 39 = invoke 37@18 35 exception:40 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]39 = invoke 37@18 35 exception:40 v37
 
-NORMAL do:[0x7fa660a1ae10]: 46 = getfield < JavaScriptLoader, LRoot, f, <JavaScriptLoader,LRoot> > 36 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f464f50]: 49 = invoke 50@18 46 exception:52 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]49 = invoke 50@18 46 exception:52 v46
+NORMAL do:[0x7f98a8970740]: 39 = invoke 37@18 35 exception:40 Node: <Code body of function Lmain> Context: Everywhere
 
-NORMAL do:50 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@17 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f464f50]: 49 = invoke 50@18 46 exception:52 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]49 = invoke 50@18 46 exception:52 v50
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]39 = invoke 37@18 35 exception:40 v37
 
-NORMAL do:[0x7fa65f464f50]: 49 = invoke 50@18 46 exception:52 Node: <Code body of function Lmain> Context: Everywhere
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]39 = invoke 37@18 35 exception:40 v35
 
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]49 = invoke 50@18 46 exception:52 v50
+NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]39 = invoke 37@18 35 exception:40
+ --> NORMAL do:[0x7f98a8b256b0]: 43 = invoke 41@22 39 exception:44 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]43 = invoke 41@22 39 exception:44 v39
 
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]49 = invoke 50@18 46 exception:52 v46
+NORMAL do:[0x7f98a8b252a0]: 41 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@20 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f98a8b256b0]: 43 = invoke 41@22 39 exception:44 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]43 = invoke 41@22 39 exception:44 v41
 
-NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]49 = invoke 50@18 46 exception:52
+NORMAL do:[0x7f98a8b256b0]: 43 = invoke 41@22 39 exception:44 Node: <Code body of function Lmain> Context: Everywhere
 
-NORMAL do:54 = new <JavaScriptLoader,Lmain/testTaint.source() -> Swift.String>@21 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f465860]: 53 = invoke 54@22 exception:56 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]53 = invoke 54@22 exception:56 v54
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]43 = invoke 41@22 39 exception:44 v41
 
-NORMAL do:[0x7fa65f465860]: 53 = invoke 54@22 exception:56 Node: <Code body of function Lmain> Context: Everywhere
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]43 = invoke 41@22 39 exception:44 v39
 
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]53 = invoke 54@22 exception:56 v54
+NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]43 = invoke 41@22 39 exception:44
+
+NORMAL do:[0x7f98a8b26ac0]: 45 = getfield < JavaScriptLoader, LRoot, value, <JavaScriptLoader,LRoot> > 27 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f98a8b27510]: 53 = invoke 51@33 49,45 exception:54 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[33]53 = invoke 51@33 49,45 exception:54 v45
+
+NORMAL do:[0x7f98a8b27410]: 47 = new <JavaScriptLoader,Lmain/testTaint.source() -> Swift.String>@27 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f98a8b27470]: 49 = invoke 47@29 exception:50 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[29]49 = invoke 47@29 exception:50 v47
+
+NORMAL do:[0x7f98a8b27470]: 49 = invoke 47@29 exception:50 Node: <Code body of function Lmain> Context: Everywhere
+
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[29]49 = invoke 47@29 exception:50 v47
  --> PARAM_CALLEE:Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere v1
 
-NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]53 = invoke 54@22 exception:56
- --> NORMAL do:fieldref 36.42 = 53 = 53 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[29]49 = invoke 47@29 exception:50
+ --> NORMAL do:[0x7f98a8b27510]: 53 = invoke 51@33 49,45 exception:54 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[33]53 = invoke 51@33 49,45 exception:54 v49
 
-NORMAL do:fieldref 36.42 = 53 = 53 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL do:[0x7f98a8b27030]: 51 = new <JavaScriptLoader,Lmain/testTaint.Data.f.setter : Swift.String>@31 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f98a8b27510]: 53 = invoke 51@33 49,45 exception:54 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[33]53 = invoke 51@33 49,45 exception:54 v51
 
-NORMAL do:[0x7fa660a1af70]: 58 = new <JavaScriptLoader,L$()>@25 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL do:[0x7f98a8b27510]: 53 = invoke 51@33 49,45 exception:54 Node: <Code body of function Lmain> Context: Everywhere
 
-NORMAL do:[0x7fa660a1ae10]: 60 = getfield < JavaScriptLoader, LRoot, f, <JavaScriptLoader,LRoot> > 36 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f465a40]: 62 = invoke 63@32 60 exception:65 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[32]62 = invoke 63@32 60 exception:65 v60
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[33]53 = invoke 51@33 49,45 exception:54 v51
 
-NORMAL do:63 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@31 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f465a40]: 62 = invoke 63@32 60 exception:65 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[32]62 = invoke 63@32 60 exception:65 v63
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[33]53 = invoke 51@33 49,45 exception:54 v49
 
-NORMAL do:[0x7fa65f465a40]: 62 = invoke 63@32 60 exception:65 Node: <Code body of function Lmain> Context: Everywhere
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[33]53 = invoke 51@33 49,45 exception:54 v45
 
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[32]62 = invoke 63@32 60 exception:65 v63
+NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[33]53 = invoke 51@33 49,45 exception:54
 
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[32]62 = invoke 63@32 60 exception:65 v60
+NORMAL do:[0x7f98a8b27310]: 55 = getfield < JavaScriptLoader, LRoot, value, <JavaScriptLoader,LRoot> > 27 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f98a8b27b30]: 59 = invoke 57@40 55 exception:60 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[40]59 = invoke 57@40 55 exception:60 v55
 
-NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[32]62 = invoke 63@32 60 exception:65
+NORMAL do:[0x7f98a8b27820]: 57 = new <JavaScriptLoader,Lmain/testTaint.Data.f.getter : Swift.String>@38 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f98a8b27b30]: 59 = invoke 57@40 55 exception:60 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[40]59 = invoke 57@40 55 exception:60 v57
 
-NORMAL do:66 = new <JavaScriptLoader,L$Int32>@34 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:fieldref 66.67 = 3 = 3 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL do:[0x7f98a8b27b30]: 59 = invoke 57@40 55 exception:60 Node: <Code body of function Lmain> Context: Everywhere
+
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[40]59 = invoke 57@40 55 exception:60 v57
+
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[40]59 = invoke 57@40 55 exception:60 v55
+
+NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[40]59 = invoke 57@40 55 exception:60
+ --> NORMAL do:[0x7f98a8b27650]: 63 = invoke 61@44 59 exception:64 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[44]63 = invoke 61@44 59 exception:64 v59
+
+NORMAL do:[0x7f98a8b275f0]: 61 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@42 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:[0x7f98a8b27650]: 63 = invoke 61@44 59 exception:64 Node: <Code body of function Lmain> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[44]63 = invoke 61@44 59 exception:64 v61
+
+NORMAL do:[0x7f98a8b27650]: 63 = invoke 61@44 59 exception:64 Node: <Code body of function Lmain> Context: Everywhere
+
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[44]63 = invoke 61@44 59 exception:64 v61
+
+PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[44]63 = invoke 61@44 59 exception:64 v59
+
+NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[44]63 = invoke 61@44 59 exception:64
+
+NORMAL do:[0x7f98a8b27120]: 66 = new <JavaScriptLoader,L$Int32>@47 Node: <Code body of function Lmain> Context: Everywhere
+ --> NORMAL do:fieldref 66.67 = 65 = 65 Node: <Code body of function Lmain> Context: Everywhere
  --> NORMAL do:return 66 Node: <Code body of function Lmain> Context: Everywhere
 
-NORMAL do:fieldref 66.67 = 3 = 3 Node: <Code body of function Lmain> Context: Everywhere
+NORMAL do:fieldref 66.67 = 65 = 65 Node: <Code body of function Lmain> Context: Everywhere
 
 NORMAL do:return 66 Node: <Code body of function Lmain> Context: Everywhere
  --> NORMAL_RET_CALLEE:Node: <Code body of function Lmain> Context: Everywhere
@@ -279,144 +370,46 @@ METHOD_ENTRY:Node: <Code body of function Lmain> Context: Everywhere
 
 METHOD_EXIT:Node: <Code body of function Lmain> Context: Everywhere
 
-NORMAL do:[arguments]: 2 = new <JavaScriptLoader,LArray>@0 Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere
+NORMAL do:[0x7f98a6639ab0]: 7 = new <JavaScriptLoader,L$Data>@0 Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere
+ --> NORMAL do:[0x7f98a6639c10]: 10 = invoke 8@4 7 exception:11 Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere[4]10 = invoke 8@4 7 exception:11 v7
 
-NORMAL do:return 10 Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere
- --> NORMAL_RET_CALLEE:Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere
+NORMAL do:[0x7f98a6639bb0]: 8 = new <JavaScriptLoader,Lmain/testTaint.Data.__allocating_init() -> testTaint.Data/testTaint.Data.init() -> testTaint.Data>@2 Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere
+ --> NORMAL do:[0x7f98a6639c10]: 10 = invoke 8@4 7 exception:11 Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere
+ --> PARAM_CALLER:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere[4]10 = invoke 8@4 7 exception:11 v8
 
-PARAM_CALLEE:Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere v1
+NORMAL do:[0x7f98a6639c10]: 10 = invoke 8@4 7 exception:11 Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere
 
-NORMAL_RET_CALLEE:Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere
- --> NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]38 = invoke 39@6 exception:41
+PARAM_CALLER:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere[4]10 = invoke 8@4 7 exception:11 v8
 
-METHOD_ENTRY:Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere
+PARAM_CALLER:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere[4]10 = invoke 8@4 7 exception:11 v7
 
-METHOD_EXIT:Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere
+NORMAL_RET_CALLER:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere[4]10 = invoke 8@4 7 exception:11
+ --> NORMAL do:return 10 Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere
 
-NORMAL do:[arguments]: 2 = new <JavaScriptLoader,LArray>@0 Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere
+NORMAL do:return 10 Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere
+ --> NORMAL_RET_CALLEE:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere
 
-NORMAL do:return 10 Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere
+PARAM_CALLEE:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere v1
+
+PARAM_CALLEE:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere v2
+
+NORMAL_RET_CALLEE:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere
+ --> NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]31 = invoke 29@6 28 exception:32
+
+METHOD_ENTRY:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere
+
+METHOD_EXIT:Node: <Code body of function Lmain/testTaint.Data.__allocating_init() -> testTaint.Data> Context: Everywhere
+
+NORMAL do:return 7 Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere
  --> NORMAL_RET_CALLEE:Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere
 
 PARAM_CALLEE:Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere v1
 
 NORMAL_RET_CALLEE:Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere
- --> NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]53 = invoke 54@22 exception:56
+ --> NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[29]49 = invoke 47@29 exception:50
 
 METHOD_ENTRY:Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere
 
 METHOD_EXIT:Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere
-
-```
-
-**Pruned `Graph<Statement>`:**
-```
-NORMAL do:[arguments]: 2 = new <JavaScriptLoader,LArray>@0 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:24 = new <JavaScriptLoader,L$Data>@1 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:global:global testTaint.p : testTaint.Data = 24 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:global:global testTaint.p : testTaint.Data = 24 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:[0x7fa65f716480, 0x7fa65f465900]: 36 = new <JavaScriptLoader,L$Data>@3 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:fieldref 36.42 = 38 = 38 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:fieldref 36.42 = 53 = 53 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:39 = new <JavaScriptLoader,Lmain/variable initialization expression of testTaint.Data.f : Swift.String>@5 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f465010]: 38 = invoke 39@6 exception:41 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]38 = invoke 39@6 exception:41 v39
-
-NORMAL do:[0x7fa65f465010]: 38 = invoke 39@6 exception:41 Node: <Code body of function Lmain> Context: Everywhere
-
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]38 = invoke 39@6 exception:41 v39
- --> PARAM_CALLEE:Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere v1
-
-NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]38 = invoke 39@6 exception:41
- --> NORMAL do:fieldref 36.42 = 38 = 38 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:fieldref 36.42 = 38 = 38 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:[testTaint.p2 : testTaint.Data]: 44 = new <JavaScriptLoader,L$Data>@10 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:[0x7fa660a1ae10]: 46 = getfield < JavaScriptLoader, LRoot, f, <JavaScriptLoader,LRoot> > 36 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f464f50]: 49 = invoke 50@18 46 exception:52 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]49 = invoke 50@18 46 exception:52 v46
-
-NORMAL do:50 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@17 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f464f50]: 49 = invoke 50@18 46 exception:52 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]49 = invoke 50@18 46 exception:52 v50
-
-NORMAL do:[0x7fa65f464f50]: 49 = invoke 50@18 46 exception:52 Node: <Code body of function Lmain> Context: Everywhere
-
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]49 = invoke 50@18 46 exception:52 v50
-
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]49 = invoke 50@18 46 exception:52 v46
-
-NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[18]49 = invoke 50@18 46 exception:52
-
-NORMAL do:54 = new <JavaScriptLoader,Lmain/testTaint.source() -> Swift.String>@21 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f465860]: 53 = invoke 54@22 exception:56 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]53 = invoke 54@22 exception:56 v54
-
-NORMAL do:[0x7fa65f465860]: 53 = invoke 54@22 exception:56 Node: <Code body of function Lmain> Context: Everywhere
-
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]53 = invoke 54@22 exception:56 v54
- --> PARAM_CALLEE:Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere v1
-
-NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]53 = invoke 54@22 exception:56
- --> NORMAL do:fieldref 36.42 = 53 = 53 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:fieldref 36.42 = 53 = 53 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:[0x7fa660a1af70]: 58 = new <JavaScriptLoader,L$()>@25 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:[0x7fa660a1ae10]: 60 = getfield < JavaScriptLoader, LRoot, f, <JavaScriptLoader,LRoot> > 36 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f465a40]: 62 = invoke 63@32 60 exception:65 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[32]62 = invoke 63@32 60 exception:65 v60
-
-NORMAL do:63 = new <JavaScriptLoader,Lmain/testTaint.sink(sunk: Swift.String) -> ()>@31 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:[0x7fa65f465a40]: 62 = invoke 63@32 60 exception:65 Node: <Code body of function Lmain> Context: Everywhere
- --> PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[32]62 = invoke 63@32 60 exception:65 v63
-
-NORMAL do:[0x7fa65f465a40]: 62 = invoke 63@32 60 exception:65 Node: <Code body of function Lmain> Context: Everywhere
-
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[32]62 = invoke 63@32 60 exception:65 v63
-
-PARAM_CALLER:Node: <Code body of function Lmain> Context: Everywhere[32]62 = invoke 63@32 60 exception:65 v60
-
-NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[32]62 = invoke 63@32 60 exception:65
-
-NORMAL do:66 = new <JavaScriptLoader,L$Int32>@34 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:fieldref 66.67 = 3 = 3 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL do:return 66 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:fieldref 66.67 = 3 = 3 Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:return 66 Node: <Code body of function Lmain> Context: Everywhere
- --> NORMAL_RET_CALLEE:Node: <Code body of function Lmain> Context: Everywhere
-
-PARAM_CALLEE:Node: <Code body of function Lmain> Context: Everywhere v1
-
-NORMAL_RET_CALLEE:Node: <Code body of function Lmain> Context: Everywhere
-
-NORMAL do:[arguments]: 2 = new <JavaScriptLoader,LArray>@0 Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere
-
-NORMAL do:return 10 Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere
- --> NORMAL_RET_CALLEE:Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere
-
-PARAM_CALLEE:Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere v1
-
-NORMAL_RET_CALLEE:Node: <Code body of function Lmain/variable initialization expression of testTaint.Data.f : Swift.String> Context: Everywhere
- --> NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[6]38 = invoke 39@6 exception:41
-
-NORMAL do:[arguments]: 2 = new <JavaScriptLoader,LArray>@0 Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere
-
-NORMAL do:return 10 Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere
- --> NORMAL_RET_CALLEE:Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere
-
-PARAM_CALLEE:Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere v1
-
-NORMAL_RET_CALLEE:Node: <Code body of function Lmain/testTaint.source() -> Swift.String> Context: Everywhere
- --> NORMAL_RET_CALLER:Node: <Code body of function Lmain> Context: Everywhere[22]53 = invoke 54@22 exception:56
-
 ```
