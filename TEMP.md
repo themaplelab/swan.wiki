@@ -20,6 +20,129 @@ sink(sunk: p2.f);
 p.f = source();
 sink(sunk: p2.f);
 ```
+**SILIR:**
+```
+func `testTaint.sink(sunk: Swift.String) -> ()`(v0 : $String) {
+	bb0(v0 : $String) :
+		v1 := #1
+		v2 := builtin Swift._allocateUninitializedArray<A>(Builtin.Word) -> (Swift.Array<A>, Builtin.RawPointer)
+		v3 := new $(Array<Any>, Builtin.RawPointer)
+		v4 := v3.0
+		v5 := v3.1
+		v4 := v5
+		v5.value := v0
+		v6 := builtin default argument 1 of Swift.print(_: Any..., separator: Swift.String, terminator: Swift.String) -> ()
+		v7 := builtin default argument 2 of Swift.print(_: Any..., separator: Swift.String, terminator: Swift.String) -> ()
+		v8 := builtin Swift.print(_: Any..., separator: Swift.String, terminator: Swift.String) -> ()
+		print v4
+		v9 := new $()
+		return v9
+}
+
+func `testTaint.source() -> Swift.String`() {
+	bb0:
+		v0 := #I'm bad
+		v1 := #7
+		v2 := #-1
+		v3 := #$@thin String.Type
+		v4 := builtin Swift.String.init(_builtinStringLiteral: Builtin.RawPointer, utf8CodeUnitCount: Builtin.Word, isASCII: Builtin.Int1) -> Swift.String
+		return v0
+}
+
+func `testTaint.Data.deinit`(v0 : $Data) {
+	bb0(v0 : $Data) :
+		return v0
+}
+
+func `testTaint.Data.__allocating_init() -> testTaint.Data`(v0 : $@thick Data.Type) {
+	bb0(v0 : $@thick Data.Type) :
+		v1 := new $Data
+		v2 := func_ref testTaint.Data.init() -> testTaint.Data
+		v3 := v2(v1)
+		return v3
+}
+
+func `testTaint.Data.__deallocating_deinit`(v0 : $Data) {
+	bb0(v0 : $Data) :
+		v1 := func_ref testTaint.Data.deinit
+		v2 := v1(v0)
+		v3 := new $()
+		return v3
+}
+
+func `testTaint.Data.f.getter : Swift.String`(v0 : $Data) {
+	bb0(v0 : $Data) :
+		v1 := v0.f
+		return v1
+}
+
+func `testTaint.Data.f.setter : Swift.String`(v0 : $String, v1 : $Data) {
+	bb0(v0 : $String, v1 : $Data) :
+		v1.f := v0
+		v2 := new $()
+		return v2
+}
+
+func `main`(v0 : $Int32, v1 : $UnsafeMutablePointer<Optional<UnsafeMutablePointer<Int8>>>) {
+	bb0(v0 : $Int32, v1 : $UnsafeMutablePointer<Optional<UnsafeMutablePointer<Int8>>>) :
+		global testTaint.p : testTaint.Data
+		v2 := testTaint.p : testTaint.Data
+		v3 := #$@thick Data.Type
+		v4 := func_ref testTaint.Data.__allocating_init() -> testTaint.Data
+		v5 := v4(v3)
+		v2.value := v5
+		global testTaint.p2 : testTaint.Data
+		v6 := testTaint.p2 : testTaint.Data
+		v6 := v2
+		v7 := v6.value
+		v8 := func_ref testTaint.Data.f.getter : Swift.String
+		v9 := v8(v7)
+		v10 := func_ref testTaint.sink(sunk: Swift.String) -> ()
+		v11 := v10(v9)
+		v12 := v2.value
+		v13 := func_ref testTaint.source() -> Swift.String
+		v14 := v13()
+		v15 := func_ref testTaint.Data.f.setter : Swift.String
+		v16 := v15(v14, v12)
+		v17 := v6.value
+		v18 := func_ref testTaint.Data.f.getter : Swift.String
+		v19 := v18(v17)
+		v20 := func_ref testTaint.sink(sunk: Swift.String) -> ()
+		v21 := v20(v19)
+		v22 := #0
+		v23 := new $Int32
+		v23._value := v22
+		return v23
+}
+
+func `variable initialization expression of testTaint.Data.f : Swift.String`() {
+	bb0:
+		v0 := #
+		v1 := #0
+		v2 := #-1
+		v3 := #$@thin String.Type
+		v4 := builtin Swift.String.init(_builtinStringLiteral: Builtin.RawPointer, utf8CodeUnitCount: Builtin.Word, isASCII: Builtin.Int1) -> Swift.String
+		return v0
+}
+
+func `testTaint.Data.f.modify : Swift.String`(v0 : $Data) {
+	bb0(v0 : $Data) :
+		yield v1 
+	bb1:
+		v2 := new $()
+		return v2
+	bb2:
+		return 
+}
+
+func `testTaint.Data.init() -> testTaint.Data`(v0 : $Data) {
+	bb0(v0 : $Data) :
+		v1 := func_ref variable initialization expression of testTaint.Data.f : Swift.String
+		v2 := v1()
+		v0.f := v2
+		return v0
+}
+```
 **WALA IR:**
 ```
 <METHOD><Code body of function Lmain></METHOD
