@@ -1,0 +1,44 @@
+# Introduction
+
+SWAN has three primary functions:
+
+1. Translate Swift Intermediate Language (SIL) to an IR for analysis. 
+2. Analysis framework (or extension to a framework) for analyzing the translated IR.
+3. Taint analysis built on the analysis framework.
+
+This page will go over these three functions in detail separately.
+
+# 1. SIL translation
+
+## Compiler invocation
+
+The Swift [compiler](https://github.com/apple/swift) is manually invoked with specific arguments (more on how these are determined below) and provided with an 'observer'. The 'observer' handles some callbacks from the compiler, including the produced SIL data which is inside of the returned `SILModule` object.
+
+### Determining arguments for the compiler
+
+TODO
+
+## Initial instruction data 
+
+We use the SIL instruction [visitor](https://github.com/apple/swift/blob/master/include/swift/SIL/SILVisitor.h) provided by the compiler to look at the produced instructions one by one. We do not immediately translate these instructions in the C++ code, but instead package any data we need about that instruction into [`CAstNode`](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast/source/java/com/ibm/wala/cast/tree/CAstNode.java) `jobject`s using the Java Native Interface (JNI) and some C++ [code](https://github.com/wala/WALA/blob/master/com.ibm.wala.cast/source/c/jni/CAstWrapper.cpp) from WALA. `CAstNode`s are meant to be used for building WALA's frontend AST representation, CAst. However, we want to translate on the Java side of SWAN so we need to transfer all information needed to translate the SIL to Java. Therefore, we use nodes for the sake of convenience and arbitrarily use the `CAstNode` kind `PRIMITIVE` to store the information. 
+
+Note: The format of the nodes is coupled between the C++ side, which creates the nodes in a specific way, and the Java side, which reads the nodes and knows what format they are in. For instance, a node representing a function needs to contain the function name, source position, arguments (name and type), return type, etc. 
+
+This initial data representation is referred to as "raw representation" or simply "raw" in the codebase. Most instructions have the same format: 0..* results, and 0..* operands. These instructions are referred to as "simple instructions". This just means that most instructions don't need to be uniquely packaged into nodes, and instead can be handled by a function that packages this instruction format. The Java side also has a way of easily grabbing information from this format, instead of manually indexing the node's children.
+
+## Translation from "raw" to SILIR
+
+The next step in the translation process is to unpackage the data about the functions, basic blocks, and instructions and translate them to an IR. SWAN uses its own IR called SILIR (temporary name). Due to SIL's nature and nuances, it is difficult to translate SIL directly to CAst. Having a custom IR also allows SWAN to be used with other frameworks since SILIR is relatively easy to translate.
+
+The translation process from "raw" to SILIR is naunced, but the following are the most important points about the process.
+
+1. Does away with pointers by replacing a pointer access with a field access. Access path aliasing, referred to as "field aliasing" in the codebase, is also necessary to resolve cases where the address of an object's field is copied.
+2. Inlines (asymmetric) coroutines by decomposing them and replacing the caller/callee flow with intra-procedural control flow. This is a messy process, but it is necessary since WALA does not have a way of dealing with coroutines.
+3. Resolves calls to builtin functions by either looking up a summary, which is hardcoded in SILIR, or generating an empty function to resolve the call to if a summary is not available. This generated function just allocates a new object based on the return type and returns it.
+
+Other nuances include operator handling and handling the way SIL allocates and reads/writes to arrays. 
+
+SILIR should be easy to understand just by looking at the name and fields of each instruction class. 
+
+## Translation from SILIR to WALA's CAst
+
