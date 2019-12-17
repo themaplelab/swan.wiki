@@ -45,11 +45,11 @@ The translation process from "raw" to SILIR is naunced, but the following are th
 
 Other nuances include operator handling and handling the way SIL allocates and reads/writes to arrays. 
 
-SILIR should be easy to understand just by looking at the name and fields of each instruction class. 
+SILIR instructions themselves should be easy to understand just by looking at the name and fields of each instruction class. Note: Field instructions can have a literal variable as the field name instead of a static literal. WALA is able to resolve this with its constant keys.
 
 ## Translation from SILIR to CAst
 
-This translation is fairly straightforward and can be understood by looking at the codebase. The only thing worth mentioning here is that switches need to be converted to "if, else, if, ..." style and array operations are not yet supported.
+This translation is fairly straightforward and can be understood by looking at the [translator](https://github.com/themaplelab/swan/blob/master/ca.maple.swan.swift/src/ca/maple/swan/swift/translator/SILIRToCAstTranslator.java). The only thing worth mentioning here is that switches need to be converted to "if, else, if, ..." style and array operations are not yet supported.
 
 _______________________________
 
