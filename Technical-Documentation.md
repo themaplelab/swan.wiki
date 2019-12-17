@@ -39,7 +39,7 @@ The next step in the translation process is to unpackage the data about the func
 
 The translation process from "raw" to SILIR is naunced, but the following are the most important points about the process.
 
-1. Does away with pointers by replacing a pointer access with a field access. Access path aliasing, referred to as "field aliasing" in the codebase, is also necessary to resolve cases where the address of an object's field is copied.
+1. Does away with pointers by replacing a pointer access with a field access. e.g. `a = *x` --> `a = x.value` Access path aliasing, referred to as "field aliasing" in the codebase, is also necessary to resolve cases where the address of an object's field is copied.
 2. Inlines (asymmetric) coroutines by decomposing them and replacing the caller/callee flow with intra-procedural control flow. This is a messy process, but it is necessary since WALA does not have a way of dealing with coroutines.
 3. Resolves calls to builtin functions by either looking up a summary, which is hardcoded in SILIR, or generating an empty function to resolve the call to if a summary is not available. This generated function just allocates a new object based on the return type and returns it.
 
