@@ -1,10 +1,11 @@
 # Introduction
 
-SWAN has three primary functions:
+SWAN has four primary functions:
 
 1. Translate Swift Intermediate Language (SIL) to an IR for analysis. 
 2. Analysis framework (or extension to a framework) for analyzing the translated IR.
 3. Taint analysis built on the analysis framework.
+4. Provide a frontend for the analysis.
 
 This page will go over these three functions in detail separately.
 
@@ -16,7 +17,13 @@ The Swift [compiler](https://github.com/apple/swift) is manually invoked with sp
 
 ### Determining arguments for the compiler
 
-TODO
+For a single file, the arguments are very simple and look like this.
+```
+["", "-emit-silgen", "-Onone", <path_to_file>]
+```
+and optionally an `-sdk` path.
+
+For an xcodeproject, the arguments are intercepted from an `xcodebuild` shim, which basically intercepts the arguments that would normally go to the Swift compiler if compiling that xcodeproject.
 
 ## Initial instruction data 
 
@@ -40,5 +47,12 @@ Other nuances include operator handling and handling the way SIL allocates and r
 
 SILIR should be easy to understand just by looking at the name and fields of each instruction class. 
 
-## Translation from SILIR to WALA's CAst
+## Translation from SILIR to CAst
 
+This translation is fairly straightforward and can be understood by looking at the codebase. The only thing worth mentioning here is that switches need to be converted to "if, else, if, ..." style and array operations are not yet supported.
+
+_______________________________
+
+The CAst is then translated to WALA IR in the usual WALA way. The CAst to WALA IR translator is mostly borrowed from WALA's JavaScript translator.
+
+## 2. Analysis framework
