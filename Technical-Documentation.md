@@ -7,7 +7,7 @@ SWAN has four primary functions:
 3. Taint analysis built on the analysis framework.
 4. Provide a frontend for the analysis.
 
-This page will go over these three functions in detail separately.
+This page will go over these four functions in detail separately.
 
 # 1. SIL translation
 
