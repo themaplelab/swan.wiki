@@ -56,3 +56,23 @@ _______________________________
 The CAst is then translated to WALA IR in the usual WALA way. The CAst to WALA IR translator is mostly borrowed from WALA's JavaScript translator.
 
 ## 2. Analysis framework
+
+SWAN uses WALA as the analysis framework. There are multiple ways to do analysis in WALA, but we use the System Dependence Graph (SDG) representation. An SDG just represents all dataflow in the program, including through the heap. We generate a fully context sensitive SDG. A flow sensitive slicer is also available to use on SDGs, but we do not use one. An analysis on an SDG basically becomes a graph reachability problem. 
+
+An "analysis engine" serves as the driver for the WALA (analysis) side of SWAN. The engine sets up the entry points, scope, calls the translator, generates the CHA, CG, and SDG. We then feed the resulting SDG to our own analysis.
+
+## 3. Taint analysis
+
+Our goal is to find paths from sources to sinks in the SDG. If there is a path from a source (a `NORMAL_RET_CALLER` node with a source name) to a sink (a PARAM_CALLEE node with a sink name), then we have a dangerous path. A simple propagation-based forward analysis is done on the SDG that propagates all sources of the data. SDG nodes are annotated with a container that holds sources , which are represented as WALA statements. A node with at least one source is considered tainted. If we reach a sink node and the data is tainted, we record the source and sink to an external recorder. After the analysis is complete for the entire SDG, we use BFS and the recorded sources and sinks to find all paths. This is done to record the data path with source position information.
+
+The result of the analysis is an `ArrayList<ArrayList<Position>>`, which represents dangerous paths. A `Position` is a WALA class representing source position. We then feed this information to our frontend to report back to the user.
+
+Note: Sanitizers don't work very well yet.
+
+## 4. Frontend
+
+SWAN is ran using a Visual Studio Code extension available [here](https://github.com/themaplelab/swan-vscode). The user can set up the programs they want to translate in the settings, and they have the option to define their own sources, sinks, and sanitizers. 
+
+Dangerous paths are reported to the user in a tree so that they can see the data path through their program. They can click on a path element and the extension will open up the program at that exact point. 
+
+Note: These paths are not perfect and sometimes are not in order, due to the nature of a SDG.
