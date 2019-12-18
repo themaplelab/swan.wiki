@@ -76,3 +76,9 @@ SWAN is ran using a Visual Studio Code extension available [here](https://github
 Dangerous paths are reported to the user in a tree so that they can see the data path through their program. They can click on a path element and the extension will open up the program at that exact point. 
 
 Note: These paths are not perfect and sometimes are not in order, due to the nature of a SDG.
+
+The extension is very important as it also calls the compiler shim which intercepts arguments needed to invoke the compiler, and does some vital argument manipulation. 
+
+The extension will start a new SWAN JVM if one is not already running. If one is already running, it will use that one. This is useful for debugging and viewing the console output of SWAN. The extension communicates with the JVM using sockets. 
+
+Note: Error reporting is not that great yet. If something goes wrong in the JVM, the extension may not report it to the user in the extension UI.
