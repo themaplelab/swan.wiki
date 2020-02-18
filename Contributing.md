@@ -4,15 +4,13 @@
 
 1. Follow the instructions in the Readme.
 2. Open up `swan/` in IntelliJ IDEA. 
-3. Select `Import Module from Gradle` - This should appear in the bottom left corner of your IDE.
+3. Select `Import Module from Gradle` - This should appear in the bottom right corner of your IDE.
 4. Select `Use auto-import`, "Use Gradle 'wrapper' task configuration`, and the Gradle JVM should be `Use Project JDK`. Press OK.
 
 **Note:** If you change any C++ code, the IDE will not rebuild the shared library as it does not recognize C++ source. You will have to manually rebuild using `./gradlew assemble`.
 
-### (Optional) CLion IDE or Qt Creator
+### (Optional) CLion IDE
 1. Open `swan/ca.maple.swan.translator/` in CLion.
-2. Change the paths in `swan/ca.maple.swan.translator/CMakeLists.txt` under the comment `# CHANGE THESE` to those you set in `gradle.properties`.
+2. Uncomment the path in `swan/ca.maple.swan.translator/CMakeLists.txt` under the comment `# SET THIS FOR C++ IDE`.
 
-I recommend using Qt Creator instead of CLion (at least on macOS) as CLion tends to be very resource heavy when indexing, unlike Qt Creator.
-
-When you change the C++ code, in any IDE, you must recompile it using `./gradlew assemble` in order for SWAN to use the updated shared library. If you are just want to see if the translator builds in CLion, you can use the build `swiftWala` command.
+When you change the C++ code, in any IDE, you must recompile it using `./gradlew assemble` in order for SWAN to use the updated shared library. 
