@@ -1,0 +1,21 @@
+# SWAN Knowledge Base 
+
+## Documentation
+
+- [Apple's Swift repository which includes compilation documentation (Github)](https://github.com/apple/swift/blob/master/README.md)
+
+- [Apple Documentation on SIL (Github)](https://github.com/apple/swift/blob/master/docs/SIL.rst)
+
+## References
+
+- [Swift Grammar Documentation (Apple)](https://developer.apple.com/library/content/documentation/Swift/Conceptual/Swift_Programming_Language/zzSummaryOfTheGrammar.html#//apple_ref/doc/uid/TP40014097-CH38-ID458)
+
+- [Swift Intermediate Language - Joe Groff and Chris Lattner (YouTube)](https://www.youtube.com/watch?v=Ntj8ab-5cvE)
+    - Nov 2015 at LLVM Developer's Meeting
+
+- [Introduction to Swift Intermediate Language - Alex Blewitt (YouTube)](https://www.youtube.com/watch?v=NH-qIKOoKgA)
+    - May 13, 2016 at Swift London
+
+- [The secret life of types in Swift - Slava Pestov (Medium)](https://medium.com/@slavapestov/the-secret-life-of-types-in-swift-ff83c3c000a5)
+
+- [How to talk to your kids about SIL type use - Slava Pestov (Medium)](https://medium.com/@slavapestov/how-to-talk-to-your-kids-about-sil-type-use-6b45f7595f43)
