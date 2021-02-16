@@ -130,7 +130,7 @@ bb0:
   %1_new = binary_op %0 [eq] %1, $`Builtin.Int1`
   br_if %1_new, bb1
 bb0_0:
-	%2_new = binary_op %0 [eq] %2, $`Builtin.Int1`
+  %2_new = binary_op %0 [eq] %2, $`Builtin.Int1`
   br_if %2_new, bb2
 [...]
 bb0_n:
@@ -155,12 +155,12 @@ bb0:
   %3_new = binary_op %1 [eq] %3, $`Builtin.Int1`
   br_if %3_new, label1(%2)
 bb0_0:
-	%4 = literal [string] "#U.Case2!enumelt"
+  %4 = literal [string] "#U.Case2!enumelt"
   %4_new = binary_op %1 [eq] %4, $`Builtin.Int1`
   br_if %4_new, label2(%2)
 [...]
 bb0_n;
-	br labelN(%2)
+  br labelN(%2)
 ```
 
 If no default exists, last `br_if` is simply a `br`. `data` is only given as basic block argument if the basic block takes a parameter.
@@ -182,11 +182,15 @@ return unwind_dummy
 bb1(%a : $`A`):
   // normal return handled here
 bb2(%b : $`B`):
-	// error handled here
+  // error handled here
 // ----- to -----
-%a = apply %0(%1, %2, ...), $`A`
-%b = new $`B`
-br bb1
+  %a = apply %0(%1, %2, ...), $`A`
+  %b = new $`B`
+  br bb1
+bb1(%a : $`A`):
+  // ...
+bb2(%b : $`B`):
+  // ...
 ```
 
 `try_apply` is currently under-approximated and `throw` must not be treated as a return-to-caller. Ideally, the `throw` value needs to be given to the error block, but we just create a dummy value for now. 
@@ -210,9 +214,9 @@ bb0_1:
   br cont(%2)
 [...]
 bb0_default;
-	br cont(%3)
+  br cont(%3)
 bb0_cont:(%n : $`Any`)
-	// ...
+  // ...
 ```
 
 Convert to the equivalent `switch_enum`, as per SIL.rst [documentation](https://github.com/apple/swift/blob/main/docs/SIL.rst#select-enum). **This must be done before `switch_enum` is simplified.**
