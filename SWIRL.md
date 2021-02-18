@@ -598,7 +598,7 @@ swirl-instruction ::= 'br_if' swirl-value-name \
                          ','  swirl-identifier \
                          ( '(' swirl-value-name (',' swirl-value-name)* ')' )?
 
-cond_br %0, bb1(%a, %b, ...)
+br_if %0, bb1(%a, %b, ...)
 ```
 
 Branch to block if the operand is true. The operand must be of SIL type `$Builtin.Int1`, so semantically "true" means the operand is 1. Otherwise, fall through to the next block. Canonical form uses an argument-free version of this instruction. Only used by Canonical, but is valid in Raw.
