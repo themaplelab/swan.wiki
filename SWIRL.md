@@ -321,6 +321,12 @@ function-attribute ::= '[model]'
 
 Function is a handwritten model.
 
+```
+function-attribute ::= '[linked]'
+```
+
+Function stub was replaced with implementation (from another Module).
+
 ### Basic Blocks
 
 ```
