@@ -322,6 +322,13 @@ function-attribute ::= '[model]'
 Function is a handwritten model.
 
 ```
+function-attribute ::= '[model_override]'
+```
+
+Regular function overridden with model (as opposed to stub overridden with model - i.e., `[model`).
+
+
+```
 function-attribute ::= '[linked]'
 ```
 
