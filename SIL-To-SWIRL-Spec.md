@@ -1,10 +1,10 @@
 ## SWIRLGen: SIL to SWIRL Compilation
 
-This page specifies how every SIL instruction is translated into raw SWIRL. Each SIL instruction is generally shown in its minimal, example form. Refer to [this](https://github.com/apple/swift/blob/master/docs/SIL.rst) for information on SIL.
+This page specifies how we translate every SIL instruction into raw SWIRL. We try to show each SIL instruction translation in its minimal, example form. Refer to [this](https://github.com/apple/swift/blob/master/docs/SIL.rst) for information on SIL.
 
-**SWIRL aims to support most SIL versions.** SIL instructions are usually added or removed, but rarely altered. Therefore, supporting multiple versions of SIL should not be problematic. The instructions listed here do not necessarily exist in the latest SIL documentation. Also, the SIL documentation isn't always reliable.
+**SWIRL aims to support most SIL versions.** Apple generally adds, removes, but rarely alters SIL instructions. Therefore, supporting multiple versions of SIL should not be problematic. The instructions listed here do not necessarily exist in the latest SIL documentation. Also, the SIL documentation is not always reliable.
 
-**NOTE:** Type conversions are not necessarily correct. Example: SIL.rst implies that sometimes @convention is removed, (e.g. `class_method`), but this is not to be trusted until it is found to be practically consistent.
+**NOTE:** Type conversions are not necessarily correct. Example: SIL.rst implies that sometimes @convention is removed (e.g. `class_method`), but this is not to be trusted until we find it practically consistent.
 
 **alloc_stack** to **new**
 
@@ -38,7 +38,7 @@ SIL:   %1 = alloc_box $T
 SWIRL: %1 = new $`*T`
 ```
 
-Boxes are treated like pointers.
+We treat boxes like pointers for now.
 
 **alloc_value_buffer** to **new**
 
@@ -64,7 +64,7 @@ SIL:   %1 = project_box %0 : $@box T
 SWIRL: COPY %0 to %1
 ```
 
-Copy the symbol since boxes are treated as pointers. Therefore, the box reference and address of the value inside the box are equivalent.
+Copy the symbol because we treat boxes as pointers. Therefore, the box reference and address of the value inside the box are equivalent.
 
 **dealloc_ref** to **NOP**
 
@@ -125,7 +125,7 @@ SWIRL: %new = pointer_read %0, $`T`
        pointer_write %new to %1
 ```
 
-This is a deep copy, so `COPY` cannot be used.
+`copy_addr` performs a deep copy, so we do not use `COPY`.
 
 **destroy_addr** to **NOP**
 
@@ -209,7 +209,7 @@ SIL:   %1 = is_escaping_closure %0 : $@callee_guaranteed () -> ()
 SWIRL: %1 = unary_op [arb] %0, $`Builtin.Int1`
 ```
 
-The result is going to be either 1 or 0. Result is always of type `Builtin.Int1`.
+The result will be either 1 or 0 and is always of type `Builtin.Int1`.
 
 **copy_block** to **assign**
 
@@ -243,7 +243,7 @@ SIL:   %1 = dynamic_function_ref @function : $@convention(thin) T -> U
 SWIRL: %1 = function_ref @`function`, $`@convention(thin) T -> U`
 ```
 
-Treat as regular function ref for now. The dynamic replacement semantics have not been investigated yet.
+Treat as regular function ref for now. We have not yet investigated the dynamic replacement semantics.
 
 **prev_dynamic_function_ref** to **function_ref**
 
@@ -260,10 +260,10 @@ Again, treat as regular function ref for now.
 ```
 SIL:   %1 = global_addr @foo : $*Builtin.Word
 
-SWIRL: %1 = singleton_read `foo` from `Globals`, $`*Builtin.Word`
+SWIRL: %1 = singleton_read `foo` from `Globals_<module_name>`, $`*Builtin.Word`
 ```
 
-For now, `Globals` is the singleton object name. This will likely change for cross-module support.
+We have a specific instruction for handling global references. Each module has its own unique Global "class" identifier.
 
 **integer_literal** to **literal**
 
@@ -353,7 +353,7 @@ SIL:   %c = partial_apply %0(%1, %2, ...) : $(Z..., A, B, ...) -> R
 SWIRL: %c = new $`R`
 ```
 
-We don't handle closures so `new` instruction is used for now.
+We do not handle closures, so we use the `new` instruction for now.
 
 **builtin** to **MANY**
 
@@ -374,7 +374,7 @@ SIL:   %1 = metatype $T.Type
 SWIRL: %1 = new $`T.Type`
 ```
 
-`new` for now. Wherever a metatype is used it should be obvious it is a metatype, and, therefore, no additional handling of metatype is required for metatype allocation. These statements apply to all metatype instructions. Metatypes are important because they are used to bootstrap the AppDelegate, for instance.
+`new` for now. Wherever SIL uses a metatype, it should be obvious it is a metatype without looking at the value allocation. Therefore, we do not have any additional handling of `metatype`. These statements apply to all metatype instruction variants. Metatypes are important because they are used to bootstrap the AppDelegate, for instance.
 
 **value_metatype** to **new**
 
@@ -429,7 +429,7 @@ SWIRL: %1 = new $`(A, B, ...)`
        field_write ... to %1, n
 ```
 
-Tuples are treated as objects. Tuple "indices" are used as the field identifiers.
+We treat tuples as objects and use tuple "indices" as the field identifiers.
 
 **tuple_extract** to **field_read**
 
@@ -462,8 +462,6 @@ SWIRL: %elt1 = field_read %0, 1, $`Elt1Ty`
        %eltn = field_read %0, N, $`EltNTy`
 ```
 
-Indices start with 0, but "1" is used for consistency with SIL documentation.
-
 **struct** to **MANY**
 
 ```
@@ -485,7 +483,7 @@ SIL:   %1 = struct_extract %0 : $S, #S.field
 SWIRL: %1 = field_read %0, field, $`Any`
 ```
 
-The result is not known since the SIL instruction does not provide the result type. Therefore, `Any` is used.
+We do not know the result type from the plain-text SIL instruction, so we use `Any` as the return type.
 
 **struct_element_addr** to **MANY**
 
@@ -497,7 +495,7 @@ SWIRL: %1 = new $`*Any`
        pointer_write %new to %1
 ```
 
-`%1` type is not known from the SIL instruction. Therefore, `Any` is used.
+We do not know the result type from the plain-text SIL instruction, so we use `Any` as the type for `%1`.
 
 **object** to **new**
 
@@ -507,7 +505,7 @@ SIL:   %1 = object $T (%a : $A, %b : $B, ...)
 SWIRL: %1 = new $`T`
 ```
 
-`object` is an instruction only used during static initialization. It only appears as the final instruction in a global variable initializer "function". We do not know the field names being populated so we only translate this instruction to a `new` instruction and ignore the operands. However, this should be okay because static values shouldn't be tainted in initialization. The static information being written to the object is very likely uninteresting.
+`object` is an instruction only used during static initialization. It only appears as the final instruction in a global variable initializer "function". We do not know the field names that `object` populates, so we only translate it to a `new` instruction and ignore the operands. However, this should be okay because SIL should not taint the static values in initialization. The static information written to the object is very likely uninteresting.
 
 **ref_element_addr** to **MANY**
 
@@ -519,7 +517,7 @@ SWIRL: %1 = new $`*Any`
        pointer_write %new to %1
 ```
 
-`%1` type is not known from the SIL instruction. Therefore, `Any` is used.
+We do not know the result type from the plain-text SIL instruction, so we use `Any` as the type for `%1`.
 
 **enum** to **MANY**
 
@@ -532,7 +530,7 @@ SWIRL: %1 = new $`U`
        field_write %0 to %1, data
 ```
 
-An enum value is treated as an object with two fields: `type` and `data`. The `type` field is populated with the case name (use the decl name directly for now). The `data` field is populated if the optional operand is given.
+We treat an enum value as an object with two fields: `type` and `data`. We populate the `type` field with the case name (and use the decl name directly). Then, we populate the  `data` field if the SIL instruction contains the optional operand.
 
 **unchecked_enum_data** to **field_read**
 
@@ -542,7 +540,7 @@ SIL:   %1 = unchecked_enum_data %0 : $U, #U.DataCase!enumelt
 SWIRL: %1 = field_read %0, data, $`Any`
 ```
 
-`%1` type is not known from the SIL instruction. Therefore, `Any` is used.
+We do not know the result type from the plain-text SIL instruction, so we use `Any` as the type for `%1`.
 
 **init_enum_data_addr** to **MANY**
 
@@ -554,7 +552,7 @@ SWIRL: %1 = new $`*Any`
        pointer_write %new to %1
 ```
 
-`%1` type is not known from the SIL instruction. Therefore, `Any` is used.
+We do not know the result type from the plain-text SIL instruction, so we use `Any` as the type for `%1`.
 
 **inject_enum_addr** to **MANY**
 
@@ -575,7 +573,7 @@ SWIRL: %1 = new $`*Any`
        pointer_write %new to %1
 ```
 
-`%1` type is not known from the SIL instruction. Therefore, `Any` is used.
+We do not know the result type from the plain-text SIL instruction, so we use `Any` as the type for `%1`.
 
 **select_enum** to **switch_enum_assign**
 
@@ -692,7 +690,7 @@ SIL:   %1 = project_block_storage %0 : $T
 SWIRL: COPY %0 to %1
 ```
 
-`COPY` for now, but SWAN 1.0 had this effectively as a deep copy.
+We use `COPY` for now, but SWAN 1.0 had this as a deep copy.
 
 **init_block_storage_header** to **new**
 
@@ -702,7 +700,7 @@ SIL:   %2 = init_block_storage_header %0 : $*@block_storage @callee_guaranteed (
 SWIRL: %2 = new $`$@convention(block) () -> ()`
 ```
 
-This instruction is not properly handled, yet. It is therefore translated to `new` for now.
+We do not adequately handle this instruction yet and translate it to `new` for now.
 
 **upcast** to **COPY**
 
@@ -850,7 +848,7 @@ SWIRL: COPY %0 to %1
 
 **unconditional_checked_cast_addr** to **NOP**
 
-No result for instruction. Assume no new values are created.
+No result for instruction.
 
 **cond_fail** to **cond_fail**
 
@@ -860,7 +858,7 @@ SIL:   cond_fail %0 : $Builtin.Int1, "failure reason"
 SWIRL: cond_fail %0
 ```
 
-Ignore static failure message for debugger because it's uninteresting for dataflow.
+Ignore static failure message for debugger because it is uninteresting for dataflow.
 
 **unreachable** to **unreachable**
 
