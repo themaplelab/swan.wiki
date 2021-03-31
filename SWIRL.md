@@ -5,16 +5,16 @@
 SWIRL is a linear IR designed to transform [Swift Intermediate Language](https://github.com/apple/swift/blob/main/docs/SIL.rst) (SIL) into a simplified representation for use with static analysis engines. We specifically designed SWIRL to bridge the gap between SIL and [Synchronized Pushdown Systems](https://karimali.ca/resources/papers/spds.pdf) (SPDS). The SIL to SWIRL translation process features the following:
 
 - Removes/ignores low-level memory operations that do not affect dataflow or analysis.
-- Converts pointers to references. This operation includes resolving any dataflow semantics that are not compatible with reference-based semantics through a process called *field aliasing*.
+- Converts pointers to references. This operation includes resolving any dataflow semantics not compatible with reference-based semantics through a process called *field aliasing*.
 - Simplifies SIL into a minimal instruction set that preserves relevant dataflow and operations.
 
 **Drawbacks**
 
 - No source information for functions or function arguments due to a limitation in the plain-text SIL printer of the Swift compiler.
-- Field aliasing is not context-sensitive, and therefore it doesn't work interprocedurally. Some dataflow may be lost (under-approximated). However, this is rare. If this does happen, a field's address is grabbed and then usually given to another function.
+- Field aliasing is not context-sensitive, and therefore it does not work interprocedurally. Some dataflow may be lost (under-approximated). However, this is rare. If this does happen, a field's address is grabbed and then usually given to another function.
 - Closures are not currently supported (`partial_apply`).
 
-SWIRL is naturally quite similar to SIL in its data structures and general design, although it is far more "static" in that it is more explicit with dataflow and types. 
+SWIRL is naturally quite similar to SIL in its data structures and general design. However, it is far more "static" because it is more explicit with dataflow and types. 
 
 ## SWIRL
 
@@ -25,18 +25,18 @@ SWAN generates SWIRL in two main stages that SIL's two-stage process directly in
 
 ### SWIRLGen and raw SWIRL
 
-SWIRLGen produces raw SWIRL by blindly translating SIL into SWIRL instructions. This stage doesn't verify if the functions, basic blocks, and values referenced by SIL instructions exist. SWIRLGen translates every function, basic block, and instruction without any significant context. Compilation from SIL into raw SWIRL is trivial mainly because we designed SWIRL's instruction set to funnel SIL instructions into it directly. The relationship between SIL and SWIRL instructions is generally many-to-one" because multiple SIL instructions can translate into a single SWIRL instruction. However, there are cases where SWIRLGen translates a SIL instruction into multiple SWIRL instructions in an effort to reduce the amount of instructions SWIRL needs. These are the main properties of raw SWIRL/SWIRLGen:
+SWIRLGen produces raw SWIRL by blindly translating SIL into SWIRL instructions. This stage does not verify if the functions, basic blocks, and values referenced by SIL instructions exist. SWIRLGen translates every function, basic block, and instruction without any significant context. Compilation from SIL into raw SWIRL is trivial mainly because we designed SWIRL's instruction set to funnel SIL instructions into it directly. The relationship between SIL and SWIRL instructions is generally many-to-one" because multiple SIL instructions can translate into a single SWIRL instruction. However, there are cases where SWIRLGen translates a SIL instruction into multiple SWIRL instructions to reduce the amount of instructions SWIRL needs. These are the main properties of raw SWIRL/SWIRLGen:
 
 - No guarantee that referenced functions, blocks, and values exist.
 - Contains raw-only instructions and instruction properties that are only valid in raw SWIRL. SWIRLPass later resolves these.
-- Does as much translation as possible without any significant context that isn't immediately available from the SIL.
+- Does as much translation as possible without any significant context that is not immediately available from the SIL.
 - Some instructions are similar or the same as their SIL counterpart. SWIRLPass resolves semantically complex instructions into simpler instructions.
 
 #### Types
 
 SIL types are tricky and complicated because they are a combination of ObjC, SIL, and Swift types. SWIRLGen tries to convert SIL types to SWIRL types (which are just named types) as best as possible based on the SIL documentation. SIL tends to have many implicit type conversions. For instance, many instructions modify the type of the operand to produce the result type. Some type conversions are placeholders because we do not know what the type semantics are for some instructions. For instance, type attributes are sometimes added or removed from the result of an instruction.
 
-To maintain type fidelity, we try to respect SIL's type semantics and conversions. However, SWIRL does not have a type cast instruction and ignores SIL's type casting instructions, so there can be implicit type conversions in SWIRL. In the future, we may add a simple instruction to make type casting explicit. Swift is also a type-safe language.
+To maintain type fidelity, we try to respect SIL's type semantics and conversions. However, SWIRL does not have a type cast instruction. It ignores SIL's type casting instructions, so there can be implicit type conversions in SWIRL. In the future, we may add a simple instruction to make type casting explicit. Swift is also a type-safe language.
 
 #### Coroutines
 
@@ -51,7 +51,7 @@ These approximations should not cause any practical dataflow issues. Coroutines 
 
 #### Globals
 
-SIL has two types of globals: one that it initializes inside a static pseudo-function (called "global variable static initializer list") with the `object` instruction, and one that it initializes with `alloc_global` at some point in the program. We can't handle the `object` instruction correctly due to missing type initialization information, so we ignore the initialization functions. Doing so should not be problematic because the initializer list can't practically taint the object unless with a hardcoded string (e.g., password). We also ignore the `alloc_global` instruction. Instead, SWIRLGen creates a fake function called `SWAN_FAKE_MAIN` and initializes all globals there for explicitness. Then, the fake function calls the actual `main` function. 
+SIL has two types of globals: one that it initializes inside a static pseudo-function (called "global variable static initializer list") with the `object` instruction, and one that it initializes with `alloc_global` at some point in the program. We cannot handle the `object` instruction correctly due to missing type initialization information, so we ignore the initialization functions. Doing so should not be problematic because the initializer list cannot practically taint the object unless with a hardcoded string (e.g., password). We also ignore the `alloc_global` instruction. Instead, SWIRLGen creates a fake function called `SWAN_FAKE_MAIN` and initializes all globals there for explicitness. Then, the fake function calls the actual `main` function. 
 
 We treat globals as static fields of a singleton class through `singleton_read` and `singleton_write` instructions. SPDS globals inspired this choice, and this makes it easier to map SWIRL globals to SPDS rules. The globals belong to an arbitrarily named class (class in an abstract sense). Globals are named "Globals_<module_name>".
 
@@ -102,7 +102,7 @@ pointer_write %new to %1
 pointer_write %2 to %1 -> field_write %2 to %0, field_foo
 ```
 
-All other instructions use the generated pointer (no action required). Suppose the value is used as a basic block argument or goes inter-procedural. In that case, the value's dataflow is likely under-approximated, especially if it's written to in a meaningful way, such as with a tainted value. In those cases, any write to the pointer will not result in the aliased field value itself changing. SIL causes under-approximation like this when it uses field aliases as `apply` arguments, especially in Swift class [`modify`](https://github.com/apple/swift/blob/main/docs/SIL.rst#coroutine-types) functions. While this may be a problematic under-approximation for false-negatives, nothing further can be done at the translation/IR level.
+All other instructions use the generated pointer (no action required). Suppose the value is used as a basic block argument or goes inter-procedural. In that case, we likely under-approximate the value's dataflow, mainly if SIL writes to it in a meaningful way, such as with a tainted value. In those cases, any write to the pointer will not result in the aliased field value itself changing. SIL causes under-approximation like this when it uses field aliases as `apply` arguments, especially in Swift class [`modify`](https://github.com/apple/swift/blob/main/docs/SIL.rst#coroutine-types) functions. While this may be a problematic under-approximation for false-negatives, nothing further can be done at the translation/IR level.
 
 #### Simplification
 
@@ -193,7 +193,7 @@ bb2(%b : $`B`):
   // ...
 ```
 
-`try_apply` is currently under-approximated, and `throw` must not be treated as a return-to-caller. Ideally, the `throw` value needs to be given to the error block, but we create a dummy value for now. 
+`try_apply` is currently under-approximated. Ideally, we should give `throw`'s value to the error block, but we create a dummy value for now. 
 
 **switch_enum_assign**
 
@@ -239,7 +239,7 @@ field_write %0 to %1, value
 
 #### Basic Block Argument Removal
 
-This pass converts basic block arguments (which are phi nodes) to simple assignments. It also removes arguments from blocks and is why the `try_apply` error block argument must be explicitly created. Lastly, canonical SWIRL has explicit function arguments, which before were implicitly the first block's arguments.
+This pass converts basic block arguments (which are phi nodes) to simple assignments. It also removes arguments from blocks, and hence we explicitly create the `try_apply` error block argument. Lastly, canonical SWIRL has explicit function arguments, which before were implicitly the first block's arguments.
 
 ```
   br bb1(%0, %1)
@@ -305,7 +305,7 @@ Subject to change.
 function-attribute ::= '[coroutine]'
 ```
 
-Function is a coroutine.
+The function is a coroutine.
 
 ```
 function-attribute ::= '[stub]'
@@ -317,7 +317,7 @@ SWIRLGen generates stubs for functions with no body.
 function-attribute ::= '[model]'
 ```
 
-Function is a handwritten model.
+The function is a handwritten model.
 
 ```
 function-attribute ::= '[model_override]'
@@ -352,15 +352,15 @@ Basic blocks can take in arguments. These arguments are phi values because multi
 
 ### Instructions
 
-Syntax rules:
+Syntax:
 
-- Any new value(s) being created and that needs to be added to the symbol table must be a result of an instruction.
+- We make it explicit when an instruction introduces a new value by defining all instructions that create values to have an explicit result with a type. An instruction with a result value also writes it to the symbol table.
 
-- Types must only be part of an instruction when a new value is being created. This differs from SIL's specification as types are sometimes specified for convenience/completeness.
+- We only specify types in an instruction definition if it creates a new value, which differs from SIL's specification because SIL often specifies types for convenience/completeness.
 
 Whether a type is a pointer is specified for completeness and helps justify its usage. However, `$T` does _not_ mean that `$T` is necessarily not a pointer. e.g., `new` instruction can instantiate both pointers and non-pointers.
 
-- Instructions must explicitly specify the result type and cannot represent a type mutation. e.g., the following is not allowed
+- Instructions must explicitly specify the result type and cannot represent a type mutation. e.g., the following is not allowed:
 
   ```
   swirl-instruction ::= 'foo' swirl-type
@@ -369,7 +369,7 @@ Whether a type is a pointer is specified for completeness and helps justify its 
   // %1 is of type %T
   ```
 
-  SIL does this, but SWIRL does not because no further type transformations should be made after transforming SIL to canonical SWIRL. Therefore, the `pointer_read` instruction, for instance, does not have a pointer type because it represents the concrete result type.
+SIL does implicit type conversion (in its plain-text form), but SWIRL does not because we do not make any further type transformations after transforming SIL to canonical SWIRL. Therefore, the `pointer_read` instruction, for instance, does not have a pointer type because it represents the concrete result type.
 
 - Most value names start with '%' because SIL-generated values start with '%'. However, this is not a requirement.
 
@@ -386,7 +386,7 @@ swirl-instruction ::= 'new' swirl-type
 // %0 is of type T
 ```
 
-The new value `%1` is allocated with type `T`. The result type can also be a pointer.
+Allocates a new value `%1` with type `T`. The result type can also be a pointer.
 
 **assign**
 
@@ -397,7 +397,7 @@ swirl-instruction ::= 'assign' swirl-value-name ',' swirl-type
 // %1 will be of type T
 ```
 
-Assign `%0` to `%1`. The result type can also be a pointer. This instruction is meant to be used when a `COPY` is not sufficient.
+Assign `%0` to `%1`. The result type can also be a pointer. We use this instruction when a `COPY` is not sufficient.
 
 **literal**
 
@@ -467,7 +467,7 @@ swirl-instruction ::= 'array_read' swirl-value-name ',' swirl-type
 // %1 will be of type T
 ```
 
-Reads an array. No index is specified because the analysis doesn't use indices. Array reads are wildcard index reads, effectively. There is no `array_write` counterpart because array elements are pointers and are written to using `pointer_write`.
+Reads an array. No index is specified because the analysis does not use indices. Array reads are wildcard index reads, effectively. There is no `array_write` counterpart because array elements are pointers, and we write to them using `pointer_write`.
 
 **singleton_read**
 
@@ -499,7 +499,7 @@ swirl-instruction ::= 'field_read' ( '[alias ' swirl-value-name ']' )? ( '[point
 // %1 will be of type Any
 ```
 
-Read an object's field into `%1`. An alias can be specified for field aliasing (see *Field Aliasing* section). The result type is unknown in plain-text SIL for instructions where `field_read` is used. Therefore we cannot determine a result type. `[pointer]` is a readability specifier in canonical SWIRL to indicate this `field_read` was originally a `pointer_read`.
+Read an object's field into `%1`. Optionally, we specify an alias for field aliasing (see *Field Aliasing* section). The result type for `field_read` is unknown because that information is not available in plain-text SIL. Therefore we cannot determine a result type. `[pointer]` is a readability specifier in canonical SWIRL to indicate this `field_read` was originally a `pointer_read`.
 
 **field_write**
 
@@ -547,7 +547,7 @@ swirl-instruction ::= 'cond_fail' swirl-value-name
 cond_fail %0
 ```
 
-Conditional runtime failure same as SIL's [`cond_fail`](https://github.com/apple/swift/blob/main/docs/SIL.rst#cond-fail) instruction. Suggested semantics: No return-to-caller and no dataflow continuation if the operand is true. Because this is not a terminator, this instruction can be ignored as an over-approximation, but dead-code elimination could cut the CFG edge to the next instruction later (Boomerang CFG is at a statement level, not block-level).
+Conditional runtime failure same as SIL's [`cond_fail`](https://github.com/apple/swift/blob/main/docs/SIL.rst#cond-fail) instruction. Current semantics: No return-to-caller and no dataflow continuation if the operand is true. Because it is not a terminator, we ignore this instruction as an over-approximation, but dead-code elimination could cut the CFG edge to the next instruction later (Boomerang CFG is at a statement level, not block-level).
 
 **switch_enum_assign**
 
@@ -626,7 +626,7 @@ swirl-instruction ::= 'cond_br' swirl-value-name \
 cond_br %0, true bb1(%a, %b, ...), false bb2(%x, %y, ...)
 ```
 
-Branches are based on whether the operand is true. The operand must be of SIL type `$Builtin.Int1`, so semantically "true" means the operand is 1. **Raw only.**
+Branch based on whether the operand is true. The operand must be of SIL type `$Builtin.Int1`, so semantically "true" means the operand is 1. **Raw only.**
 
 **switch**
 
@@ -667,7 +667,7 @@ swirl-instruction ::= 'return' swirl-value-name
 return $0
 ```
 
-Regular return instruction. While SIL instructions can have multiple results, only one value can be returned.
+Regular return instruction. While SIL instructions can have multiple results, in SWIRL, we only support returning a single value.
 
 **throw**
 
@@ -690,7 +690,7 @@ swirl-instruction ::= 'try_apply' swirl-value-name \
 try_apply %0(%1, %2, ...), normal bb1, $`A` error bb2, $`B`
 ```
 
-This instruction is similar to SIL's [ `try_apply`](https://github.com/apple/swift/blob/main/docs/SIL.rst#try-apply) instruction but also has the normal and error block argument types. The normal block takes function result, and the error block takes in thrown value (`throw` inside callee). The result and error type must be inferred from the basic block arguments. **Raw only.**
+This instruction is similar to SIL's [ `try_apply`](https://github.com/apple/swift/blob/main/docs/SIL.rst#try-apply) instruction but also has the normal and error block argument types. The normal block takes function result, and the error block takes in thrown value (`throw` inside callee). We infer the result and error type from the basic block arguments. **Raw only.**
 
 **unreachable**
 
@@ -730,9 +730,9 @@ This instruction is the same as SIL's [`unwind`](https://github.com/apple/swift/
 
 **COPY**
 
-Many instructions are translated as a symbol table copy when `assign` is not necessary. This reduces the number of instructions by avoiding having `assign` instructions everywhere.
+Many instructions are translated as a symbol table copy when `assign` is unnecessary because this reduces the number of instructions by avoiding having `assign` instructions everywhere.
 
-For clarity of what is being copied, this documentation defines COPY as
+We define the following as a documentation-only definition of this implicit "instruction" because it is not an actual SWIRL instruction.
 
 ```
 swirl-instruction ::= 'COPY' swirl-value-name 'to' swirl-value-name
