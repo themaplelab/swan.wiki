@@ -1,4 +1,4 @@
-# SWift InteRmediate Language (SWIRL)
+# SWAN InteRmediate Language (SWIRL)
 
 ## Abstract
 
