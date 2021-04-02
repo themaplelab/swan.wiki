@@ -88,7 +88,7 @@ Resolving these aliases is explained in *Field Alias Resolution*.
 
 We implicitly treat all array reads because we simple copy or assign the array value to the result. However, we handle array writes explicitly through a `pointer_write` instruction with the `[weak]` attribute. SWIRLPass later converts the `pointer_write` to a `field_write` and preserves the weak semantics with the `[weak_pointer]` attribute. The engine must be sure to treat this instruction as a weak write (do not kill previous value).
 
-SWIRLGen never generates the `[weak]` attribute. The arrays that SIL reads are low-level arrays and are not the Swift Standard Library (SLL) arrays. Therefore, we do not bother to resolve which values we need to weak write to, similar to what we do with field aliasing. We model the SLL containers with models, and we use the `[weak]` attribute where needed, such as in the Array setter function.
+SWIRLGen never generates the `[weak]` attribute. The arrays that SIL reads are low-level arrays and are not the Swift Standard Library (SSL) arrays. Therefore, we do not bother to resolve which values we need to weak write to, similar to what we do with field aliasing. We model the SSL containers with models, and we use the `[weak]` attribute where needed, such as in the Array setter function.
 
 ### SWIRLPass and canonical SWIRL
 
