@@ -40,7 +40,7 @@ To maintain type fidelity, we try to respect SIL's type semantics and conversion
 
 #### Coroutines
 
-While SIL does have asymmetric coroutines, preserving their dataflow is not essential. Therefore, `begin_apply` is treated as `apply`, and SWIRLGen ignores `abort_apply` and `end_apply`.
+While SIL does have asymmetric coroutines, preserving their dataflow is not essential. Therefore, we treat `begin_apply` as `apply`, and SWIRLGen ignores `abort_apply` and `end_apply`.
 
 We approximate coroutine dataflow by doing the following.
 
@@ -83,6 +83,12 @@ SWIRL: %1 = new $`*T`
 ```
 
 Resolving these aliases is explained in *Field Alias Resolution*.
+
+#### Arrays
+
+We implicitly treat all array reads because we simple copy or assign the array value to the result. However, we handle array writes explicitly through a `pointer_write` instruction with the `[weak]` attribute. SWIRLPass later converts the `pointer_write` to a `field_write` and preserves the weak semantics with the `[weak_pointer]` attribute. The engine must be sure to treat this instruction as a weak write (do not kill previous value).
+
+SWIRLGen never generates the `[weak]` attribute. The arrays that SIL reads are low-level arrays and are not the Swift Standard Library (SLL) arrays. Therefore, we do not bother to resolve which values we need to weak write to, similar to what we do with field aliasing. We model the SLL containers with models, and we use the `[weak]` attribute where needed, such as in the Array setter function.
 
 ### SWIRLPass and canonical SWIRL
 
@@ -299,7 +305,7 @@ swan-function-name  ::= '@' '`' [A-Za-z_0-9]+ '`'
 
 #### Function Attributes
 
-Subject to change.
+Subject to change. See the *Modules and Modelling* section for more details on how we use these attributes.
 
 ```
 function-attribute ::= '[coroutine]'
@@ -323,7 +329,7 @@ The function is a handwritten model.
 function-attribute ::= '[model_override]'
 ```
 
-Module grouper overrode a regular (user-implemented) function with a model (as opposed to stub overridden with model - i.e., `[model`).
+Module grouper overrode a regular (user-implemented) function with a model (as opposed to stub overridden with model - i.e., `[model]`).
 
 
 ```
@@ -458,17 +464,6 @@ swirl-instruction ::= 'apply' swirl-value-name '(' (swirl-value-name (',' swirl-
 
 Apply (call) a function given a function reference and arguments.
 
-**array_read**
-
-```
-swirl-instruction ::= 'array_read' swirl-value-name ',' swirl-type
-
-%1 = array_read %0, $`T`
-// %1 will be of type T
-```
-
-Reads an array. No index is specified because the analysis does not use indices. Array reads are wildcard index reads, effectively. There is no `array_write` counterpart because array elements are pointers, and we write to them using `pointer_write`.
-
 **singleton_read**
 
 ```
@@ -504,12 +499,15 @@ Read an object's field into `%1`. Optionally, we specify an alias for field alia
 **field_write**
 
 ```
-swirl-instruction ::= 'field_write' swirl-value-name 'to' ( '[pointer]' )? swirl-value-name ',' swirl-field-name
+swirl-instruction ::= 'field_write' ( swirl-field-write-attr )? swirl-value-name 'to' swirl-value-name ',' swirl-field-name
+
+swirl-field-write-attr := '[pointer]'
+swirl-field-write-attr := '[weak_pointer]'
 
 field_write $0 to %1, foo
 ```
 
-Write `%0` to object `%1`'s `foo` field. `[pointer]` is a readability specifier in canonical SWIRL to indicate this `field_write` was originally a `pointer_write`.
+Write `%0` to object `%1`'s `foo` field. `[pointer]` is a readability specifier in canonical SWIRL to indicate this `field_write` was originally a `pointer_write`. `[weak_pointer]` specifies a weak write (do not kill previous value).
 
 **unary_op**
 
@@ -565,7 +563,25 @@ swirl-enum-assign-case ::= 'case' sil-decl-ref ':' swirl-value-name
 // %n will be of type T
 ```
 
-This instruction is the same as SIL's [ `select_enum`](https://github.com/apple/swift/blob/main/docs/SIL.rst#select-enum) instruction. **Raw only.**
+This instruction is the same as SIL's [`select_enum`](https://github.com/apple/swift/blob/main/docs/SIL.rst#select-enum) instruction. **Raw only.**
+
+**switch_value_assign**
+
+```
+swirl-instruction ::= 'switch_valye_assign' swirl-value-name
+                          (',' swirl-value-assign-case)* \
+                          (',' 'default' swirl-value-name)? \
+                          ',' swirl-type
+											
+swirl-value-assign-case ::= 'case' swirl-value-name ':' swirl-value-name
+
+%n = switch_value_assign %0, case %1 : %4, \
+                       case %2 : %5, \
+                       default %3, $`T`
+// %n will be of type T
+```
+
+This instruction is the same as SIL's [`select_value`](https://github.com/apple/swift/blob/main/docs/SIL.rst#select-value) instruction. **Raw only.**
 
 **pointer_read**
 
@@ -581,12 +597,12 @@ Represents a pointer read. **Raw only.**
 **pointer_write**
 
 ```
-swirl-instruction ::= 'pointer_write' swirl-value-name 'to' swirl-value-name
+swirl-instruction ::= 'pointer_write' ( '[weak]' )? swirl-value-name 'to' swirl-value-name
 
 pointer_write %0 to %1
 ```
 
-Represents a pointer write. **Raw only.**
+Represents a pointer write. We specify `[weak]`  where we need a weak write. See the *Arrays* section for more details. **Raw only.**
 
 ### Terminators
 
@@ -745,6 +761,22 @@ However, this operation is not printed and is internal.
 **NOP**
 
 Ignore the instruction.
+
+## Modules and Modelling
+
+Each Swift application consists of one or more modules. Usually, one of these represents the user code, and the rest are libraries, which can be numerous, especially in CocoaPods applications. Therefore, each module is processed individually and contains its own functions. Modules can reference each other, and therefore we merge these modules into a single "grouped" module by carefully weaving their functions together, overwriting stubs with implementations, stubs with models, and implementations with models. We provide models as a separate module written in raw SWIRL and parsed alongside the other modules. For instance, here is the model for the SSL Array getter function.
+
+```
+func [model] @`Swift.Array.subscript.getter : (Swift.Int) -> A` : $`@out τ_0_0` {
+bb0(%0 : $`*Any`, %1 : $`Int`, %2 : $`@guaranteed Array<τ_0_0>`):
+  val = array_read %2, $`Any`
+  pointer_write val to %0
+  ret = new $`@out τ_0_0`
+  return ret
+}
+```
+
+We allow our models to override user function implementations, and we make it evident when we do this with  `[model_override]` function attribute. For the most part, we overwrite `[stub]` functions, which SWIRLGen generates when a function has no body, with models (`[model]` attribute). Lastly, when a module provides an implementation to another module, the `[stub]` is overwritten with the implementation. We give this function the `[linked]` attribute.
 
 ------
 
