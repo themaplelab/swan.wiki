@@ -746,7 +746,7 @@ This instruction is the same as SIL's [`unwind`](https://github.com/apple/swift/
 
 **COPY**
 
-Many instructions are translated as a symbol table copy when `assign` is unnecessary because this reduces the number of instructions by avoiding having `assign` instructions everywhere.
+Many instructions are translated as a symbol table copy when `assign` is unnecessary because this reduces the number of instructions by avoiding having `assign` instructions everywhere. In the future we may blow this away and use `assign` instructions, or even create and use a `cast` instruction, to have explicit type conversions.
 
 We define the following as a documentation-only definition of this implicit "instruction" because it is not an actual SWIRL instruction.
 
