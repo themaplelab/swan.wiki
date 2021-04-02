@@ -771,7 +771,7 @@ Each Swift application consists of one or more modules. Usually, one of these re
 // Write array to pointer %0. Index not used.
 // Also likely returns the element, but the return value isn't used in practice.
 func [model] @`Swift.Array.subscript.getter : (Swift.Int) -> A` : $`@out τ_0_0` {
-bb0(%0 : $`*Any`, %1 : $`Int`, %2 : $`@Array<τ_0_0>`):
+bb0(%0 : $`*Any`, %1 : $`Int`, %2 : $`Array<τ_0_0>`):
   %3 = pointer_read %2, $`τ_0_0`
   pointer_write %3 to %0
   return %3
