@@ -767,10 +767,12 @@ Ignore the instruction.
 Each Swift application consists of one or more modules. Usually, one of these represents the user code, and the rest are libraries, which can be numerous, especially in CocoaPods applications. Therefore, each module is processed individually and contains its own functions. Modules can reference each other, and therefore we merge these modules into a single "grouped" module by carefully weaving their functions together, overwriting stubs with implementations, stubs with models, and implementations with models. We provide models as a separate module written in raw SWIRL and parsed alongside the other modules. For instance, here is the model for the SSL Array getter function.
 
 ```
+// Write array to pointer %0
+// %1 is the array index but it is not used
+// return value is never used in practice so its a dummy
 func [model] @`Swift.Array.subscript.getter : (Swift.Int) -> A` : $`@out τ_0_0` {
 bb0(%0 : $`*Any`, %1 : $`Int`, %2 : $`@guaranteed Array<τ_0_0>`):
-  val = array_read %2, $`Any`
-  pointer_write val to %0
+  pointer_write %2 to %0
   ret = new $`@out τ_0_0`
   return ret
 }
