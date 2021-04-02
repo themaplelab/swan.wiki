@@ -68,6 +68,10 @@ Copy the symbol because we treat boxes as pointers. Therefore, the box reference
 
 **dealloc_ref** to **NOP**
 
+**dealloc_partial_ref** to **NOP**
+
+**dealloc_value_buffer** to **NOP**
+
 **debug_value** to ~**NOP**
 
 Internally rename the operand to the source name. e.g.,
@@ -106,6 +110,14 @@ SIL:   %1 = load_borrow %0 : $*T
 SWIRL: %1 = pointer_read %0, $`T`
 ```
 
+**store_borrow** to **pointer_write**
+
+```
+SIL:   store_borrow %0 to %1 : $*T
+
+SWIRL: pointer_write %0 to %1
+```
+
 **begin_borrow** to **COPY**
 
 ```
@@ -115,6 +127,8 @@ SWIRL: COPY %0 to %1
 ```
 
 **end_borrow** to **NOP**
+
+**end_lifetime** to **NOP**
 
 **copy_addr** to **MANY**
 
@@ -129,12 +143,22 @@ SWIRL: %new = pointer_read %0, $`T`
 
 **destroy_addr** to **NOP**
 
-**index_addr** to **array_read**
+**index_addr** to **COPY**
 
 ```
 SIL:   %2 = index_addr %0 : $*T, %1 : $Builtin.Int<n>
 
-SWIRL: %2 = array_read [alias] %0, $`*T`
+SWIRL: COPY %0 to %2
+```
+
+Arrays are just copies because we do not handle indices.
+
+**index_raw_pointer** to **COPY**
+
+```
+SIL:   %2 = index_raw_pointer %0 : $Builtin.RawPointer, %1 : $Builtin.Int<n>
+
+SWIRL: COPY %0 to %2
 ```
 
 **begin_access** to **COPY**
@@ -147,6 +171,16 @@ SWIRL: COPY %0 to %1
 
 **end_access** to **NOP**
 
+**begin_unpaired_access** to **COPY**
+
+```
+SIL:   %2 = begin_unpaired_access [read] [dynamic] %0 : $*T, %1 : $*Builtin.UnsafeValueBuffer
+
+SWIRL: COPY %0 to %2
+```
+
+**end_unpaired_access** to **COPY**
+
 **strong_retain** to **NOP**
 
 **strong_release** to **NOP**
@@ -154,12 +188,26 @@ SWIRL: COPY %0 to %1
 **copy_unowned_value** to **assign**
 
 ```
-SIL:   %1 = copy_unowned_value %0 : $T
+SIL:   %1 = copy_unowned_value %0 : $@sil_unowned T
 
 SWIRL: %1 = assign %0, $`T`
 ```
 
+**strong_copy_unowned_value** to **assign**
+
+```
+SIL:   %1 = strong_copy_unowned_value %0 : $@unowned T
+
+SWIRL: %1 = assign %0, $`T`
+```
+
+**set_deallocating** to **NOP**
+
+**strong_retain_unowned** to **NOP**
+
 **unowned_retain** to **NOP**
+
+**unowned_release** to **NOP**
 
 **load_weak** to **pointer_read**
 
@@ -193,12 +241,22 @@ SIL:   store_unowned %0 to %1 : $*T
 SWIRL: pointer_write %0 to %1
 ```
 
+**fix_lifetime** to **NOP**
+
 **mark_dependence** to **COPY**
 
 ```
 SIL:   %2 = mark_dependence %0 : $*T on %1 : $Builtin.NativeObject
 
 SWIRL: COPY %0 to %2
+```
+
+**is_unique** to **unary_op**
+
+```
+SIL:   %1 = is_unique %0 : $*T
+
+SWIRL: %1 = unary_op [arb] %0, $`Builtin.Int1`
 ```
 
 **is_escaping_closure** to **unary_op**
@@ -345,7 +403,7 @@ The yielded value (`%anyAddr`) is optional, so a value will be automatically gen
 
 **end_apply** to **NOP**
 
-**partial_apply** to **new**
+**partial_apply** to **new** :construction:
 
 ```
 SIL:   %c = partial_apply %0(%1, %2, ...) : $(Z..., A, B, ...) -> R
@@ -402,19 +460,37 @@ SWIRL: %1 = new $`Protocol`
 
 **retain_value** to **NOP**
 
-**copy_value** to **COPY**
+**retain_value_addr** to **NOP**
+
+**unmanaged_retain_value** to **NOP**
+
+**copy_value** to **assign**
 
 ```
 SIL:   %1 = copy_value %0 : $A
 
-SWIRL: COPY %0 to %1
+SWIRL: %1 = assign %0, $`A`
+```
+
+**strong_copy_unmanaged_value** to **COPY**
+
+```
+SIL:   %1 = strong_copy_unmanaged_value %0 : $@sil_unmanaged A
+
+SWIRL: %1 = assign %0, $`@owned A`
 ```
 
 **release_value** to **NOP**
 
+**release_value_addr** to **NOP**
+
+**unmanaged_release_value** to **NOP**
+
 **destroy_value** to **NOP**
 
 **autorelease_value** to **NOP**
+
+**unmanaged_autorelease_value** to **NOP**
 
 **tuple** to **MANY**
 
@@ -518,6 +594,16 @@ SWIRL: %1 = new $`*Any`
 ```
 
 We do not know the result type from the plain-text SIL instruction, so we use `Any` as the type for `%1`.
+
+**ref_tail_addr** to **assign**
+
+```
+SIL:   %1 = ref_tail_addr %0 : $C, $E
+
+SWIRL: %1 = assign %0, $`*E`
+```
+
+This instruction appears this is a type of low-level array read, so we just use `assign` (for now).
 
 **enum** to **MANY**
 
@@ -692,7 +778,7 @@ SWIRL: COPY %0 to %1
 
 We use `COPY` for now, but SWAN 1.0 had this as a deep copy.
 
-**init_block_storage_header** to **new**
+**init_block_storage_header** to **new** :construction:
 
 ```
 SIL:   %2 = init_block_storage_header %0 : $*@block_storage @callee_guaranteed () -> (), invoke %1 : $@convention(c) (@inout_aliasable @block_storage @callee_guaranteed () -> ()) -> (), type $@convention(block) () -> ()
@@ -750,10 +836,50 @@ SIL:   %1 = unchecked_trivial_bit_cast %0 : $Builtin.NativeObject to $Builtin.Wo
 SWIRL: COPY %0 to %1
 ```
 
+**unchecked_bitwise_cast** to **COPY**
+
+```
+SIL:   %1 = unchecked_bitwise_cast %0 : $A to $B
+
+SWIRL: COPY %0 to %1
+```
+
+**unchecked_ownership_conversion** to **COPY**
+
+```
+SIL:   %1 = unchecked_ownership_conversion %0 : $A, @guaranteed to @owned
+
+SWIRL: COPY %0 to %1
+```
+
+**ref_to_raw_pointer** to **COPY**
+
+```
+SIL:   %1 = ref_to_raw_pointer %0 : $C to $Builtin.RawPointer
+
+SWIRL: COPY %0 to %1
+```
+
+**raw_pointer_to_ref** to **COPY**
+
+```
+SIL:   %1 = raw_pointer_to_ref %0 : $Builtin.RawPointer to $C
+
+SWIRL: COPY %0 to %1
+```
+
 **ref_to_unowned** to **COPY**
 
 ```
 SIL:   %1 = unowned_to_ref %0 : T
+
+SWIRL: COPY %0 to %1
+```
+
+**unowned_to_ref** to **COPY**
+
+```
+SIL:   %1 = unowned_to_ref %0 : $@unowned T
 
 SWIRL: COPY %0 to %1
 ```
@@ -790,10 +916,42 @@ SIL:   %1 = convert_escape_to_noescape %0 : $T -> U to $@noescape T' -> U'
 SWIRL: COPY %0 to %1
 ```
 
+**classify_bridge_object** to **COPY**
+
+```
+SIL:   %1 = classify_bridge_object %0 : $Builtin.BridgeObject
+
+SWIRL: COPY %0 to %1
+```
+
 **value_to_bridge_object** to **COPY**
 
 ```
 SIL:   %1 = value_to_bridge_object %0 : $T
+
+SWIRL: COPY %0 to %1
+```
+
+**ref_to_bridge_object** to **COPY**
+
+```
+SIL:   %2 = ref_to_bridge_object %0 : $C, %1 : $Builtin.Word
+
+SWIRL: COPY %0 to %2
+```
+
+**bridge_object_to_ref** to **COPY**
+
+```
+SIL:   %1 = bridge_object_to_ref %0 : $Builtin.BridgeObject to $C
+
+SWIRL: COPY %0 to %1
+```
+
+**bridge_object_to_word** to **COPY**
+
+```
+SIL:   %1 = bridge_object_to_word %0 : $Builtin.BridgeObject to $Builtin.Word
 
 SWIRL: COPY %0 to %1
 ```
@@ -849,6 +1007,30 @@ SWIRL: COPY %0 to %1
 **unconditional_checked_cast_addr** to **NOP**
 
 No result for instruction.
+
+**select_value** to **switch_value_assign**
+
+```
+SIL:   %n = select_value %0 : $U, \
+                 case %c1: %r1,           \
+                 case %c2: %r2, /* ... */ \
+                 default %r3 : $T
+
+SWIRL: %n = switch_value_assign %0, \
+              case %c1 : %1r, \
+              case %c2 : %r2, \
+              default %r3, $`T`
+```
+
+**keypath** to **new** :construction:
+
+```
+SIL:   %10 = keypath $ReferenceWritableKeyPath<ExposureDetectionViewModel, Published<Bool>>, (root $ExposureDetectionViewModel; stored_property #ExposureDetectionViewModel._isButtonHidden : $Published<Bool>)
+
+SWIRL: %10 = new $`ReferenceWritableKeyPath<ExposureDetectionViewModel`
+```
+
+This is a rare undocumented instruction. It presumably implements Swift's [keypath](https://www.hackingwithswift.com/example-code/language/what-are-keypaths) feature, and therefore might be important for us to properly handle. However, for now we just translate it to `new` because our parsing of this instruction is likely incomplete and we need to investigate its semantics further.
 
 **cond_fail** to **cond_fail**
 
