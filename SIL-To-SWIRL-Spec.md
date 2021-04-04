@@ -352,7 +352,7 @@ SWIRL: %1 = literal [string] "asdf", $`Builtin.RawPointer`
 ```
 SIL:   %1 = class_method %0 : $T, #T.method : $@convention(class_method) U -> V
 
-SWIRL: %1 = dynamic_ref @`T.method`, $`@convention(class_method) U -> V`
+SWIRL: %1 = dynamic_ref @`#T.method`, $`@convention(class_method) U -> V`
 ```
 
 See the *Dynamic Dispatch* section for more information.
@@ -378,7 +378,7 @@ SWIRL: %1 = builtin_ref @`Super.method`, $`@convention(thin) U -> V`
 ```
 SIL:   %1 = witness_method $T, #Proto.method : $@convention(witness_method) <Self: Proto> U -> V
 
-SWIRL: %1 = dynamic_ref @`Proto.method`, $`@convention(thin) <Self: Proto> U -> V`
+SWIRL: %1 = dynamic_ref @`#Proto.method`, $`@convention(thin) <Self: Proto> U -> V`
 ```
 
 **apply** to **apply**
