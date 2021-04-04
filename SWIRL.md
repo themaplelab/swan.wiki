@@ -436,7 +436,7 @@ Write an unknown builtin reference to `%1`.
 ```
 swirl-instruction ::= 'dynamic_ref' swirl-function-name ',' swirl-type
 
-%1 = dynamic_ref @`A.init`, $`T`
+%1 = dynamic_ref @`#A.init`, $`T`
 // %1 will be of type T
 ```
 
