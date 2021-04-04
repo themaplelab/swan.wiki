@@ -362,15 +362,25 @@ See the *Dynamic Dispatch* section for more information.
 ```
 SIL:   %1 = objc_method %0 : $T, #T.method!foreign : $@convention(objc_method) U -> V
 
-SWIRL: %1 = builtin_ref @`T.method!foreign`, $`@convention(thin) U -> V`
+SWIRL: %1 = builtin_ref @`#T.method!foreign`, $`@convention(thin) U -> V`
 ```
+
+**super_method** to **dynamic_ref**
+
+```
+SIL:   %1 = super_method %0 : $T, #Super.method : $@convention(thin) U -> V
+
+SWIRL: %1 = dynamic_ref @`#Super.method`, $`@convention(thin) U -> V`
+```
+
+`%0` is a metatype, so we treat this as a regular dynamic dispatch. In the future, we may add metatype dataflow resolution to handle cases like this.
 
 **objc_super_method** to **builtin_ref**
 
 ```
 SIL:   %1 = super_method %0 : $T, #Super.method : $@convention(thin) U -> V
 
-SWIRL: %1 = builtin_ref @`Super.method`, $`@convention(thin) U -> V`
+SWIRL: %1 = builtin_ref @`#Super.method`, $`@convention(thin) U -> V`
 ```
 
 **witness_method** to **dynamic_ref**
@@ -416,9 +426,9 @@ We do not handle closures, so we use the `new` instruction for now.
 **builtin** to **MANY**
 
 ```
-SIL:   %1 = builtin "foo"(%1 : $T, %2 : $U) : $V
+SIL:   %1 = builtin "#foo"(%1 : $T, %2 : $U) : $V
 
-SWIRL: %new = builtin_ref @`foo`, $`Any`
+SWIRL: %new = builtin_ref @`#foo`, $`Any`
        %1 = apply %new(%1, %2), $`V`
 ```
 
