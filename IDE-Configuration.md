@@ -17,7 +17,7 @@ Go to *Preferences* -> *Editor* -> *File Types* and press `+` under *Recognized 
 | Support paired brackets | yes |
 | Support string escapes | yes |
 | Keywords 1 | apply<br>assign<br>binary_op<br>builtin_ref<br>cond_fail<br>dynamic_ref<br>field_read<br>field_write<br>function_ref<br>literal<br>new<br>pointer_read<br>pointer_write<br>singleton_read<br>singleton_write<br>switch_enum_assign<br>switch_value_assign<br>unary_op |
-| Keywords 2 | be<br>br_if<br>cond_brvreturn<br>switch<br>switch_enum<br>throw<br>try_apply<br>unreachable<br>unwind<br>yield |
+| Keywords 2 | br<br>br_if<br>cond_br<br>return<br>switch<br>switch_enum<br>throw<br>try_apply<br>unreachable<br>unwind<br>yield |
 | Keywords 3 | func |
 | Keywords 4 | [coroutine]<br>[linked]<br>[model]<br>[model_override]<br>[stub]<br>[entry] |
 
