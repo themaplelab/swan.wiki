@@ -2,6 +2,7 @@
 
 - [[SWIRL]]
 - [[SIL To SWIRL Spec]]
+- [[IDE Configuration]]
 
 ## SWAN 2020
 
