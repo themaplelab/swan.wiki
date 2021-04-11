@@ -782,4 +782,4 @@ We allow our models to override user function implementations, and we make it ev
 
 ------
 
-SIL to raw SWIRL translation is available [here](https://github.com/themaplelab/swan/wiki/SWIRLGen:-SIL-to-SWIRL-Compilation).
+SIL to raw SWIRL translation is available [here](https://github.com/themaplelab/swan/wiki/SIL-To-SWIRL-Spec).
