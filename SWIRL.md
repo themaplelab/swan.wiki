@@ -243,6 +243,31 @@ field_write %0 to %1, value
 %0 = field_read %1, value, $`T`
 ```
 
+**operators**
+
+We break operators up because SPDS rules do not support them in their abstract form. We can simplified them by breaking them down into instructions that create the desired dataflow. For instance, we break down the addition operation into two `assign` instructions (which are both weak writes). We group operators like addition, subtraction, concatenation, etc., under a single operation: `[reg]` (regular) because their dataflow is the same.
+
+The `[arb]` operation represents an arbitrary operation. Normally these come from some low-level instruction we do not care about.
+
+**unary_op**
+
+```
+%1 = unary_op [arb] %0, $`T`
+
+[arb] -> %1 = new $`T`
+```
+
+**binary_op**
+
+```
+%2 = binary_op %0 [<operation>] %1, $`T`
+
+[arb] -> %2 = new $`T`
+[eq]  -> %2 = new $`T`
+[reg] -> %2 = assign %0, $`T`
+         %2 = assign %1, $`T`
+```
+
 #### Basic Block Argument Removal
 
 This pass converts basic block arguments (which are phi nodes) to simple assignments. It also removes arguments from blocks, and hence we explicitly create the `try_apply` error block argument. Lastly, canonical SWIRL has explicit function arguments, which before were implicitly the first block's arguments.
@@ -403,7 +428,7 @@ swirl-instruction ::= 'assign' swirl-value-name ',' swirl-type
 // %1 will be of type T
 ```
 
-Assign `%0` to `%1`. The result type can also be a pointer. We use this instruction when a `COPY` is not sufficient.
+Assign `%0` to `%1`. The result type can also be a pointer. We use this instruction when a `COPY` is not sufficient. This is a **weak** assign (do not kill existing information of `%1`). SIL is an SSA-form IR. Therefore, we use `assign` to break up phi (block arguments). A weak assignment is also appropriate virtually everywhere, and we do not have a strong version of this instruction.
 
 **literal**
 
@@ -521,13 +546,14 @@ swirl-unary-op := ...
 // %1 will be of type T
 ```
 
-Apply a unary operation on `%0` and write the result to `%1`. TODO: Finish operators and explain them. 
+Apply a unary operation on `%0` and write the result to `%1`. **Raw only.**
 
 **binary_op**
 
 ```
 swirl-instruction ::= 'binary_op' swirl-value-name swirl-binary-op swirl-value-name ',' swirl-type
 
+swirl-binary-op := '[add]'
 swirl-binary-op := '[arb]'
 swirl-binary-op := '[eq]'
 
@@ -535,7 +561,7 @@ swirl-binary-op := '[eq]'
 // %2 will be of type T
 ```
 
-Apply a binary operation on `%0` and `%1` and write the result to `%2`.
+Apply a binary operation on `%0` and `%1` and write the result to `%2`. **Raw only.**
 
 **cond_fail**
 
