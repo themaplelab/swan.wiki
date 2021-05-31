@@ -40,7 +40,7 @@ To maintain type fidelity, we try to respect SIL's type semantics and conversion
 
 #### Coroutines
 
-While SIL does have asymmetric coroutines, preserving their dataflow is not essential. Therefore, we treat `begin_apply` as `apply`, and SWIRLGen ignores `abort_apply` and `end_apply`.
+While SIL does have asymmetric coroutines, we do not currently consider preserving their dataflow as essential. Therefore, we treat `begin_apply` as `apply`, and SWIRLGen ignores `abort_apply` and `end_apply`.
 
 We approximate coroutine dataflow by doing the following.
 
