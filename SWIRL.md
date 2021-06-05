@@ -528,11 +528,12 @@ swirl-instruction ::= 'field_write' ( swirl-field-write-attr )? swirl-value-name
 
 swirl-field-write-attr := '[pointer]'
 swirl-field-write-attr := '[weak_pointer]'
+swirl-field-write-attr := '[weak]'
 
 field_write $0 to %1, foo
 ```
 
-Write `%0` to object `%1`'s `foo` field. `[pointer]` is a readability specifier in canonical SWIRL to indicate this `field_write` was originally a `pointer_write`. `[weak_pointer]` specifies a weak write (do not kill previous value).
+Write `%0` to object `%1`'s `foo` field. `[pointer]` is a readability specifier in canonical SWIRL to indicate this `field_write` was originally a `pointer_write`. `[weak_pointer]` and `[weak]` specifies a weak write (do not kill previous value). `[weak_pointer]` specifies that the `field_write` was original a `pointer_write [weak]`.
 
 **unary_op**
 
