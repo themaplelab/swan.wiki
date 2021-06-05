@@ -583,6 +583,21 @@ SWIRL: %1 = new $`*Any`
 
 We do not know the result type from the plain-text SIL instruction, so we use `Any` as the type for `%1`.
 
+**destructure_struct** to **MANY**
+
+```
+SIL:   (%elt1, ..., %eltn) = destructure_struct %0 : $S
+
+SWIRL: %elt1 = field_read, %0, field1, $`Any`
+       ...
+       %eltn = field_read, %0, fieldn, $`Any`
+       // --- OR ---
+       %elt1 = assign, %0, $`Any`
+       ...
+       %eltn = assign, %0, $`Any`
+```
+If the structure field names are available (from the "init spec"), deconstruct the struct with `field_read` instructions. Otherwise, just copy the struct to the results as a fallback.
+
 **object** to **new**
 
 ```
