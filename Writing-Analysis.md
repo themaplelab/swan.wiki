@@ -1,5 +1,3 @@
-# Writing Analysis for SWAN
-
 This page describes how to write analysis for SWAN. We expect those who want to write analysis for SWAN in its current state to already be familiar with static analysis. However, we provide some basic requisite information here, too.
 
 **Note:** We use the terms *method* and *function* interchangeably here and throughout SWAN because all Swift methods are represented as functions in SWAN.
