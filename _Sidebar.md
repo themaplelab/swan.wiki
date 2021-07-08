@@ -3,6 +3,7 @@
 - [[SWIRL]]
 - [[SIL To SWIRL Spec]]
 - [[IDE Configuration]]
+- [[Writing Analysis]]
 
 ## SWAN 2020
 
