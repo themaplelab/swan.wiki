@@ -577,7 +577,8 @@ We do not know the result type from the plain-text SIL instruction, so we use `A
 SIL:   %1 = struct_element_addr %0 : $*S, #S.field
 
 SWIRL: %1 = new $`*Any`
-       %new = field_read [alias %1] %0, field, $`Any`
+       %obj = pointer_read %0, $`*Any`
+       %new = field_read [alias %1] %obj, field, $`Any`
        pointer_write %new to %1
 ```
 
