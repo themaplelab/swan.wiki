@@ -1,8 +1,8 @@
-This page describes how to write analysis for SWAN. We expect those who want to write analysis for SWAN in its current state to already be familiar with static analysis. However, we provide some basic requisite information here, too.
+This page describes how to write analyses for SWAN. We expect those who want to write analyses for SWAN in its current state to be familiar with static analysis. However, we provide some requisite basic information here, too.
 
 **Note:** We use the terms *method* and *function* interchangeably here and throughout SWAN because all Swift methods are represented as functions in SWAN.
 
-SWAN uses Synchronized Pushdown Systems ([SPDS](https://github.com/CodeShield-Security/SPDS)). Therefore, in order to write more advanced analysis for SWAN, you will need to be familiar with static analysis concepts and SPDS. The following resources should be helpful in learning more about SPDS.
+SWAN uses Synchronized Pushdown Systems ([SPDS](https://github.com/CodeShield-Security/SPDS)). Therefore, to write more advanced analyses for SWAN, you will need to be familiar with static analysis concepts and SPDS. The following resources should be helpful in learning more about SPDS.
 
 - [POPL paper](https://johspaeth.github.io/publications/boomerangPDS.pdf)
 - [POPL Presentation (Video)](https://www.youtube.com/watch?v=SJtfBfu1MDw&t=658s)
@@ -15,7 +15,7 @@ The implementation of SPDS is called *Boomerang*. Boomerang has two types of on-
 
 The implementation of Weighted Pushdown Systems (WPDS) is called *IDEal*. This is basically an analysis driver for Boomerang. It is designed for **typestate analysis**, which tracks the state of a value through the program. You can define state transitions with a finite state machine, where edges represent method calls on the value.
 
- The analysis is on-demand and not whole-program. Therefore, you must know exactly what you are looking for in the program when writing an analysis. Canonical SWIRL converts 1:1 to SPDS rules and therefore we use SWIRL mutations in coordination with Boomerang queries to achieve our desired analysis.
+ The analysis is on-demand and not whole-program. Therefore, you must know exactly what you are looking for in the program when writing an analysis. Canonical SWIRL converts 1:1 to SPDS rules, and therefore we use SWIRL mutations in coordination with Boomerang queries to achieve our desired analysis.
 
 Use `driver.jar` to analyze the SIL in the `swan-dir/`. You can use `-h` to view the driver options.
 
@@ -228,13 +228,13 @@ The specification JSON is an array of specifications of the following form:
 
 #### JSON + code
 
-Sometimes a JSON-only configuration is not enough. Some complicated typestate analysis may have many transitions and be very tedious to write in JSON. You may also want to have conditional transitions that require querying method call arguments. Therefore, SWAN provides a way to write a programmatic typestate analysis and complement it with a JSON configuration. This method is far more advanced than the JSON-only option because it requires writing code that interfaces with SPDS and SWAN.
+Sometimes a JSON-only configuration is not enough. Some complicated typestate analyses may have many transitions and be very tedious to write in JSON. You may also want to have conditional transitions that require querying method call arguments. Therefore, SWAN provides a way to write a programmatic typestate analysis and complement it with a JSON configuration. This method is far more advanced than the JSON-only option because it requires writing code that interfaces with SPDS and SWAN.
 
-In this section, we will examine the typestate analysis that SWAN provides for finding inefficient configurations of the *Visits Location Service*. You can find more information about this analysis [here](https://github.com/themaplelab/swan/wiki/Detecting-Inefficient-Location-API-Configurations). You can find the tests for this analysis in `tests/typestate/energy/visits-location-service` and the analysis itself in `jvm/ca.ualberta.maple.swan.spds/src/scala/ca/ualberta/maple/swan/spds/analysis/typestate/statemachines/VisitsLocationService.scala`.
+This section will examine the typestate analysis that SWAN provides for finding inefficient configurations of the *Visits Location Service*. You can find more information about this analysis [here](https://github.com/themaplelab/swan/wiki/Detecting-Inefficient-Location-API-Configurations). You can find the tests for this analysis in `tests/typestate/energy/visits-location-service` and the analysis itself in `jvm/ca.ualberta.maple.swan.spds/src/scala/ca/ualberta/maple/swan/spds/analysis/typestate/statemachines/VisitsLocationService.scala`.
 
-In short, the Visits Location Service is enabled by calling `startMonitoringVisits` on a `CLLocationManager`, and then you can set the `activityType`, which can be configured nonoptimally (this is what we want to detect).
+In short, the Visits Location Service is enabled by calling `startMonitoringVisits` on a `CLLocationManager`. Then, you can set the `activityType`, which can be configured non optimally (this is what we want to detect).
 
-We will attach the state to `CLLocationManager` values and change the state based on the `activityType`. The `activityType` can be configured without calling `startMonitoringVisits()`, and even if the activity type is nonoptimal, we should not report this as an error because the user never started the service.
+We will attach the state to `CLLocationManager` values and change the state based on the `activityType`. The `activityType` can be configured without calling `startMonitoringVisits()`. Even if the activity type is nonoptimal, we should not report this as an error because the user never started the service.
 
 In the following example, there is an error on line 4 because `CLActivityType.fitness` is nonoptimal.
 
@@ -270,7 +270,7 @@ field_write %11i0 to %11, type
 
 You can see the model for `SWAN.CLLocationManager.setActivityType` in `jvm/ca.ualberta.maple.swan.drivers/src/resources/models.swirl` and the mutation code in `ca/ualberta/maple/swan/ir/canonical/Mutations.scala`.
 
-Now we can set the state transition method to be `SWAN.CLLocationManager.setActivityType` and query the second argument for allocation sites. If the allocation site is a string literal with the value `#CLActivityType.fitness!enumelt`, then we can do the transition. Therefore, we have modified the source code so that we can detect which activity type the user is settings and transition conditionally based off of that information.
+Now we can set the state transition method to be `SWAN.CLLocationManager.setActivityType` and query the second argument for allocation sites. If the allocation site is a string literal with the value `#CLActivityType.fitness!enumelt`, then we can do the transition. Therefore, we have modified the source code to detect which activity type the user is settings and transition conditionally based on that information.
 
 There are five different types of activity types, 4 of which or nonoptimal, and the default type is nonoptimal. We create a state for each type and then create transitions from every transition to every other transition. Nonoptimal configurations are not errors until `startMonitoringVisits()` is called on the location manager, which can happen at any time.  Therefore, we create two levels of states: *active* and *non-active*. All non-active states are non-error states. When `startMonitoringVisits()` is called, we elevate the current non-active state to an active state through a non-conditional (simple) transition. Now, the current state is possibly an error state.
 
