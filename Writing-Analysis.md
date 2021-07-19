@@ -4,6 +4,7 @@ This page describes how to write analyses for SWAN. We expect those who want to 
 
 SWAN uses Synchronized Pushdown Systems ([SPDS](https://github.com/CodeShield-Security/SPDS)). Therefore, to write more advanced analyses for SWAN, you will need to be familiar with static analysis concepts and SPDS. The following resources should be helpful in learning more about SPDS.
 
+- [Applications of Synchronized Pushdown Systems](https://link.springer.com/content/pdf/10.1007%2F978-3-030-58617-1_3.pdf)
 - [POPL paper](https://johspaeth.github.io/publications/boomerangPDS.pdf)
 - [POPL Presentation (Video)](https://www.youtube.com/watch?v=SJtfBfu1MDw&t=658s)
 - [Full dissertation](https://johspaeth.github.io/publications/Dissertation.pdf)
