@@ -271,7 +271,7 @@ field_write %11i0 to %11, type
 
 You can see the model for `SWAN.CLLocationManager.setActivityType` in `jvm/ca.ualberta.maple.swan.drivers/src/resources/models.swirl` and the mutation code in `ca/ualberta/maple/swan/ir/canonical/Mutations.scala`.
 
-Now we can set the state transition method to be `SWAN.CLLocationManager.setActivityType` and query the second argument for allocation sites. If the allocation site is a string literal with the value `#CLActivityType.fitness!enumelt`, then we can do the transition. Therefore, we have modified the source code to detect which activity type the user is settings and transition conditionally based on that information.
+Now we can set the state transition method to be `SWAN.CLLocationManager.setActivityType` and query the second argument for allocation sites. If the allocation site is a string literal with the value `#CLActivityType.fitness!enumelt`, then we can do the transition. Therefore, we have modified the source code to detect which activity type the user is setting and transition conditionally based on that information.
 
 There are five different types of activity types, 4 of which or nonoptimal, and the default type is nonoptimal. We create a state for each type and then create transitions from every transition to every other transition. Nonoptimal configurations are not errors until `startMonitoringVisits()` is called on the location manager, which can happen at any time.  Therefore, we create two levels of states: *active* and *non-active*. All non-active states are non-error states. When `startMonitoringVisits()` is called, we elevate the current non-active state to an active state through a non-conditional (simple) transition. Now, the current state is possibly an error state.
 
