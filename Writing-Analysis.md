@@ -247,7 +247,7 @@ In the following example, there is an error on line 4 because `CLActivityType.fi
 5: }
 ```
 
-In SIL/SWIRL, setting the activity type is set using a black-box method.
+In SIL/SWIRL, the activity type is set using a black-box method.
 
 ```
   %7 = new $`CLActivityType`
