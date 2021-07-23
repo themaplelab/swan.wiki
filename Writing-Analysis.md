@@ -83,7 +83,7 @@ The specification JSON is an array of specifications of the following form:
   - `regex`: (optional) `true` if you want to use regex for the sink `name`.
   - `args`: (optional) Integer array specifying which arguments should not come from sources.
     - See `tests/testing-schemes/custom-spec-args` for an example.
-- `sanitizers`: (optional) Array
+- `sanitizers`: (optional) Array **Only works with path-tracking enabled (`-p`).**
   - `name`: Method name of the sanitizer.
   - `description`: Why this method is a sanitizer.
 
