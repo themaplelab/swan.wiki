@@ -259,6 +259,16 @@ SIL:   %1 = is_unique %0 : $*T
 SWIRL: %1 = unary_op [arb] %0, $`Builtin.Int1`
 ```
 
+**begin_cow_mutation** to **MANY**
+```
+SIL:   (%1, %2) = begin_cow_mutation %0 : $C
+
+SWIRL: %2 = %0 // (COPY)
+       %1 = unary_op [arb] %0, $`Builtin.Int1`
+```
+
+**end_cow_mutation** to **NOP**
+
 **is_escaping_closure** to **unary_op**
 
 ```
