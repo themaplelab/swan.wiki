@@ -260,6 +260,7 @@ SWIRL: %1 = unary_op [arb] %0, $`Builtin.Int1`
 ```
 
 **begin_cow_mutation** to **MANY**
+
 ```
 SIL:   (%1, %2) = begin_cow_mutation %0 : $C
 
@@ -607,6 +608,7 @@ SWIRL: %elt1 = field_read, %0, field1, $`Any`
        ...
        %eltn = assign, %0, $`Any`
 ```
+
 If the structure field names are available (from the "init spec"), deconstruct the struct with `field_read` instructions. Otherwise, just copy the struct to the results as a fallback.
 
 **object** to **new**
@@ -1094,12 +1096,12 @@ SIL:   return $0 : $T
 SWIRL: return %0
 ```
 
-**throw** to **throw**
+**throw** to **return**
 
 ```
 SIL:   throw %0 : $T
 
-SWIRL: throw %0
+SWIRL: return %0
 ```
 
 **yield** to **yield**
@@ -1110,12 +1112,13 @@ SIL:   yield %0 : $T, resume bb1, unwind bb2
 SWIRL: yield (%0), resume bb1, unwind bb2
 ```
 
-**unwind** to **unwind**
+**unwind** to **return**
 
 ```
 SIL:   unwind
 
-SWIRL: unwind
+SWIRL: %dummy = new $`<function return type>`
+       return %dummy
 ```
 
 **br** to **br**
@@ -1208,10 +1211,14 @@ SWIRL: %new = binary_op %1 [arb] %2, $`Builtin.Int1`
 
 For now, treat this instruction as an arbitrary conditional branch.
 
-**try_apply** to **try_apply**
+**try_apply** to **MANY**
 
 ```
-SIL:   try_apply %0(%1, %2, ...) : $(A, B, ...) -> (R, @error E),normal bb1, error bb2
+SIL:   try_apply %0(%1, %2, ...) : $(A, B, ...) -> (R, @error E), normal bb1, error bb2
 
-SWIRL: try_apply %0(%1, %2, ...), normal bb1, error bb2
+SWIRL: %new = apply %0(%1, %2, ...), $`R`
+       %cond = new $`Builtin.Int1`
+       cond_br %cond, bb1(%new), bb2(%new)
 ```
+
+We over-approximate `try_apply` by converting it to an `apply` and branching to both the `normal` and `error` block based. `throw` is treated as a `return`, and therefore `%new` represents both the regular return value and the `$Error` value, which is sound.
