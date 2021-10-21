@@ -14,7 +14,7 @@ SWIRL is a linear IR designed to transform [Swift Intermediate Language](https:/
 - Field aliasing is not context-sensitive, and therefore it does not work interprocedurally. Some dataflow may be lost (under-approximated). However, this is rare. If this does happen, a field's address is grabbed and then usually given to another function.
 - Closures are not currently supported (`partial_apply`).
 
-SWIRL is naturally quite similar to SIL in its data structures and general design. However, it is far more "static" because it is more explicit with dataflow and types. 
+SWIRL is naturally quite similar to SIL in its data structures and general design. However, it is more explicit with dataflow and types.
 
 ## SWIRL
 
@@ -171,36 +171,6 @@ bb0_n;
 
 If no default exists, last `br_if` is simply a `br`. `data` is only given as basic block argument if the basic block takes a parameter.
 
-**unwind**
-
-```
-unwind
-// ----- to -----
-unwind_dummy = new $`T`
-return unwind_dummy
-// $`T` is the function return type
-```
-
-**try_apply**
-
-```
-  try_apply %0(%1, %2, ...), normal bb1, $`A` error bb2, $`B`
-bb1(%a : $`A`):
-  // normal return handled here
-bb2(%b : $`B`):
-  // error handled here
-// ----- to -----
-  %a = apply %0(%1, %2, ...), $`A`
-  %b = new $`B`
-  br bb1
-bb1(%a : $`A`):
-  // ...
-bb2(%b : $`B`):
-  // ...
-```
-
-`try_apply` is currently under-approximated. Ideally, we should give `throw`'s value to the error block, but we create a dummy value for now. 
-
 **switch_enum_assign**
 
 ```
@@ -270,7 +240,7 @@ The `[arb]` operation represents an arbitrary operation. Normally these come fro
 
 #### Basic Block Argument Removal
 
-This pass converts basic block arguments (which are phi nodes) to simple assignments. It also removes arguments from blocks, and hence we explicitly create the `try_apply` error block argument. Lastly, canonical SWIRL has explicit function arguments, which before were implicitly the first block's arguments.
+This pass converts basic block arguments (which are phi nodes) to simple assignments. It also removes arguments from blocks. Lastly, canonical SWIRL has explicit function arguments, which before were implicitly the first block's arguments.
 
 ```
   br bb1(%0, %1)
@@ -712,29 +682,6 @@ return $0
 
 Regular return instruction. While SIL instructions can have multiple results, in SWIRL, we only support returning a single value.
 
-**throw**
-
-```
-swirl-instruction ::= 'throw' swirl-value-name
-
-throw %0
-```
-
-Regular throw instruction. The caller must have invoked the current function with SIL `try_apply` (SIL semantics).
-
-**try_apply**
-
-```
-swirl-instruction ::= 'try_apply' swirl-value-name \
-                            '(' (swirl-value-name (',' swirl-value-name)*)? ')' \
-                            ',' 'normal' swirl-identifier ',' swirl-type \
-                            ',' 'error' swirl-identifier ',' swirl-type
-
-try_apply %0(%1, %2, ...), normal bb1, $`A` error bb2, $`B`
-```
-
-This instruction is similar to SIL's [ `try_apply`](https://github.com/apple/swift/blob/main/docs/SIL.rst#try-apply) instruction but also has the normal and error block argument types. The normal block takes function result, and the error block takes in thrown value (`throw` inside callee). We infer the result and error type from the basic block arguments. **Raw only.**
-
 **unreachable**
 
 ```
@@ -758,16 +705,6 @@ yield (%0, ...), resume bb1, unwind bb2
 ```
 
 This instruction is the same as SIL's [`yield`](https://github.com/apple/swift/blob/main/docs/SIL.rst#yield) instruction. See the *Coroutines* section for more details on semantics.
-
-**unwind**
-
-```
-swirl-instruction ::= 'unwind'
-
-unwind
-```
-
-This instruction is the same as SIL's [`unwind`](https://github.com/apple/swift/blob/main/docs/SIL.rst#unwind) instruction. See the *Coroutines* section for more details on semantics. **Raw only**.
 
 ### Implicit
 
