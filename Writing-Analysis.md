@@ -147,6 +147,7 @@ Use the `-e` option and provide a typestate analysis JSON specification file lik
     "style": 0,
     "name": "FileOpenClose",
     "type": "File",
+    "class": true,
     "description": "Not closing file resources can cause resource leaks.",
     "advice": "Close file resources.",
     "states": [
@@ -211,6 +212,7 @@ The specification JSON is an array of specifications of the following form:
 - `style`: 0 for JSON-only format.
 - `name`: Name of the specification.
 - `type`: The type of the values that will hold the state (supports regex).
+- `class`: (optional) Whether the type is a class. If this is off and the type is a class, the typestate analysis will not be object sensitive. This is because this triggers the analysis to attach to the result of the constructor function rather than the `new` instruction result.
 - `description`: What issues the specification is supposed to find.
 - `advice`: How to fix issues the specification finds.
 - `states`: Array that defines states in the finite-state machine.
