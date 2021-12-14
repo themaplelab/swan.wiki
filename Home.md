@@ -3,7 +3,7 @@
 - [[SWIRL]]
 - [[SIL To SWIRL Spec]]
 - [[IDE Configuration]]
-- [[Writing Analysis]]
+- [[Writing Analyses]]
 - [[Detecting Inefficient Location API Configurations]]
 
 ## SWAN 2020
