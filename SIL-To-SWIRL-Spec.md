@@ -858,6 +858,15 @@ SIL:   %1 = unchecked_ref_cast %0 : $A to $B
 SWIRL: COPY %0 to %1
 ```
 
+**unchecked_ref_cast_addr** to **MANY**
+
+```
+SIL:   unchecked_ref_cast_addr $A in %0 : $*A to $B in %1 : $*B
+
+SWIRL: %new = pointer_read %0, $`T`
+       pointer_write %new to %1
+```
+
 **unchecked_addr_cast** to **COPY**
 
 ```
